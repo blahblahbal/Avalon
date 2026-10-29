@@ -12,8 +12,6 @@ namespace Avalon.NPCs.Bosses.PreHardmode.BacteriumPrime;
 [AutoloadBossHead]
 public class BacteriumPrimeSmallMelee : BacteriumPrime
 {
-	public override LocalizedText DisplayName => ModContent.GetInstance<BacteriumPrime>().DisplayName;
-
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();
@@ -78,9 +76,11 @@ public class BacteriumPrimeSmallMelee : BacteriumPrime
 			NPC.SimpleFlyMovement(NPC.Center.DirectionTo(Target.Center) * 3f * speedMultiplier, 0.01f * accelMultiplier);
 		}
 	}
-	public override void FindFrame(int frameHeight)
+
+	public override void OnKill()
 	{
-		base.FindFrame(frameHeight);
+		if(-1 != NPC.FindFirstNPC(ModContent.NPCType<BacteriumPrimeSmallRanged>()))
+			base.OnKill();
 	}
 }
 [AutoloadBossHead]
@@ -91,7 +91,6 @@ public class BacteriumPrimeSmallRanged : BacteriumPrime
 		base.SetStaticDefaults();
 		Main.npcFrameCount[NPC.type] = 4;
 	}
-	public override LocalizedText DisplayName => ModContent.GetInstance<BacteriumPrime>().DisplayName;
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
@@ -109,6 +108,11 @@ public class BacteriumPrimeSmallRanged : BacteriumPrime
 			NPC n = Main.npc[NPC.NewNPC(NPC.GetSource_FromThis(), (int)spawnLocation.X, (int)spawnLocation.Y, tendril, NPC.whoAmI, i / iterations * MathHelper.TwoPi, Main.rand.Next(100), 0, NPC.whoAmI)];
 			NetMessage.SendData(MessageID.SyncNPC, number: n.whoAmI);
 		}
+	}
+	public override void OnKill()
+	{
+		if (-1 != NPC.FindFirstNPC(ModContent.NPCType<BacteriumPrimeSmallRanged>()))
+			base.OnKill();
 	}
 	public override void Behavior()
 	{

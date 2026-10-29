@@ -1,22 +1,21 @@
-﻿using Avalon.Items.Weapons.Ranged.Thrown;
-using Humanizer;
+﻿using Avalon.Data.Sets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.Utilities;
 
 namespace Avalon.Projectiles.Ranged.Misc;
 
 public class PotCoin : ModProjectile
 {
 	public override string Texture => $"Terraria/Images/Item_{ItemID.GoldCoin}";
+
+	public override void SetStaticDefaults()
+	{
+		ProjectileSets.CanBeReflected[Type] = true;
+	}
 	public override void SetDefaults()
 	{
 		Projectile.Size = new Vector2(12);

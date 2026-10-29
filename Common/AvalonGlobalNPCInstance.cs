@@ -1,4 +1,6 @@
+using Avalon.Common.Interfaces;
 using Microsoft.Xna.Framework;
+using System;
 using System.IO;
 using Terraria;
 using Terraria.ID;
@@ -12,10 +14,13 @@ public class AvalonGlobalNPCInstance : GlobalNPC
     public override bool InstancePerEntity => true;
 
 	/// <summary>
-	/// Multiply this by how much you want to multiply the speed by, do not subtract for the sake of consistency (and it also breaks if it goes <= 0)
+	/// Use the NPC's ChangeSpeed() method instead of changing this manually
 	/// </summary>
 	public float Speed = 1;
+	public float DebuffDuration = 1f;
 	public float[] SpeedUpdateCount = new float[2];
+	public Color EffectColor = Color.White;
+	public int DOTDamage = 0;
 	public bool AstigSpawned { get; set; }
     public int LacerateStacks { get; set; } = 1;
     public bool Lacerated { get; set; }
@@ -27,7 +32,6 @@ public class AvalonGlobalNPCInstance : GlobalNPC
     public bool InfernaSpawned { get; set; }
     public bool JugRunOnce { get; set; }
     public bool LavaWalk { get; set; }
-    public bool Malaria { get; set; }
     public bool NecroticDrain { get; set; }
     public bool NoOneHitKill { get; set; }
     public int ORebirth { get; set; }
@@ -44,14 +48,29 @@ public class AvalonGlobalNPCInstance : GlobalNPC
     public bool CanDamageMobs { get; set; }
     public int DamageMobsTimer { get; set; }
 	public bool SkellyBanana {  get; set; }
-	public bool Dissolving {  get; set; }
 
 	public override void Load()
 	{
 		On_NPC.AI += On_NPC_AI;
 		On_NPC.FindFrame += On_NPC_FindFrame;
 		On_NPC.UpdateCollision += On_NPC_UpdateCollision;
+		On_NPC.UpdateNPC_BuffSetFlags += On_NPC_UpdateNPC_BuffSetFlags;
 	}
+
+	private void On_NPC_UpdateNPC_BuffSetFlags(On_NPC.orig_UpdateNPC_BuffSetFlags orig, NPC npc, bool lowerBuffTime)
+	{
+		for (int i = 0; i < npc.buffTime.Length; i++)
+		{
+			if (npc.buffTime[i] > 0 && npc.buffType[i] > 0)
+			{
+				ModBuff b = BuffLoader.GetBuff(npc.buffType[i]);
+				if (b is IBuffThatNeedsToUpdateNPCEarly iB)
+					iB.UpdateEarly(npc, ref i);
+			}
+		}
+		orig(npc, lowerBuffTime);
+	}
+
 	private void On_NPC_UpdateCollision(On_NPC.orig_UpdateCollision orig, NPC self)
 	{
 		var gNPC = self.GetGlobalNPC<AvalonGlobalNPCInstance>();
@@ -68,7 +87,6 @@ public class AvalonGlobalNPCInstance : GlobalNPC
 			self.velocity.X /= gNPC.Speed;
 		}
 	}
-
 	private void On_NPC_FindFrame(On_NPC.orig_FindFrame orig, NPC self)
 	{
 		if (self.IsABestiaryIconDummy)
@@ -117,17 +135,17 @@ public class AvalonGlobalNPCInstance : GlobalNPC
 	}
 	public override void ResetEffects(NPC npc)
     {
-
+		DOTDamage = 0;
+		EffectColor = Color.White;
 		Speed = 1;
+		DebuffDuration = 1f;
         NecroticDrain = false;
-        Malaria = false;
         Electrified = false;
         Lacerated = false;
         Virulent = false;
         Inferno = false;
         Pathogen = false;
         Wormed = false;
-		Dissolving = false;
         BacterialInfection = false;
         //BleedStacks = 1;
     }
@@ -138,44 +156,10 @@ public class AvalonGlobalNPCInstance : GlobalNPC
             drawColor.G = (byte)MathHelper.Clamp(drawColor.G - 76,0,255);
             drawColor.R = (byte)MathHelper.Clamp(drawColor.R - 25,0,255);
         }
-		if (Dissolving)
-		{
-			drawColor.G = 255;
-		}
-    }
-    public override void PostAI(NPC npc)
-    {
-        if (npc.HasBuff(BuffID.BrokenArmor))
-        {
-            npc.defense /= 2;
-        }
-        if (npc.HasBuff(BuffID.Slow))
-        {
-            npc.position += npc.velocity * -0.3f;
-        }
-        if (npc.HasBuff(BuffID.Chilled))
-        {
-            npc.position += npc.velocity * -0.35f;
-        }
-    }
-    public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers)
-    {
-        if(Pathogen && npc.ichor)
-        {
-            modifiers.ArmorPenetration += 7;
-        }
-        if (Pathogen && npc.betsysCurse)
-        {
-            modifiers.ArmorPenetration += 20;
-        }
-    }
+		drawColor = drawColor.MultiplyRGBA(EffectColor);
+	}
     public override void UpdateLifeRegen(NPC npc, ref int damage)
     {
-        if(npc.type == NPCID.WallofFlesh && npc.life < 500)
-        {
-            npc.lifeRegen -= 100;
-            damage = 50;
-        }
         if (npc.HasBuff(BuffID.Electrified))
         {
             if (npc.lifeRegen > 0)
@@ -203,19 +187,6 @@ public class AvalonGlobalNPCInstance : GlobalNPC
                 damage = 5;
             }
         }
-		if (Dissolving)
-		{
-			if (npc.lifeRegen > 0)
-			{
-				npc.lifeRegen = 0;
-			}
-
-			npc.lifeRegen -= 12;
-			if (damage < 3)
-			{
-				damage = 3;
-			}
-		}
 		if (Wormed)
         {
             if (npc.lifeRegen > 0)
@@ -227,19 +198,6 @@ public class AvalonGlobalNPCInstance : GlobalNPC
             if (damage < 4)
             {
                 damage = 4;
-            }
-        }
-        if (Malaria)
-        {
-            if (npc.lifeRegen > 0)
-            {
-                npc.lifeRegen = 0;
-            }
-
-            npc.lifeRegen -= 6;
-            if (damage < 3)
-            {
-                damage = 3;
             }
         }
         if (Inferno)
@@ -312,10 +270,6 @@ public class AvalonGlobalNPCInstance : GlobalNPC
                 damage = 10;
             }
         }
-        if (npc.lifeRegen < 0 && Pathogen)
-        {
-            damage = (int)(damage * 1.5f);
-            npc.lifeRegen = (int)(npc.lifeRegen * 1.5f);
-        }
+		damage = Math.Max(damage, DOTDamage);
     }
 }

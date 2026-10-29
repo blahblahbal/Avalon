@@ -1,3 +1,4 @@
+using Avalon.Common.Extensions;
 using Avalon.Rarities;
 using Terraria;
 using Terraria.ID;
@@ -37,5 +38,17 @@ namespace Avalon.Common
 
             base.ModifyBuffText(type, ref buffName, ref tip, ref rare);
         }
+		public override void Update(int type, NPC npc, ref int buffIndex)
+		{
+			switch (type)
+			{
+				case BuffID.Slow:
+					npc.ChangeSpeed(0.7f);
+					break;
+				case BuffID.Chilled:
+					npc.ChangeSpeed(0.65f);
+					break;
+			}
+		}
     }
 }
