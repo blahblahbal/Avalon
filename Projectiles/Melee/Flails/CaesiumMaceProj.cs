@@ -17,17 +17,17 @@ namespace Avalon.Projectiles.Melee.Flails;
 public class CaesiumMaceProj : FlailTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<CaesiumMace>().DisplayName;
-	public override int LaunchTimeLimit => 20;
-	public override float LaunchSpeed => 24f;
-	public override float MaxLaunchLength => 1200f;
-	public override float RetractAcceleration => 5f;
-	public override float MaxRetractSpeed => 16f;
-	public override float ForcedRetractAcceleration => 6f;
-	public override float MaxForcedRetractSpeed => 48f;
-	public override int DefaultHitCooldown => 10;
-	public override int SpinHitCooldown => 20;
-	public override int MovingHitCooldown => 10;
-
+	public override int ChainFrames => 2;
+	public override void FlailStats(ref int launchTimeLimit, ref float launchSpeed, ref float maxLaunchLength, ref float retractAcceleration, ref float maxRetractSpeed, ref float forcedRetractAcceleration, ref float maxForcedRetractSpeed, ref int ricochetTimeLimit, ref float spinVisualDistance)
+	{
+		launchTimeLimit = 20;
+		launchSpeed = 24;
+		maxLaunchLength = 1200;
+		retractAcceleration = 5;
+		maxRetractSpeed = 16;
+		forcedRetractAcceleration = 6;
+		maxForcedRetractSpeed = 48;
+	}
 	public override void SetStaticDefaults()
 	{
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 6;

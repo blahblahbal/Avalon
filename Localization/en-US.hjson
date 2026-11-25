@@ -10222,6 +10222,26 @@ Mods: {
 				DisplayName: Pottery Gloves
 				Tooltip: Throws a pot containing various "goodies"
 			}
+
+			HeavyChain: {
+				DisplayName: Heavy Chain
+				Tooltip:
+					'''
+					20% increased flail launch time
+					40% increased flail swing radius
+					'''
+			}
+
+			HeavyVine: {
+				DisplayName: Heavy Vine
+				Tooltip:
+					'''
+					Enables autoswing for melee weapons
+					12% increased melee and flail speed
+					20% increased flail launch time
+					60% increased flail swing radius
+					'''
+			}
 		}
 
 		InfoDisplays: {

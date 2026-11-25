@@ -1,7 +1,6 @@
 using Avalon.Buffs.Debuffs;
+using Avalon.Common.Extensions;
 using Avalon.Common.Players;
-using Avalon.Projectiles.Melee.Flails;
-using Avalon.Projectiles.Melee.Maces;
 using Avalon.Tiles.Contagion;
 using Avalon.Tiles.GemTrees;
 using Microsoft.Xna.Framework;
@@ -18,6 +17,24 @@ namespace Avalon.Common;
 
 internal class AvalonGlobalProjectile : GlobalProjectile
 {
+	public override void FlailSpinCollisionRange(Projectile projectile, ref float range)
+	{
+		var stats = Main.player[projectile.owner].AvalonPlayer;
+		range = stats.FlailSpinRange.ApplyTo(range);
+	}
+	public override void FlailStats(Projectile projectile, ref int launchTimeLimit, ref float launchSpeed, ref float maxLaunchLength, ref float retractAcceleration, ref float maxRetractSpeed, ref float forcedRetractAcceleration, ref float maxForcedRetractSpeed, ref int ricochetTimeLimit, ref float spinVisualDistance)
+	{
+		var stats = Main.player[projectile.owner].AvalonPlayer;
+		spinVisualDistance = stats.FlailSpinRange.ApplyTo(spinVisualDistance);
+		maxLaunchLength = stats.FlailLaunchLength.ApplyTo(maxLaunchLength);
+		launchSpeed = stats.FlailSpeed.ApplyTo(launchSpeed);
+		retractAcceleration = stats.FlailSpeed.ApplyTo(retractAcceleration);
+		maxRetractSpeed = stats.FlailSpeed.ApplyTo(maxRetractSpeed);
+		forcedRetractAcceleration = stats.FlailSpeed.ApplyTo(forcedRetractAcceleration);
+		maxForcedRetractSpeed = stats.FlailSpeed.ApplyTo(maxForcedRetractSpeed);
+		launchTimeLimit = (int)stats.FlailLaunchTime.ApplyTo(launchTimeLimit);
+		ricochetTimeLimit = (int)stats.FlailRichochetTime.ApplyTo(ricochetTimeLimit);
+	}
 	private static List<int> _blacklistedTargets = new List<int>();
 	public static void UpgradeableMinionCounterAI(Projectile projectile, Player owner, int buffType, ref bool playerMinionBool)
 	{
@@ -452,13 +469,10 @@ internal class AvalonGlobalProjectile : GlobalProjectile
 	}
 	public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		if (projectile.aiStyle == ProjAIStyleID.Spear || projectile.aiStyle == ProjAIStyleID.Drill || projectile.type == ModContent.ProjectileType<TwistedClaymoreProj>() ||
-			projectile.type == ModContent.ProjectileType<MarrowMasherProj>() || projectile.type == ModContent.ProjectileType<CraniumCrusherProj>() ||
-			projectile.type == ModContent.ProjectileType<UrchinMaceProj>() || projectile.type == ModContent.ProjectileType<WoodenClubProj>() ||
-			((projectile.type == ModContent.ProjectileType<CaesiumMaceProj>() || projectile.type == ModContent.ProjectileType<SporalashProj>() ||
-			projectile.type == ModContent.ProjectileType<Cell>()) && projectile.ai[0] == 0) || (projectile.aiStyle == ProjAIStyleID.Flail && projectile.ai[0] == 0))
+		if (projectile.IsTrueMeleeProjectile())
 		{
-			if (projectile.Owner().GetModPlayer<AvalonPlayer>().BloodyWhetstone)
+			var ap = projectile.Owner().GetModPlayer<AvalonPlayer>();
+			if (ap.BloodyWhetstone)
 			{
 				if (!target.HasBuff<Lacerated>())
 				{
@@ -466,7 +480,7 @@ internal class AvalonGlobalProjectile : GlobalProjectile
 				}
 				target.AddBuff(ModContent.BuffType<Lacerated>(), 120);
 			}
-			if (projectile.Owner().GetModPlayer<AvalonPlayer>().VampireTeeth)
+			if (ap.VampireTeeth)
 			{
 				if (target.boss)
 				{

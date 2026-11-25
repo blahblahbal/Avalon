@@ -70,9 +70,15 @@ public static class ProjectileSets
         ProjectileID.LifeCrystalBoulder
     );
 
-	public static readonly bool[] TrueMeleeProjectiles = ProjectileID.Sets.Factory.CreateBoolSet();
+	public static readonly bool[] TrueMeleeProjectiles = ProjectileID.Sets.Factory.CreateBoolSet(
+		ProjectileID.Arkhalis,
+		ProjectileID.Terragrim
+		);
+	public static readonly bool[] ExplicitlyNOTTrueMeleeProjectiles = ProjectileID.Sets.Factory.CreateBoolSet(
+	ProjectileID.TrueNightsEdge
+	);
 
-    public static readonly bool[] EarthRelatedItems = ProjectileID.Sets.Factory.CreateBoolSet(
+	public static readonly bool[] EarthRelatedItems = ProjectileID.Sets.Factory.CreateBoolSet(
         ProjectileID.BoulderStaffOfEarth,
         ProjectileID.HeatRay,
         ProjectileID.GolemFist,

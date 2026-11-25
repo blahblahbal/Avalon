@@ -1,5 +1,6 @@
 using Avalon.Common;
 using Avalon.Common.Players;
+using Avalon.Data.Sets;
 using Avalon.Items.Accessories.Hardmode;
 using Avalon.Items.Material.Ores;
 using Avalon.Systems;
@@ -22,6 +23,16 @@ namespace Avalon;
 
 public static class ClassExtensions
 {
+	public static bool IsTrueMeleeProjectile(this Projectile projectile)
+	{
+		if (ProjectileSets.ExplicitlyNOTTrueMeleeProjectiles[projectile.type] || !projectile.DamageType.CountsAsClass(DamageClass.Melee))
+			return false;
+		if (projectile.aiStyle == ProjAIStyleID.Flail && projectile.ai[0] == 0)
+			return true;
+		if (ProjectileSets.TrueMeleeProjectiles[projectile.type])
+			return true;
+		return projectile.aiStyle is ProjAIStyleID.NightsEdge or ProjAIStyleID.ShortSword or ProjAIStyleID.Drill or ProjAIStyleID.Spear or ProjAIStyleID.NightsEdge;
+	}
 	public static void TargetClosest(this NPC npc, Func<Player, bool> invalidTargets, bool faceTarget = true)
 	{
 		float distance = 0f;
@@ -907,11 +918,6 @@ public static class ClassExtensions
 		tag.Set("values", values);
 		return tag;
 	}
-	public static bool IsTrueMeleeProjectile(this Projectile projectile)
-	{
-		return projectile.DamageType == DamageClass.Melee && (projectile.aiStyle == ProjAIStyleID.Spear || projectile.aiStyle == ProjAIStyleID.ShortSword || projectile.aiStyle == ProjAIStyleID.NightsEdge || projectile.type == ProjectileID.Terragrim || projectile.type == ProjectileID.Arkhalis);
-	}
-
 
 	/// <summary>
 	/// <inheritdoc cref="Recipe.SortAfterFirstRecipesOf(int)"/><br></br>

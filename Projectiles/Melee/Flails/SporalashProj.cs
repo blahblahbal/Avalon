@@ -2,6 +2,7 @@
 using Avalon.Common.Templates;
 using Avalon.Items.Weapons.Melee.Flails;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -12,56 +13,43 @@ namespace Avalon.Projectiles.Melee.Flails;
 public class SporalashProj : FlailTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<Sporalash>().DisplayName;
-	public override int LaunchTimeLimit => 16;
-	public override float LaunchSpeed => 18f;
-	public override float MaxLaunchLength => 600f;
-	public override float RetractAcceleration => 5f;
-	public override float MaxRetractSpeed => 16f;
-	public override float ForcedRetractAcceleration => 6f;
-	public override float MaxForcedRetractSpeed => 16f;
-	public override int DefaultHitCooldown => 10;
-	public override int SpinHitCooldown => 20;
-	public override int MovingHitCooldown => 10;
-	public override int ChainVariants => 16;
-
+	public override void FlailStats(ref int launchTimeLimit, ref float launchSpeed, ref float maxLaunchLength, ref float retractAcceleration, ref float maxRetractSpeed, ref float forcedRetractAcceleration, ref float maxForcedRetractSpeed, ref int ricochetTimeLimit, ref float spinVisualDistance)
+	{
+		launchTimeLimit = 16;
+		launchSpeed = 18;
+		maxLaunchLength = 600;
+		retractAcceleration = 5;
+		maxRetractSpeed = 16;
+		forcedRetractAcceleration = 6;
+		maxForcedRetractSpeed = 16;
+	}
+	public override int ChainFrames => 16;
 	public override void SetStaticDefaults()
 	{
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 8;
 		ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-
 		base.SetStaticDefaults();
 	}
-
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
 		Projectile.width = 24;
 		Projectile.height = 24;
+		seed = Utils.RandomNextSeed((ulong)Main.timeForVisualEffects);
 	}
-
-	public override bool EmitDust(int dustType, Vector2? posMod, Vector2? velMod, float velMaxRadians, float velMult, int antecedent, int consequent, float fadeIn, bool noGravity, float scale, byte alpha)
+	ulong seed = 0;
+	public override int DecideChainFrame(int iteration)
 	{
-		dustType = DustID.JunglePlants;
-		fadeIn = Main.rand.NextFloat(0.9f, 1.3f);
-		antecedent = 2;
-		consequent = 3;
-		if (CurrentAIState == AIState.Spinning) // The base method does not specify conditions for spawning the dust, so you are able to specify anything here
-		{
-			fadeIn = Main.rand.NextFloat(0.7f, 1.2f);
-		}
-		else if (Projectile.velocity.Length() <= 3)
-		{
-			fadeIn = Main.rand.NextFloat(0.7f, 1.2f);
-			velMult = 0.5f;
-			consequent = 14;
-		}
-		if (CurrentAIState != AIState.Spinning)
-		{
-			posMod = Main.rand.NextVector2CircularEdge(12, 12) + Main.rand.NextVector2Circular(6, 6);
-		}
-		return base.EmitDust(dustType, posMod, velMod, velMaxRadians, velMult, antecedent, consequent, fadeIn, noGravity, scale, alpha);
+		ulong refseed = Utils.RandomNextSeed(seed + (ushort)iteration);
+		return Utils.RandomInt(ref refseed,ChainFrames);
 	}
-
+	public override void AI()
+	{
+		if (CurrentAIState == AIState.Spinning)
+			EmitDust(DustID.JunglePlants, fadeIn: Main.rand.NextFloat(0.7f, 1.2f), antecedent: 2, consequent: 3);
+		else
+			EmitDust(DustID.JunglePlants, CurrentAIState == AIState.Spinning ? null : Main.rand.NextVector2CircularEdge(12, 12) + Main.rand.NextVector2Circular(6, 6), fadeIn: Main.rand.NextFloat(0.9f, 1.3f), antecedent: 2, consequent: 14, velMult: 0.5f);
+	}
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
 		if (Main.rand.NextBool(3))

@@ -15,25 +15,12 @@ namespace Avalon.Projectiles.Melee.Flails;
 public class MoonfuryProj : FlailTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<Moonfury>().DisplayName;
-	public override int LaunchTimeLimit => 19;
-	public override float LaunchSpeed => 18f;
-	public override float MaxLaunchLength => 800f;
-	public override float RetractAcceleration => 5f;
-	public override float MaxRetractSpeed => 16f;
-	public override float ForcedRetractAcceleration => 5f;
-	public override float MaxForcedRetractSpeed => 16f;
-	public override int DefaultHitCooldown => 10;
-	public override int SpinHitCooldown => 20;
-	public override int MovingHitCooldown => 10;
-	public override int ExtraProjectile => ModContent.ProjectileType<MoonfuryBlade>();
 	public override HeadRotationStyle CurrentRotationStyle => HeadRotationStyle.AlwaysFacePlayer;
 
 	public override void SetStaticDefaults()
 	{
-		// These lines facilitate the trail drawing
 		ProjectileID.Sets.TrailCacheLength[Projectile.type] = 15;
 		ProjectileID.Sets.TrailingMode[Projectile.type] = 2;
-
 		base.SetStaticDefaults();
 	}
 
@@ -41,10 +28,23 @@ public class MoonfuryProj : FlailTemplate
 	{
 		base.SetDefaults();
 		Projectile.width = Projectile.height = 40;
-		Projectile.localNPCHitCooldown = 40; // This facilitates custom hit cooldown logic
 	}
-
-	public override bool EmitDust(int dustType, Vector2? posMod, Vector2? velMod, float velMaxRadians, float velMult, int antecedent, int consequent, float fadeIn, bool noGravity, float scale, byte alpha)
+	public override void FlailSpinCollisionRange(ref float range)
+	{
+		range *= 1.75f;
+	}
+	public override void FlailStats(ref int launchTimeLimit, ref float launchSpeed, ref float maxLaunchLength, ref float retractAcceleration, ref float maxRetractSpeed, ref float forcedRetractAcceleration, ref float maxForcedRetractSpeed, ref int ricochetTimeLimit, ref float spinVisualDistance)
+	{
+		launchTimeLimit = 19;
+		launchSpeed = 18;
+		maxLaunchLength = 800;
+		retractAcceleration = 5;
+		maxRetractSpeed = 16;
+		forcedRetractAcceleration = 5;
+		maxForcedRetractSpeed = 16;
+		spinVisualDistance *= 1.75f;
+	}
+	public override void AI()
 	{
 		Player player = Main.player[Projectile.owner];
 
@@ -63,9 +63,19 @@ public class MoonfuryProj : FlailTemplate
 				dust.velocity = new Vector2(0, -3 * player.direction).RotatedBy(Projectile.Center.DirectionTo(player.Center).ToRotation()).RotatedByRandom(0.1f);
 				dust2.velocity = new Vector2(0, -5 * player.direction).RotatedBy(Projectile.Center.DirectionTo(player.Center).ToRotation()).RotatedByRandom(0.1f);
 			}
-			return true;
 		}
-		return false;
+		//if(CurrentAIState == AIState.LaunchingForward)
+		//{
+		//	Dust dust = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(22, 22), DustID.Shadowflame, Projectile.velocity.RotatedByRandom(0.5f) * Main.rand.NextFloat(2), Alpha: 255);
+		//	dust.scale = 1.5f;
+		//	dust.noGravity = true;
+		//	dust.color.A = 128;
+		//}
+		if(!(CurrentAIState is AIState.LaunchingForward or AIState.Spinning) && Projectile.localAI[2] == 0 && Main.myPlayer == Projectile.owner)
+		{
+			Projectile.localAI[2]++;
+			Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, Vector2.Normalize(Projectile.velocity) * 8, ModContent.ProjectileType<MoonfuryBlade>(), Projectile.damage, Projectile.knockBack, Main.myPlayer);
+		}
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -100,7 +110,6 @@ public class MoonfuryProj : FlailTemplate
 		height = Projectile.height - 28;
 		return true;
 	}
-
 	public override void DrawTrail(Texture2D projectileTexture, Vector2 drawPos, Vector2 drawOrigin, Color color, float scale, int loopIteration, SpriteEffects spriteEffects)
 	{
 		color = new Color(55, 33, 75, 0) * ((float)(Projectile.oldPos.Length - loopIteration) / (float)Projectile.oldPos.Length);

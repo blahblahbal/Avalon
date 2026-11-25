@@ -501,6 +501,7 @@ namespace Avalon.Common.Extensions
 			item.useTime = singleUseTime;
 			item.useAnimation = singleUseTime;
 			item.useStyle = ItemUseStyleID.Shoot;
+			item.UseSound = SoundID.Item1;
 		}
 		/// <summary>
 		/// <inheritdoc cref="DefaultToRangedWeapon"/>

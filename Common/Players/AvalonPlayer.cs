@@ -178,7 +178,11 @@ public partial class AvalonPlayer : ModPlayer
 	public float BuffDuration = 1f;
 	public NetworkText? DebuffDeathTextOverride = null;
 	public Color EffectColor = Color.White;
-
+	public StatModifier FlailSpinRange = new();
+	public StatModifier FlailLaunchLength = new();
+	public StatModifier FlailLaunchTime = new();
+	public StatModifier FlailSpeed = new();
+	public StatModifier FlailRichochetTime = new();
 	public bool AdjShimmer;
 	public bool oldAdjShimmer;
 	private int gemCount;
@@ -417,10 +421,10 @@ public partial class AvalonPlayer : ModPlayer
 
 	private void On_Player_UpdateBuffs(On_Player.orig_UpdateBuffs orig, Player player, int i)
 	{
-		for(int j = 3; j < 10; j++)
+		for (int j = 3; j < 10; j++)
 		{
 			var item = player.armor[j];
-			if(item.ModItem is IAccessoryThatUpdatesBeforeBuffs b)
+			if (item.ModItem is IAccessoryThatUpdatesBeforeBuffs b)
 			{
 				b.UpdateAccessoryEarly(player);
 			}
@@ -464,6 +468,12 @@ public partial class AvalonPlayer : ModPlayer
 		EfficiencyPrefix = 0;
 		DebuffDeathTextOverride = null;
 		EffectColor = Color.White;
+
+		FlailSpinRange = new();
+		FlailLaunchTime = new();
+		FlailSpeed = new();
+		FlailRichochetTime = new();
+		FlailLaunchLength = new();
 
 		CoughCooldown = false;
 		MagicCritDamage = 0f;
@@ -1107,7 +1117,7 @@ public partial class AvalonPlayer : ModPlayer
 			return false;
 		}
 		//Main.NewText(damageSource._sourceOtherIndex);
-		if(DebuffDeathTextOverride != null && damageSource._sourceOtherIndex == 8)
+		if (DebuffDeathTextOverride != null && damageSource._sourceOtherIndex == 8)
 		{
 			damageSource = PlayerDeathReason.ByCustomReason(DebuffDeathTextOverride);
 		}
@@ -1357,7 +1367,7 @@ public partial class AvalonPlayer : ModPlayer
 		}
 	}
 
-	
+
 	public override void SaveData(TagCompound tag)
 	{
 		tag["Avalon:StatStam"] = Player.GetModPlayer<AvalonStaminaPlayer>().StatStam;
@@ -3001,7 +3011,7 @@ public partial class AvalonPlayer : ModPlayer
 	public override void PostUpdateMiscEffects()
 	{
 		WOSTongue();
-		if(Pathogen && Player.dazed)
+		if (Pathogen && Player.dazed)
 		{
 			Player.moveSpeed /= 1.5f;
 			Player.jumpHeight = (int)(Player.jumpHeight / 2.5f);
