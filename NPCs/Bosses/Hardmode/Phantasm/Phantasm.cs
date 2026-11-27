@@ -75,7 +75,6 @@ public partial class Phantasm : ModNPC
 	}
 	public override void OnKill()
 	{
-		AvalonGlobalNPC.PhantasmBoss = -1;
 		if (!ModContent.GetInstance<DownedBossSystem>().DownedPhantasm)
 		{
 			if (Main.netMode == NetmodeID.SinglePlayer)

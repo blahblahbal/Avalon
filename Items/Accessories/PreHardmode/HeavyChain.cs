@@ -16,6 +16,6 @@ public class HeavyChain : ModItem
 	{
 		var p = player.AvalonPlayer;
 		p.FlailLaunchTime += 0.2f;
-		p.FlailSpinRange += 0.4f;
+		p.FlailSpinRange += 0.2f;
 	}
 }

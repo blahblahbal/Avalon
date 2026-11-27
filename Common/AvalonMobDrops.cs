@@ -142,6 +142,14 @@ public class AvalonMobDrops : GlobalNPC
 
 		switch (npc.type)
 		{
+			case NPCID.GiantBat:
+			case NPCID.ToxicSludge:
+			case NPCID.DiggerHead:
+				npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MeteorCrystal>(), 50));
+				break;
+			case NPCID.MeteorHead:
+				npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<MeteorCrystal>(), 50));
+				break;
 			case NPCID.Mothron:
 				npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<BrokenVigilanteTome>(), 5));
 				break;

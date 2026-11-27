@@ -6,6 +6,7 @@ namespace Avalon.Buffs.Debuffs;
 
 public class Lacerated : ModBuff
 {
+	const int BLEED_TIME = 60 * 7;
     public override void SetStaticDefaults()
     {
         Main.debuff[Type] = true;
@@ -39,9 +40,9 @@ public class Lacerated : ModBuff
         {
             npc.GetGlobalNPC<AvalonGlobalNPCInstance>().LacerateStacks++;
 		}
-		if (npc.buffTime[buffIndex] > AvalonGlobalNPC.BleedTime)
+		if (npc.buffTime[buffIndex] > BLEED_TIME)
 		{
-			npc.buffTime[buffIndex] = AvalonGlobalNPC.BleedTime;
+			npc.buffTime[buffIndex] = BLEED_TIME;
 		}
 		return false;
     }

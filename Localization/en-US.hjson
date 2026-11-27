@@ -10225,11 +10225,7 @@ Mods: {
 
 			HeavyChain: {
 				DisplayName: Heavy Chain
-				Tooltip:
-					'''
-					20% increased flail launch time
-					40% increased flail swing radius
-					'''
+				Tooltip: 20% increased flail launch time and swing radius
 			}
 
 			HeavyVine: {
@@ -10239,7 +10235,35 @@ Mods: {
 					Enables autoswing for melee weapons
 					12% increased melee and flail speed
 					20% increased flail launch time
-					60% increased flail swing radius
+					30% increased flail swing radius
+					'''
+			}
+
+			SuperBall: {
+				DisplayName: Super Ball
+				Tooltip:
+					'''
+					Flails are much bouncier
+					<left> to retract the flail when richocheting
+					'''
+			}
+
+			CloudBauble: {
+				DisplayName: Cloud Bauble
+				Tooltip: Flails jump towards the cursor when dropped
+			}
+
+			VelcroRoll: {
+				DisplayName: Velcro Roll
+				Tooltip: Flails stick to enemies
+			}
+
+			MeteorCrystal: {
+				DisplayName: Meteor Crystal
+				Tooltip:
+					'''
+					Flails slam into the ground when dropped
+					'Thanks... Isaac Newton?'
 					'''
 			}
 		}
@@ -10527,6 +10551,7 @@ Mods: {
 			Toys_PlushTeddy.DisplayName: Sack Plush Teddy
 			DarklightLanceBeam.DisplayName: Darklight Lance Beam
 			Toys_MonkeyBarrel.DisplayName: Sack Monkey Barrel
+			MeteorCrystalExplosion.DisplayName: Meteor Crystal Explosion
 		}
 
 		NPCs: {

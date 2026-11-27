@@ -17,7 +17,7 @@ public class HeavyVine : ModItem
 		var p = player.AvalonPlayer;
 		p.FlailLaunchTime += 0.2f;
 		p.FlailSpeed += 0.12f;
-		p.FlailSpinRange += 0.6f;
+		p.FlailSpinRange += 0.3f;
 	}
 	public override void AddRecipes()
 	{

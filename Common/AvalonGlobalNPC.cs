@@ -33,8 +33,6 @@ namespace Avalon.Common;
 
 public class AvalonGlobalNPC : GlobalNPC
 {
-	public static int BleedTime = 60 * 7;
-	public static int PhantasmBoss = -1;
 
 	/// <summary>
 	///     Finds a type of NPC.
