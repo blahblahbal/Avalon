@@ -176,7 +176,10 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 		{
 			if (projectile.ai[0] is (float)FlailTemplate.AIState.Ricochet or (float)FlailTemplate.AIState.Dropping)
 			{
-				float bounceMultiplier = 1;
+				bool richo = projectile.ai[0] == (float)FlailTemplate.AIState.Ricochet;
+				float bounceMultiplier = richo? 1 : 0.75f;
+				float minBounce = modPlayer.SuperBall? 4 : 1;
+
 				if (MeteorCrystalDashActive && !modPlayer.SuperBall)
 					bounceMultiplier = 0.25f;
 				int impactIntensity = 0;
@@ -188,8 +191,8 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 						impactIntensity = 1;
 					projectile.velocity.X = -oldVelocity.X * bounceMultiplier;
 
-					if (Math.Abs(oldVelocity.X) < 1)
-						projectile.velocity.X = Math.Sign(projectile.velocity.X);
+					if (Math.Abs(oldVelocity.X) < minBounce)
+						projectile.velocity.X = Math.Sign(projectile.velocity.X) * minBounce;
 				}
 				if (projectile.velocity.Y != oldVelocity.Y)
 				{
@@ -197,8 +200,8 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 					if (Math.Abs(oldVelocity.Y) > 4)
 						impactIntensity = 1;
 					projectile.velocity.Y = -oldVelocity.Y * bounceMultiplier;
-					if (Math.Abs(oldVelocity.Y) < 1)
-						projectile.velocity.Y = Math.Sign(projectile.velocity.Y);
+					if (Math.Abs(oldVelocity.Y) < minBounce)
+						projectile.velocity.Y = Math.Sign(projectile.velocity.Y) * minBounce;
 				}
 				if (impactIntensity > 0)
 				{

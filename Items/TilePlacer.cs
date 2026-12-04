@@ -1,3 +1,4 @@
+using Avalon.Common.EnemyGauntletSystem;
 using Avalon.Tiles.Furniture.Functional;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -19,6 +20,19 @@ public class TilePlacer : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<EnemyGauntletChest>(), style);
+		Item.maxStack = 1;
+		Item.consumable = false;
+		Item.accessory = true;
+		Item.vanity = true;
+		Item.rare = ItemRarityID.Expert;
+	}
+	public override void UpdateVanity(Player player)
+	{
+		EnemyGauntlet.DebugMode = true;
+	}
+	public override void UpdateEquip(Player player)
+	{
+		EnemyGauntlet.DebugMode = true;
 	}
 	public override void HoldItem(Player player)
 	{

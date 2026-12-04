@@ -14,7 +14,8 @@ internal class CattailHooks : ModHook
 {
 	public override void Load()
 	{
-		On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids += KillConjoinedGrass_PlaceThing;
+		//On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids += KillConjoinedGrass_PlaceThing;
+		On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids_int += KillConjoinedGrass_PlaceThing;
 		On_Player.DoesPickTargetTransformOnKill += PickaxeKillTile;
 		IL_Liquid.DelWater += BurnGrass;
 		//IL_WorldGen.PlantCheck += PlantTileFrameIL;
@@ -30,6 +31,42 @@ internal class CattailHooks : ModHook
 		IL_WorldGen.PlaceLilyPad += PlaceLilyPadEdit;
 		//On_TileDrawing.DrawSingleTile += LilyPadDrawingPreventer;
 	}
+
+	private void KillConjoinedGrass_PlaceThing(On_Player.orig_PlaceThing_Tiles_PlaceIt_KillGrassForSolids_int orig, Player self, int tileToCreate)
+	{
+		orig.Invoke(self, tileToCreate);
+		for (int i = Player.tileTargetX - 1; i <= Player.tileTargetX + 1; i++)
+		{
+			for (int j = Player.tileTargetY - 1; j <= Player.tileTargetY + 1; j++)
+			{
+				Tile tile = Main.tile[i, j];
+				if (!tile.HasTile || self.inventory[self.selectedItem].createTile == tile.TileType || tile.TileType != ModContent.TileType<Ickgrass>())
+				{
+					continue;
+				}
+				bool flag = true;
+				for (int k = i - 1; k <= i + 1; k++)
+				{
+					for (int l = j - 1; l <= j + 1; l++)
+					{
+						if (!WorldGen.SolidTile(k, l))
+						{
+							flag = false;
+						}
+					}
+				}
+				if (flag)
+				{
+					WorldGen.KillTile(i, j, fail: true);
+					if (Main.netMode == NetmodeID.MultiplayerClient)
+					{
+						NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j, 1f);
+					}
+				}
+			}
+		}
+	}
+
 	private bool PlaceTile(On_WorldGen.orig_PlaceTile orig, int i, int j, int Type, bool mute, bool forced, int plr, int style)
 	{
 		int num = Type;
@@ -315,40 +352,6 @@ internal class CattailHooks : ModHook
 		else
 		{
 			return orig.Invoke(self, hitCounter, damage, x, y, pickPower, bufferIndex, tileTarget);
-		}
-	}
-	private void KillConjoinedGrass_PlaceThing(On_Player.orig_PlaceThing_Tiles_PlaceIt_KillGrassForSolids orig, Player self)
-	{
-		orig.Invoke(self);
-		for (int i = Player.tileTargetX - 1; i <= Player.tileTargetX + 1; i++)
-		{
-			for (int j = Player.tileTargetY - 1; j <= Player.tileTargetY + 1; j++)
-			{
-				Tile tile = Main.tile[i, j];
-				if (!tile.HasTile || self.inventory[self.selectedItem].createTile == tile.TileType || tile.TileType != ModContent.TileType<Ickgrass>())
-				{
-					continue;
-				}
-				bool flag = true;
-				for (int k = i - 1; k <= i + 1; k++)
-				{
-					for (int l = j - 1; l <= j + 1; l++)
-					{
-						if (!WorldGen.SolidTile(k, l))
-						{
-							flag = false;
-						}
-					}
-				}
-				if (flag)
-				{
-					WorldGen.KillTile(i, j, fail: true);
-					if (Main.netMode == NetmodeID.MultiplayerClient)
-					{
-						NetMessage.SendData(MessageID.TileManipulation, -1, -1, null, 0, i, j, 1f);
-					}
-				}
-			}
 		}
 	}
 	private void GrowCattailEdit(On_WorldGen.orig_GrowCatTail orig, int x, int j)

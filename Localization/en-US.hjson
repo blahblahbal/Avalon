@@ -10143,7 +10143,11 @@ Mods: {
 
 			TilePlacer: {
 				DisplayName: Tile Placer
-				Tooltip: Change style with W and S
+				Tooltip:
+					'''
+					Change style with W and S. 
+					Equiping enables guantlet debug
+					'''
 			}
 
 			DyeSlimeBanner: {
@@ -10552,6 +10556,7 @@ Mods: {
 			DarklightLanceBeam.DisplayName: Darklight Lance Beam
 			Toys_MonkeyBarrel.DisplayName: Sack Monkey Barrel
 			MeteorCrystalExplosion.DisplayName: Meteor Crystal Explosion
+			SpikedSlimeSpike.DisplayName: Spiked Slime Spike
 		}
 
 		NPCs: {
@@ -11024,6 +11029,12 @@ Mods: {
 			BacteriumPrimeSmallMelee.DisplayName: Bacterium Minor
 			BacteriumPrimeSmallRanged.DisplayName: Bacterium Major
 			TargetMirror.DisplayName: Target Mirror
+			BlueSpikedSlime.DisplayName: Blue Spiked Slime
+			GreenSpikedSlime.DisplayName: Green Spiked Slime
+			PurpleSpikedSlime.DisplayName: Purple Spiked Slime
+			RedSpikedSlime.DisplayName: Red Spiked Slime
+			YellowSpikedSlime.DisplayName: Yellow Spiked Slime
+			BlackSpikedSlime.DisplayName: Black Spiked Slime
 		}
 
 		Buffs: {
@@ -11870,6 +11881,16 @@ Mods: {
 				DisplayName: Darklight Lance Night
 				Description: Mods.Avalon.Buffs.DarklightLanceNight.Description
 			}
+
+			EnemySpeedUp: {
+				DisplayName: Enemy Speed Up
+				Description: Mods.Avalon.Buffs.EnemySpeedUp.Description
+			}
+
+			GauntletEnemySpeedUp: {
+				DisplayName: Gauntlet Enemy Speed Up
+				Description: Mods.Avalon.Buffs.GauntletEnemySpeedUp.Description
+			}
 		}
 
 		Tiles: {
@@ -12108,6 +12129,8 @@ Mods: {
 				MapEntry1: Cursed Snow Shrine Chest
 				MapEntry2: Sand Shrine Chest
 				MapEntry3: Cursed Sand Shrine Chest
+				MapEntry4: Mods.Avalon.Tiles.EnemyGauntletChest.MapEntry4
+				MapEntry5: Mods.Avalon.Tiles.EnemyGauntletChest.MapEntry5
 			}
 
 			ContagionPot.MapEntry: Pot
