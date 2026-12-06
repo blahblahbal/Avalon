@@ -10274,10 +10274,10 @@ Mods: {
 			MechaMaidHelmetSunset: {
 				DisplayName: Mecha Maid Helmet (Sunset)
 				Tooltip:
-				'''
-				'Quite expressive for a robot.'
-				<right> to change wallpaper
-				'''
+					'''
+					'Quite expressive for a robot.'
+					<right> to change wallpaper
+					'''
 			}
 
 			MechaMaidHelmetBliss: {
@@ -10293,10 +10293,10 @@ Mods: {
 			MechaMaidHelmetOff: {
 				DisplayName: Mecha Maid Helmet (Off)
 				Tooltip:
-				'''
-				'Not expressive.'
-				<right> to change wallpaper
-				'''
+					'''
+					'Not expressive.'
+					<right> to change wallpaper
+					'''
 			}
 		}
 
@@ -11057,12 +11057,12 @@ Mods: {
 			BacteriumPrimeSmallMelee.DisplayName: Bacterium Minor
 			BacteriumPrimeSmallRanged.DisplayName: Bacterium Major
 			TargetMirror.DisplayName: Target Mirror
-			BlueSpikedSlime.DisplayName: Blue Spiked Slime
-			GreenSpikedSlime.DisplayName: Green Spiked Slime
-			PurpleSpikedSlime.DisplayName: Purple Spiked Slime
-			RedSpikedSlime.DisplayName: Red Spiked Slime
-			YellowSpikedSlime.DisplayName: Yellow Spiked Slime
-			BlackSpikedSlime.DisplayName: Black Spiked Slime
+			BlueSpikedSlime.DisplayName: Spiked Blue Slime
+			GreenSpikedSlime.DisplayName: Spiked Green Slime
+			PurpleSpikedSlime.DisplayName: Spiked Purple Slime
+			RedSpikedSlime.DisplayName: Spiked Red Slime
+			YellowSpikedSlime.DisplayName: Spiked Yellow Slime
+			BlackSpikedSlime.DisplayName: Spiked Black Slime
 		}
 
 		Buffs: {
