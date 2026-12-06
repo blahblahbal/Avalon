@@ -10270,6 +10270,34 @@ Mods: {
 					'Thanks... Isaac Newton?'
 					'''
 			}
+
+			MechaMaidHelmetSunset: {
+				DisplayName: Mecha Maid Helmet (Sunset)
+				Tooltip:
+				'''
+				'Quite expressive for a robot.'
+				<right> to change wallpaper
+				'''
+			}
+
+			MechaMaidHelmetBliss: {
+				DisplayName: Mecha Maid Helmet (Bliss)
+				Tooltip: "{$Mods.Avalon.Items.MechaMaidHelmetSunset.Tooltip}"
+			}
+
+			MechaMaidHelmetWhite: {
+				DisplayName: Mecha Maid Helmet (White)
+				Tooltip: "{$Mods.Avalon.Items.MechaMaidHelmetSunset.Tooltip}"
+			}
+
+			MechaMaidHelmetOff: {
+				DisplayName: Mecha Maid Helmet (Off)
+				Tooltip:
+				'''
+				'Not expressive.'
+				<right> to change wallpaper
+				'''
+			}
 		}
 
 		InfoDisplays: {

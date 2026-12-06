@@ -849,24 +849,59 @@ public static class ClassExtensions
 	{
 		int closest = -1;
 		float lastDistance = maxDistance;
-		for (int i = 0; i < Main.npc.Length; i++)
+		foreach(NPC e in Main.ActiveNPCs)
 		{
-			NPC npc = Main.npc[i];
-			if (invalidNPCPredicate.Invoke(npc))
+			if (invalidNPCPredicate.Invoke(e) || e == entity)
 			{
 				continue;
 			}
 
-			if (Vector2.Distance(entity.Center, npc.Center) < lastDistance)
+			if (Vector2.Distance(entity.Center, e.Center) < lastDistance)
 			{
-				lastDistance = Vector2.Distance(entity.Center, npc.Center);
-				closest = i;
+				lastDistance = Vector2.Distance(entity.Center, e.Center);
+				closest = e.whoAmI;
 			}
 		}
-
 		return closest;
 	}
+	public static int FindClosestPlayer(this Entity entity, float maxDistance, Func<Player, bool> invalidPlayerPredicate)
+	{
+		int closest = -1;
+		float lastDistance = maxDistance;
+		foreach (Player e in Main.ActivePlayers)
+		{
+			if (invalidPlayerPredicate.Invoke(e) || e == entity)
+			{
+				continue;
+			}
 
+			if (Vector2.Distance(entity.Center, e.Center) < lastDistance)
+			{
+				lastDistance = Vector2.Distance(entity.Center, e.Center);
+				closest = e.whoAmI;
+			}
+		}
+		return closest;
+	}
+	public static int FindClosestProjectile(this Entity entity, float maxDistance, Func<Projectile, bool> invalidProjectilePredicate)
+	{
+		int closest = -1;
+		float lastDistance = maxDistance;
+		foreach (Projectile e in Main.ActiveProjectiles)
+		{
+			if (invalidProjectilePredicate.Invoke(e) || e == entity)
+			{
+				continue;
+			}
+
+			if (Vector2.Distance(entity.Center, e.Center) < lastDistance)
+			{
+				lastDistance = Vector2.Distance(entity.Center, e.Center);
+				closest = e.whoAmI;
+			}
+		}
+		return closest;
+	}
 	public static void DrawGas(Texture2D texture, Color color, Projectile projectile, float spread, int iterations)
 	{
 		Rectangle frame = texture.Frame(1, Main.projFrames[projectile.type],0,projectile.frame);

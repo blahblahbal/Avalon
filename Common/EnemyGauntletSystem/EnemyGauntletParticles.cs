@@ -1,14 +1,7 @@
 ﻿using Avalon.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
-using Terraria.GameContent;
-using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
 namespace Avalon.Common.EnemyGauntletSystem;
@@ -46,7 +39,7 @@ public struct EnemyGauntletFlameParticle
 				_xFrame = Main.rand.Next(3);
 				break;
 			case EnemySpawnPortalType.Boss:
-				_xFrame = Main.rand.Next(3,6);
+				_xFrame = Main.rand.Next(3, 6);
 				break;
 		}
 	}
@@ -56,9 +49,9 @@ public struct EnemyGauntletFlameParticle
 		tex.Wait();
 		Rectangle frame = tex.Frame(6, 6, _xFrame, (TimeInWorld * 6) / _maxTime);
 		Vector2 position = new Vector2((int)_position.X / 2, (int)_position.Y / 2) * 2 - Main.screenPosition;
-		Main.spriteBatch.Draw(tex.Value, position, frame,Color.White,0,frame.Size() / 2,2,SpriteEffects.None,0);
+		Main.spriteBatch.Draw(tex.Value, position, frame, Color.White, 0, frame.Size() / 2, 2, SpriteEffects.None, 0);
 	}
-	public void Update() 
+	public void Update()
 	{
 		TimeInWorld++;
 		if (TimeInWorld > _maxTime)
@@ -71,11 +64,11 @@ public struct EnemyGauntletFlameParticle
 public class EnemyGauntletParticles : ModSystem
 {
 	public static EnemyGauntletFlameParticle[] particles = new EnemyGauntletFlameParticle[500];
-	
+
 	public static void Add(Vector2 position, Vector2 velocity, EnemySpawnPortalType portalType, float scale = 1f)
 	{
 		int oldest = 0;
-		for(int i = 0; i < particles.Length; i++)
+		for (int i = 0; i < particles.Length; i++)
 		{
 			var p = particles[i];
 			if (!p.Active)
@@ -90,12 +83,14 @@ public class EnemyGauntletParticles : ModSystem
 	}
 	public override void PostUpdateDusts()
 	{
-		if(Main.timeForVisualEffects % 2 == 0)
-		for(int i = 0; i < particles.Length; i++)
-		{
-			if (particles[i].Active)
-				particles[i].Update();
-		}
+		if (Main.timeForVisualEffects % 2 == 0)
+			for (int i = 0; i < particles.Length; i++)
+			{
+				if (particles[i].Active)
+				{
+					particles[i].Update();
+				}
+			}
 	}
 	public override void PostDrawTiles()
 	{
