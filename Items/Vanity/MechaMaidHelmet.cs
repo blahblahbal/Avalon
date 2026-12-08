@@ -1,5 +1,8 @@
+using Avalon.Buffs.AdvancedBuffs;
 using Avalon.Common.Extensions;
 using Avalon.Core;
+using Avalon.Data.Sets;
+using Avalon.PlayerDrawLayers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -18,6 +21,7 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 	const int ITEM_HEAD_FRAMES = 4;
 	public override void SetStaticDefaults()
 	{
+		ArmorSets.Head.LayerdAboveShoulder[Item.headSlot] = true;
 		Main.RegisterItemAnimation(Type, new DrawAnimationVertical(-1, ITEM_HEAD_FRAMES));
 	}
 	public virtual int TransformItem => 0;
@@ -58,6 +62,8 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 	}
 	public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
 	{
+		if (methodName != OverShoulderHeads.METHOD_NAME)
+			return false;
 		DrawData d = drawData;
 		Player p = drawInfo.drawPlayer;
 		int frameWidth = d.texture.Width / 9;
@@ -73,6 +79,7 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 		bool unhealthy = p.statLife < p.statLifeMax * 0.8f || p.lifeRegenTime < 300;
 
 		d.origin += new Vector2(2, 4) - Main.OffsetsPlayerHeadgear[p.bodyFrame.Y / p.bodyFrame.Height];
+
 		Color glowColor = p.GetImmuneAlpha(Color.White, 0) * (1f - drawInfo.shadow);
 
 		if (p.dead || p.afkCounter > disinterestTime * 3 || p.sleeping.timeSleeping > 160)
@@ -120,7 +127,7 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 
 		// facial expressions
 
-		if (lowestHealth || p.immune || p.gross)
+		if (lowestHealth || p.immune || p.gross || p.panic)
 			eyeFrame = 3;
 		else if ((p.ItemAnimationActive && p.HeldItem.damage > 0 && !p.HeldItem.IsTool()))
 			eyeFrame = 2;
@@ -149,8 +156,18 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 			{
 				if (p.tipsy || p.loveStruck)
 					eyeFrame = 4;
-				else if (p.HasBuff(BuffID.Rage))
-					eyeFrame = 2;
+				//else
+				//{
+				//	int advRage = ModContent.BuffType<AdvRage>();
+				//	for (int i = 0; i < p.buffType.Length; i++)
+				//	{
+				//		if (p.buffTime[Type] > 0 && p.buffType[i] == BuffID.Rage || p.buffType[i] == advRage)
+				//		{
+				//			eyeFrame = 2;
+				//			break;
+				//		}
+				//	}
+				//}
 			}
 			eyeXFrame += (int)p.eyeHelper.CurrentEyeFrame;
 		}
