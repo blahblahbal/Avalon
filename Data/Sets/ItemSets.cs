@@ -46,6 +46,7 @@ using Avalon.Items.Tools.Hardmode;
 using Avalon.Items.Tools.PreHardmode;
 using Avalon.Items.Tools.Superhardmode;
 using Avalon.Items.Vanity;
+using Avalon.Items.Vanity.Dungeon;
 using Avalon.Items.Weapons.Blah.Blahncher;
 using Avalon.Items.Weapons.Blah.EnergyBlade;
 using Avalon.Items.Weapons.Blah.Staff;
@@ -794,9 +795,9 @@ public static class ItemSets
 		//{ 3144, ItemType<FeroziumBullet>() },
 		//{ 3145, ItemType<FeroziumArrow>() },
 		//{ 3146, ItemType<HauntedCross>() },
-		{ 3147, ItemType<HellArmoredHelmet>() },
-		{ 3148, ItemType<HellBlazingChestplate>() },
-		{ 3149, ItemType<HellArmoredGreaves>() },
+		{ 3147, ItemType<MoltenLegionHeadgear>() },
+		{ 3148, ItemType<MoltenLegionChestplate>() },
+		{ 3149, ItemType<MoltenLegionGreaves>() },
 		{ 3150, ItemID.None }, // solarium rod
 		{ 3151, ItemID.None }, // solarium ore
 		{ 3152, ItemID.None }, // solarium star
@@ -1312,12 +1313,12 @@ public static class ItemSets
 		{ 3662, ItemType<Snotpiranha>() },
 		//{ 3663, ItemType<DarkfinTigerfish>() },
 		//{ 3664, ItemType<Blightkoi>() },
-		{ 3665, ItemType<DungeonHelmet>() },
-		{ 3666, ItemType<DungeonPlateMail>() },
-		{ 3667, ItemType<DungeonPants>() },
-		{ 3668, ItemType<RustyHelmet>() },
-		{ 3669, ItemType<RustedChestplate>() },
-		{ 3670, ItemType<RustedArmyGreaves>() },
+		{ 3665, ItemType<MarchingBonesHelmet>() },
+		{ 3666, ItemType<MarchingBonesPlateMail>() },
+		{ 3667, ItemType<MarchingBonesLeggings>() },
+		{ 3668, ItemType<RustedCompanyHelmet>() },
+		{ 3669, ItemType<RustedCompanyChestplate>() },
+		{ 3670, ItemType<RustedCompanyGreaves>() },
 		{ 3671, ItemType<HiddenBlade>() },
 		{ 3672, ItemType<AmmoMagazine>() },
 		{ 3673, ItemType<Bayonet>() },

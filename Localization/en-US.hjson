@@ -8587,36 +8587,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			DungeonHelmet: {
-				DisplayName: Dungeon Helmet
-				Tooltip: ""
-			}
-
-			DungeonPants: {
-				DisplayName: Dungeon Pants
-				Tooltip: ""
-			}
-
-			DungeonPlateMail: {
-				DisplayName: Dungeon Plate Mail
-				Tooltip: ""
-			}
-
-			HellArmoredGreaves: {
-				DisplayName: Hell Armored Greaves
-				Tooltip: ""
-			}
-
-			HellArmoredHelmet: {
-				DisplayName: Hell Armored Helmet
-				Tooltip: ""
-			}
-
-			HellBlazingChestplate: {
-				DisplayName: Hell Blazing Chestplate
-				Tooltip: ""
-			}
-
 			PhantomMask: {
 				DisplayName: Phantom Mask
 				Tooltip: ""
@@ -8629,21 +8599,6 @@ Mods: {
 
 			PhantomShirt: {
 				DisplayName: Phantom Shirt
-				Tooltip: ""
-			}
-
-			RustedArmyGreaves: {
-				DisplayName: Rusted Army Greaves
-				Tooltip: ""
-			}
-
-			RustedChestplate: {
-				DisplayName: Rusted Chestplate
-				Tooltip: ""
-			}
-
-			RustyHelmet: {
-				DisplayName: Rusty Helmet
 				Tooltip: ""
 			}
 
@@ -10297,6 +10252,106 @@ Mods: {
 					'Not expressive.'
 					<right> to change wallpaper
 					'''
+			}
+
+			MoltenLegionChainmail: {
+				DisplayName: Molten Legion Chainmail
+				Tooltip: ""
+			}
+
+			MoltenLegionChestplate: {
+				DisplayName: Molten Legion Chestplate
+				Tooltip: ""
+			}
+
+			MoltenLegionGreaves: {
+				DisplayName: Molten Legion Greaves
+				Tooltip: ""
+			}
+
+			MoltenLegionHeadgear: {
+				DisplayName: Molten Legion Headgear
+				Tooltip: ""
+			}
+
+			MoltenLegionHelmet: {
+				DisplayName: Molten Legion Helmet
+				Tooltip: ""
+			}
+
+			MoltenLegionKabuto: {
+				DisplayName: Molten Legion Kabuto
+				Tooltip: ""
+			}
+
+			MoltenLegionLeggings: {
+				DisplayName: Molten Legion Leggings
+				Tooltip: ""
+			}
+
+			MoltenLegionPlatemail: {
+				DisplayName: Molten Legion Platemail
+				Tooltip: ""
+			}
+
+			RustedCompanyChestplate: {
+				DisplayName: Rusted Company Chestplate
+				Tooltip: ""
+			}
+
+			RustedCompanyGreaves: {
+				DisplayName: Rusted Company Greaves
+				Tooltip: ""
+			}
+
+			RustedCompanyHelmet: {
+				DisplayName: Rusted Company Helmet
+				Tooltip: ""
+			}
+
+			RustedCompanyBoots: {
+				DisplayName: Rusted Company Boots
+				Tooltip: ""
+			}
+
+			RustedCompanyHauberk: {
+				DisplayName: Rusted Company Hauberk
+				Tooltip: ""
+			}
+
+			RustedCompanyHood: {
+				DisplayName: Rusted Company Hood
+				Tooltip: ""
+			}
+
+			MarchingBonesGreathelm: {
+				DisplayName: Marching Bones Greathelm
+				Tooltip: ""
+			}
+
+			MarchingBonesHelmet: {
+				DisplayName: Marching Bones Helmet
+				Tooltip: ""
+			}
+
+			MarchingBonesLeggings: {
+				DisplayName: Marching Bones Leggings
+				Tooltip: ""
+			}
+
+			MarchingBonesPickelhaube: {
+				DisplayName: Marching Bones Pickelhaube
+				Tooltip: ""
+			}
+
+			MarchingBonesPlateMail: {
+				DisplayName: Marching Bones Plate Mail
+				Tooltip: ""
+			}
+
+			MarchingBonesSallet: {
+				DisplayName: Marching Bones Sallet
+				Tooltip: ""
 			}
 		}
 

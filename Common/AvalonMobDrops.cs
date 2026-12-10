@@ -33,6 +33,7 @@ using Avalon.Items.Weapons.Melee.Maces;
 using Avalon.Items.Weapons.Ranged.Longbows;
 using Avalon.Items.Weapons.Magic.Tomes;
 using Avalon.Items.Weapons.Magic.Wands;
+using Avalon.Items.Vanity.Dungeon;
 
 namespace Avalon.Common;
 
@@ -116,20 +117,20 @@ public class AvalonMobDrops : GlobalNPC
 		if (npc.type is NPCID.HellArmoredBones or NPCID.HellArmoredBonesSpikeShield or NPCID.HellArmoredBonesMace
 			or NPCID.HellArmoredBonesSword)
 		{
-			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<HellArmoredHelmet>(),
-				ModContent.ItemType<HellBlazingChestplate>(), ModContent.ItemType<HellArmoredGreaves>()));
+			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<MoltenLegionHeadgear>(),
+				ModContent.ItemType<MoltenLegionChestplate>(), ModContent.ItemType<MoltenLegionGreaves>()));
 		}
 		if (npc.type is NPCID.RustyArmoredBonesAxe or NPCID.RustyArmoredBonesFlail or NPCID.RustyArmoredBonesSword
 			or NPCID.RustyArmoredBonesSwordNoArmor)
 		{
-			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<RustyHelmet>(),
-				ModContent.ItemType<RustedChestplate>(), ModContent.ItemType<RustedArmyGreaves>()));
+			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<RustedCompanyHelmet>(),
+				ModContent.ItemType<RustedCompanyChestplate>(), ModContent.ItemType<RustedCompanyGreaves>()));
 		}
 		if (npc.type is NPCID.BlueArmoredBones or NPCID.BlueArmoredBonesMace or NPCID.BlueArmoredBonesNoPants
 			or NPCID.BlueArmoredBonesSword)
 		{
-			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<DungeonHelmet>(),
-				ModContent.ItemType<DungeonPlateMail>(), ModContent.ItemType<DungeonPants>()));
+			npcLoot.Add(ItemDropRule.OneFromOptions(55, ModContent.ItemType<MarchingBonesHelmet>(),
+				ModContent.ItemType<MarchingBonesPlateMail>(), ModContent.ItemType<MarchingBonesLeggings>()));
 		}
 		if (npc.type == NPCID.DungeonSpirit)
 		{

@@ -3,13 +3,121 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Linq;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Terraria.ObjectData;
 
 namespace Avalon.Common;
 public static class AvalonUtils
 {
+	public static Color PlayerBuffAndEffectColor(ref PlayerDrawSet drawInfo, Color color)
+	{
+		float num13 = color.R / 255f;
+		float num14 = color.G / 255f;
+		float num15 = color.B / 255f;
+		float num16 = color.A / 255f;
+		var drawPlayer = drawInfo.drawPlayer;
+
+		if (drawPlayer.poisoned)
+		{
+
+			num13 *= 0.65f;
+			num15 *= 0.75f;
+		}
+		if (drawPlayer.venom)
+		{
+			num14 *= 0.45f;
+			num13 *= 0.75f;
+		}
+		if (drawPlayer.onFire)
+		{
+			num15 *= 0.6f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.onFire3)
+		{
+			num15 *= 0.6f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.drippingSlime)
+		{
+			num13 *= 0.8f;
+			num14 *= 0.8f;
+		}
+		if (drawPlayer.drippingSparkleSlime)
+		{
+			num13 *= 0.94f;
+			num14 *= 0.82f;
+		}
+		if (drawPlayer.ichor)
+			num15 = 0f;
+		if (drawPlayer.burned)
+		{
+			num13 = 1f;
+			num15 *= 0.6f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.onFrostBurn)
+		{
+			num13 *= 0.5f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.onFrostBurn2)
+		{
+			num13 *= 0.5f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.onFire2)
+		{
+			num15 *= 0.6f;
+			num14 *= 0.7f;
+		}
+		if (drawPlayer.noItems)
+		{
+			num14 *= 0.8f;
+			num13 *= 0.65f;
+		}
+
+		if (drawPlayer.blind)
+		{
+			num14 *= 0.65f;
+			num13 *= 0.7f;
+		}
+
+		if (drawPlayer.bleed)
+		{
+			num14 *= 0.9f;
+			num15 *= 0.9f;
+		}
+		if (drawPlayer.stinky) //&& FocusHelper.AllowPlayerToEmitEffects)
+		{
+			num13 *= 0.7f;
+			num15 *= 0.55f;
+		}
+		if (drawPlayer.slowOgreSpit) //&& FocusHelper.AllowPlayerToEmitEffects)
+		{
+			num13 *= 0.6f;
+			num15 *= 0.45f;
+		}
+		if (drawPlayer.witheredArmor) //&& FocusHelper.AllowPlayerToEmitEffects)
+		{
+			num14 *= 0.5f;
+			num13 *= 0.75f;
+		}
+		bool fullBright = false;
+		PlayerLoader.DrawEffects(drawInfo, ref num13, ref num14, ref num15, ref num16, ref fullBright);
+		return new Color(num13, num14, num15, num16);
+	}
+	public static Color PlayerGlowColor(ref PlayerDrawSet drawInfo, Color color)
+	{
+		return PlayerBuffAndEffectColor(ref drawInfo, drawInfo.drawPlayer.GetImmuneAlpha(color, drawInfo.shadow));
+	}
+	public static Rectangle SingleFrameHelmetSourceRect(Player p)
+	{
+		return new Rectangle(0, 2 - (int)Main.OffsetsPlayerHeadgear[(p.bodyFrame.Y / p.bodyFrame.Height)].Y, p.bodyFrame.Width, p.bodyFrame.Height);
+	}
 	public static bool SolidCollisionWithFunctionalTopSurfaceDetection(Vector2 Position, int Width, int Height, bool acceptTopSurfaces)
 	{
 		int value = (int)(Position.X / 16f) - 1;

@@ -1,4 +1,5 @@
 using Avalon.Buffs.AdvancedBuffs;
+using Avalon.Common;
 using Avalon.Common.Extensions;
 using Avalon.Core;
 using Avalon.Data.Sets;
@@ -75,12 +76,12 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 		int eyeFrame = 0;
 		int eyeXFrame = 2;
 		int disinterestTime = 60 * 15;
-		bool lowestHealth = p.statLife < p.statLifeMax * 0.2f || p.lifeRegen < -4;
-		bool unhealthy = p.statLife < p.statLifeMax * 0.8f || p.lifeRegenTime < 300;
+		bool lowestHealth = !drawInfo.drawPlayer.isDisplayDollOrInanimate && (p.statLife < p.statLifeMax * 0.2f || p.lifeRegen < -4);
+		bool unhealthy = !drawInfo.drawPlayer.isDisplayDollOrInanimate && (p.statLife < p.statLifeMax * 0.8f || p.lifeRegenTime < 300);
 
 		d.origin += new Vector2(2, 4) - Main.OffsetsPlayerHeadgear[p.bodyFrame.Y / p.bodyFrame.Height];
 
-		Color glowColor = p.GetImmuneAlpha(Color.White, 0) * (1f - drawInfo.shadow);
+		Color glowColor = AvalonUtils.PlayerGlowColor(ref drawInfo, Color.White);
 
 		if (p.dead || p.afkCounter > disinterestTime * 3 || p.sleeping.timeSleeping > 160)
 		{
@@ -212,7 +213,7 @@ public class MechaMaidHelmet(int defaultHeadFrame = 0, int itemFrame = 0) : ModI
 		DrawData light = d with { sourceRect = d.sourceRect.Value with { X = frameWidth * 8, Y = 0 }, color = glowColor };
 		if(lightColor != Color.Transparent)
 		{
-			light.color = lightColor;
+			light.color = AvalonUtils.PlayerGlowColor(ref drawInfo,lightColor);
 			light.sourceRect = d.sourceRect.Value with { X = frameWidth * 8, Y = frameHeight };
 		}
 		drawInfo.DrawDataCache.Add(light);

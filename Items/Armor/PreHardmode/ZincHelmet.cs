@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Data.Sets;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
@@ -9,6 +10,10 @@ namespace Avalon.Items.Armor.PreHardmode;
 [AutoloadEquip(EquipType.Head)]
 public class ZincHelmet : ModItem
 {
+	public override void SetStaticDefaults()
+	{
+		ArmorSets.Head.LayerdAboveShoulder[Item.headSlot] = true;
+	}
 	public override void SetDefaults()
 	{
 		Item.DefaultToArmor(4);
