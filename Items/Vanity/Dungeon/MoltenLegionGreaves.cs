@@ -22,7 +22,7 @@ public class MoltenLegionGreaves : ModItem
 	public override Color? GetAlpha(Color lightColor) => new Color(255, Math.Max(lightColor.G, (byte)175), lightColor.B);
 	public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
 	{
-		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, GetAlpha(drawInfo.colorArmorHead).Value);
+		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, drawInfo.drawPlayer.isFullbright ? Color.White : GetAlpha(drawInfo.colorArmorHead).Value);
 		return base.ModifyEquipTextureDraw(ref drawInfo, ref drawData, equipTexture, methodName);
 	}
 }

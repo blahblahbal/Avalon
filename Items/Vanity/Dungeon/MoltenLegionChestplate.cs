@@ -29,7 +29,7 @@ public class MoltenLegionChestplate : ModItem
 			drawData.origin += new Vector2(drawInfo.playerEffect.HasFlag(SpriteEffects.FlipHorizontally) ? -1 : 1, 1);
 			drawData.rotation = 0;
 		}
-		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, GetAlpha(drawInfo.colorArmorHead).Value);
+		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, drawInfo.drawPlayer.isFullbright? Color.White : GetAlpha(drawInfo.colorArmorHead).Value);
 		return true;
 	}
 }
@@ -39,7 +39,7 @@ public class MoltenLegionChainmail : MoltenLegionChestplate
 	public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
 	{
 		drawInfo.compShoulderOverFrontArm = (MathF.Abs(drawInfo.compositeFrontArmRotation) < 2.3f && drawInfo.drawPlayer.compositeFrontArm.enabled) || ((drawInfo.drawPlayer.bodyFrame.Y / drawInfo.drawPlayer.bodyFrame.Height) is 0 or 3 or 4 or > 5);
-		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, GetAlpha(drawInfo.colorArmorHead).Value);
+		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, drawInfo.drawPlayer.isFullbright ? Color.White : GetAlpha(drawInfo.colorArmorHead).Value);
 		return true;
 	}
 }
@@ -55,7 +55,7 @@ public class MoltenLegionPlatemail : MoltenLegionChestplate
 			drawData.rotation = 0;
 		}
 
-		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, GetAlpha(drawInfo.colorArmorHead).Value);
+		drawData.color = drawData.color = AvalonUtils.PlayerGlowColor(ref drawInfo, drawInfo.drawPlayer.isFullbright ? Color.White : GetAlpha(drawInfo.colorArmorHead).Value);
 		return base.ModifyEquipTextureDraw(ref drawInfo, ref drawData, equipTexture, methodName);
 	}
 }
