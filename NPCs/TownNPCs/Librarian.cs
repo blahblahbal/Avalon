@@ -4,6 +4,7 @@ using Avalon.Items.Accessories.Info;
 using Avalon.Items.Material;
 using Avalon.Items.Material.TomeMats;
 using Avalon.Items.Placeable.Crafting;
+using Avalon.Items.Vanity;
 using Avalon.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -163,34 +164,8 @@ public class Librarian : ModNPC
         {
             return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Second", Main.npc[AvalonGlobalNPC.FindATypeOfNPC(NPCID.DyeTrader)].GivenName);
         }
-
-        switch (Main.rand.Next(11))
-        {
-            case 0:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Third");
-            case 1:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Fourth");
-            case 2:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Fifth");
-            case 3:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Sixth");
-            case 4:
-                return "買點東西，什麼都買。 " + Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Seventh");
-            case 5:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Eighth");
-            case 6:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Ninth");
-            case 7:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Tenth");
-            case 8:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Eleventh");
-            case 9:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Twelfth");
-            case 10:
-                return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue.Thirteenth"); // add genie pets
-        }
-
-        return "";
+		int rand = Main.rand.Next(11);
+		return Language.GetTextValue("Mods.Avalon.NPCs.Librarian.Dialogue." + rand);
     }
 
     public override void SetChatButtons(ref string button, ref string button2)
@@ -219,8 +194,9 @@ public class Librarian : ModNPC
             shopCustomPrice = 75000
         });
         shop.Add(new Item(ItemID.Book));
-        // in hardmode
-        shop.Add(new Item(ModContent.ItemType<MysticalTomePage>())
+		shop.Add(new Item(ModContent.ItemType<ReadingGlasses>()));
+		// in hardmode
+		shop.Add(new Item(ModContent.ItemType<MysticalTomePage>())
         {
             shopCustomPrice = 20000
         }, Condition.Hardmode);

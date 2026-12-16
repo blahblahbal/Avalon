@@ -10,7 +10,7 @@ public class SavannaLily : ModItem
 {
 	public override void SetStaticDefaults()
 	{
-		ArmorIDs.Head.Sets.DrawFullHair[EquipLoader.GetEquipSlot(ExxoAvalonOrigins.Mod, "SavannaLily", EquipType.Head)] = true;
+		ArmorIDs.Head.Sets.DrawFullHair[Item.headSlot] = true;
 	}
 
 	public override void SetDefaults()

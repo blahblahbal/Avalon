@@ -1,4 +1,5 @@
 ﻿using Avalon.Core;
+using Daybreak.Common.Rendering;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -94,14 +95,8 @@ public class EnemyGauntletParticles : ModSystem
 	}
 	public override void PostDrawTiles()
 	{
-		Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, AssetReferences.Effects.Black.Asset.Value, Main.Transform);
-		for (int i = 0; i < particles.Length; i++)
-		{
-			if (particles[i].Active)
-				particles[i].Draw();
-		}
-		Main.spriteBatch.End();
-
+		//Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+		var target = ScreenspaceTargetPool.Shared.Rent(Main.instance.GraphicsDevice);
 		BlendState bs = new()
 		{
 			AlphaBlendFunction = BlendFunction.Max,
@@ -111,12 +106,26 @@ public class EnemyGauntletParticles : ModSystem
 			ColorDestinationBlend = Blend.One,
 			AlphaDestinationBlend = Blend.One,
 		};
-		Main.spriteBatch.Begin(SpriteSortMode.Deferred, bs, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-		for (int i = 0; i < particles.Length; i++)
+
+		using (target.Scope(true,Color.Transparent))
 		{
-			if (particles[i].Active)
-				particles[i].Draw();
+			Main.spriteBatch.Begin(SpriteSortMode.Deferred, bs, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+			for (int i = 0; i < particles.Length; i++)
+			{
+				if (particles[i].Active)
+					particles[i].Draw();
+			}
+			Main.spriteBatch.End();
 		}
+		/*+ new Vector2(2, 2).RotatedBy(i * MathHelper.PiOver2).Transform(Matrix.CreateScale(Main.Transform.M11, Main.Transform.M22, Main.Transform.M33))*/
+
+		Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, null, Matrix.Identity);
+		for(int i = 0; i < 4; i++)
+		{
+			Main.spriteBatch.Draw(target.Target, new Vector2(2, 0).RotatedBy(i * MathHelper.PiOver2).Transform(Matrix.CreateScale(Main.Transform.M11, Main.Transform.M22, Main.Transform.M33)), Color.White with { A = 255 } * 0.3f);
+		}
+		Main.spriteBatch.Draw(target.Target, Vector2.Zero, Color.White);
 		Main.spriteBatch.End();
+		ScreenspaceTargetPool.Shared.Return(target);
 	}
 }

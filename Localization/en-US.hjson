@@ -8176,7 +8176,11 @@ Mods: {
 
 			ForsakenRelic: {
 				DisplayName: Forsaken Relic
-				Tooltip: Increases damage by 25% and critical strike chance by 7% while invincible
+				Tooltip:
+					'''
+					Increases damage by 25% and critical strike chance by 7% while invincible
+					Significantly less powerful if the damage came from a tile
+					'''
 			}
 
 			ForsakenCross: {
@@ -10353,6 +10357,21 @@ Mods: {
 				DisplayName: Marching Bones Sallet
 				Tooltip: ""
 			}
+
+			BlockHead: {
+				DisplayName: Block Head
+				Tooltip: ""
+			}
+
+			ReadingGlasses: {
+				DisplayName: Reading Glasses
+				Tooltip: ""
+			}
+
+			CyclopsEyeball: {
+				DisplayName: Cyclops Eyeball
+				Tooltip: ""
+			}
 		}
 
 		InfoDisplays: {
@@ -10968,19 +10987,19 @@ Mods: {
 				Bestiary: The Librarian fled his homeland when mysterious otherworldly beings invaded. He seems to be much happier here.
 
 				Dialogue: {
-					First: My home is fraught with Wraiths. I'm deathly afraid of them; please keep them away.
-					Second: Wow, {0}'s services are free? Where I'm from, you have to pay an arm and a leg to dye clothes...
-					Third: I come from a distant land, one where there are many races. It doesn't appear that you are any of those races, however.
-					Fourth: This area is quite different from what I'm used to. People where I'm from spend loads to get virtual clothes.
-					Fifth: ...okay. I've got your grade seventeen fifth cast weapon materials ready. *click* Sorry, did you need something?
-					Sixth: How do you people deal with being two-dimensional?
-					Seventh: Oops, sorry about that. I was just speaking to a friend of mine from home.
-					Eighth: Psionic Infusion, Spark, Chant of Chi, Tide Spirit, Sandburst Blast, Stone Smasher, macro. What? Just setting up my strategy for this nuke.
-					Ninth: Pan Gu is the creator of my land. Who created yours? ... Redigit? Never heard of them.
-					Tenth: You should consider the Tome Forge. It's my own invention!
-					Eleventh: When the Changelings took over the Western Steppes, I fled to this land. I already like it better.
-					Twelfth: Wait, you get loot after defeating a boss more than once per day?!
-					Thirteenth: It's very strange to not see fairies flying around everyone. Why don't you buy one from me?
+					0: My home is fraught with Wraiths. I'm deathly afraid of them; please keep them away.
+					1: Wow, {0}'s services are free? Where I'm from, you have to pay an arm and a leg to dye clothes...
+					2: I come from a distant land, one where there are many races. It doesn't appear that you are any of those races, however.
+					3: This area is quite different from what I'm used to. People where I'm from spend loads to get virtual clothes.
+					4: ...okay. I've got your grade seventeen fifth cast weapon materials ready. *click* Sorry, did you need something?
+					5: How do you people deal with being two-dimensional?
+					6: 買點東西，什麼都買。 Oops, sorry about that. I was just speaking to a friend of mine from home.
+					7: Psionic Infusion, Spark, Chant of Chi, Tide Spirit, Sandburst Blast, Stone Smasher, macro. What? Just setting up my strategy for this nuke.
+					8: Pan Gu is the creator of my land. Who created yours? ... Redigit? Never heard of them.
+					9: You should consider the Tome Forge. It's my own invention!
+					10: When the Changelings took over the Western Steppes, I fled to this land. I already like it better.
+					11: Wait, you get loot after defeating a boss more than once per day?!
+					12: It's very strange to not see fairies flying around everyone. Why don't you buy one from me?
 				}
 
 				Shop: Shop

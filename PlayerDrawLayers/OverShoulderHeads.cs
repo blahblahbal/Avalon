@@ -22,22 +22,22 @@ public class OverShoulderHeads : ILoadable
 
 	private static bool _ActuallyDrawTheItemThisTime = false;
 	private static bool _ActuallyDrawTheProjThisTime = false;
-	private static bool _NeedsToDrawSkinHand = false;
 	private static bool _Original_armorHidesArms = false;
 	private static bool _Original_armorHidesHands = false;
 	private void On_PlayerDrawLayers_DrawHeldProj(On_PlayerDrawLayers.orig_DrawHeldProj orig, PlayerDrawSet drawinfo, Projectile proj)
 	{
-		if (_ActuallyDrawTheProjThisTime && ArmorSets.Head.LayerdAboveShoulder[drawinfo.drawPlayer.head])
+		if (_ActuallyDrawTheProjThisTime || (drawinfo.drawPlayer.head > 0 && !ArmorSets.Head.LayerdAboveShoulder[drawinfo.drawPlayer.head]) || drawinfo.drawPlayer.head <= 0)
 		{
-			_ActuallyDrawTheProjThisTime = false;
 			orig(drawinfo, proj);
 		}
 		else
-			orig(drawinfo, proj);
+		{
+			Main.instance.PrepareDrawnProjectileDrawing(proj);
+		}
 	}
 	private void On_PlayerDrawLayers_DrawPlayer_27_HeldItem(On_PlayerDrawLayers.orig_DrawPlayer_27_HeldItem orig, ref PlayerDrawSet drawinfo)
 	{
-		if (_ActuallyDrawTheItemThisTime || !(drawinfo.drawPlayer.head != -1 && ArmorSets.Head.LayerdAboveShoulder[drawinfo.drawPlayer.head]))
+		if (_ActuallyDrawTheItemThisTime || (drawinfo.drawPlayer.head >= 0 && !ArmorSets.Head.LayerdAboveShoulder[drawinfo.drawPlayer.head]) || drawinfo.drawPlayer.head <= 0)
 		{
 			_ActuallyDrawTheItemThisTime = false;
 			orig(ref drawinfo);
@@ -53,6 +53,7 @@ public class OverShoulderHeads : ILoadable
 					DrawTheThing(ref drawinfo);
 				_ActuallyDrawTheItemThisTime = true;
 				_ActuallyDrawTheProjThisTime = true;
+
 				Terraria.DataStructures.PlayerDrawLayers.DrawPlayer_27_HeldItem(ref drawinfo);
 				if (drawinfo.drawPlayer.heldProj != -1)
 					Terraria.DataStructures.PlayerDrawLayers.DrawHeldProj(drawinfo, Main.projectile[drawinfo.drawPlayer.heldProj]);
@@ -171,10 +172,10 @@ public class OverShoulderHeads : ILoadable
 		if (drawinfo.drawPlayer.head != -1 && ArmorSets.Head.LayerdAboveShoulder[drawinfo.drawPlayer.head])
 		{
 			bool drawBeforeArm = drawinfo.hideCompositeShoulders;
-			_ActuallyDrawTheItemThisTime = true;
-			_ActuallyDrawTheProjThisTime = true;
 			if (context == CompositePlayerDrawContext.FrontArm)
 			{
+				_ActuallyDrawTheItemThisTime = true;
+				_ActuallyDrawTheProjThisTime = true;
 				drawinfo.armorHidesArms = _Original_armorHidesArms;
 				drawinfo.armorHidesHands = _Original_armorHidesHands;
 
@@ -189,7 +190,11 @@ public class OverShoulderHeads : ILoadable
 
 			if (!drawBeforeArm && context == CompositePlayerDrawContext.FrontShoulder)
 			{
+
 				DrawTheThing(ref drawinfo);
+				Terraria.DataStructures.PlayerDrawLayers.DrawPlayer_27_HeldItem(ref drawinfo);
+				if (drawinfo.drawPlayer.heldProj != -1)
+					Terraria.DataStructures.PlayerDrawLayers.DrawHeldProj(drawinfo, Main.projectile[drawinfo.drawPlayer.heldProj]);
 			}
 		}
 		else

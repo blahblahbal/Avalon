@@ -40,22 +40,22 @@ public class BlueRarity : ModRarity //12
             return ModContent.RarityType<MagentaRarity>();
         }
 
-        if (offset > 1)
+        else if (offset > 1)
         {
             return ModContent.RarityType<TealRarity>();
         }
 
-        if (offset == -1)
+        else if (offset == -1)
         {
             return ItemRarityID.Purple;
         }
 
-        if (offset < -1)
+        else if (offset < -1)
         {
             return ItemRarityID.Red;
         }
 
-        return Type; // no 'lower' tier to go to, so return the type of this rarity.
+        return Type;
     }
 }
 /// <summary>
@@ -72,17 +72,17 @@ public class MagentaRarity : ModRarity //13
             return ModContent.RarityType<TealRarity>();
         }
 
-        if (offset > 1)
+        else if (offset > 1)
         {
             return ModContent.RarityType<FireOrangeRarity>();
         }
 
-        if (offset == -1)
+		else if(offset == -1)
         {
             return ModContent.RarityType<BlueRarity>();
         }
 
-        if (offset < -1)
+		if (offset < -1)
         {
             return ItemRarityID.Purple;
         }
@@ -99,22 +99,23 @@ public class TealRarity : ModRarity //14
 
     public override int GetPrefixedRarity(int offset, float valueMult)
     {
-        if (offset == 1)
+
+		if (offset == 1)
         {
             return ModContent.RarityType<FireOrangeRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<YellowGreenRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<MagentaRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<BlueRarity>();
         }
@@ -136,17 +137,17 @@ public class FireOrangeRarity : ModRarity //16
             return ModContent.RarityType<YellowGreenRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<DarkRedRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<TealRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<MagentaRarity>();
         }
@@ -168,17 +169,17 @@ public class YellowGreenRarity : ModRarity //17
             return ModContent.RarityType<DarkRedRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<DarkGreenRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<FireOrangeRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<TealRarity>();
         }
@@ -200,17 +201,17 @@ public class DarkRedRarity : ModRarity //18
             return ModContent.RarityType<DarkGreenRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<BrownRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<YellowGreenRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<FireOrangeRarity>();
         }
@@ -232,17 +233,17 @@ public class DarkGreenRarity : ModRarity //19
             return ModContent.RarityType<BrownRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<BrownRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<DarkRedRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<YellowGreenRarity>();
         }
@@ -261,17 +262,17 @@ public class BrownRarity : ModRarity //20
             return ModContent.RarityType<BrownRarity>();
         }
 
-        if (offset > 1)
+		else if (offset > 1)
         {
             return ModContent.RarityType<BrownRarity>();
         }
 
-        if (offset == -1)
+		else if (offset == -1)
         {
             return ModContent.RarityType<DarkGreenRarity>();
         }
 
-        if (offset < -1)
+		else if (offset < -1)
         {
             return ModContent.RarityType<DarkRedRarity>();
         }
