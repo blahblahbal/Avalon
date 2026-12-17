@@ -14,7 +14,7 @@ public class PossessedFlamesaw : ModItem
 	{
 		Item.DefaultToProjectileSword(ModContent.ProjectileType<PossessedFlamesawProj>(), 95, 9f, 20f, 15, 15, false, noMelee: true, width: 46, height: 16);
 		Item.noUseGraphic = true;
-		Item.rare = ModContent.RarityType<BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 40);
 	}
 	public override bool AltFunctionUse(Player player)

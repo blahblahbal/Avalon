@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Avalon.Tiles.Furniture.Functional;
 using Terraria;
 using Terraria.ID;
@@ -17,7 +18,7 @@ public class EctoplasmicBeacon : ModItem
 		Item.DefaultToSpawner(width: 14, height: 28);
 		Item.useStyle = ItemUseStyleID.None;
 		//Item.useStyle = ItemUseStyleID.HoldUp;
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 	}
 
 	//public override bool CanUseItem(Player player)

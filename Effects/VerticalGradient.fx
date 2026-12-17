@@ -8,7 +8,7 @@ float TextureHeight;
 float4 ChangePixel(float4 color : COLOR0, float2 texCoord : TEXCOORD0) : COLOR0
 {
     float4 tex = tex2D(TextureSampler, texCoord);
-    return tex * lerp(Color1, Color2, clamp((texCoord.y * 3.25) - 1.15,0,1)) * color;
+    return tex * lerp(Color1, Color2, pow(clamp((texCoord.y - 0.15) * 3, 0, 1),2)) * color;
 }
 
 technique PixelChange

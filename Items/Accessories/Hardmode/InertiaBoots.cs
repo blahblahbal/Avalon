@@ -1,5 +1,6 @@
 using Avalon.Common.Players;
 using Avalon.Items.Armor.Hardmode;
+using Avalon.Rarities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -19,7 +20,7 @@ public class InertiaBoots : ModItem
 	{
 		Item.DefaultToAccessory();
 		Item.defense = 4;
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 16, 45);
 	}
 

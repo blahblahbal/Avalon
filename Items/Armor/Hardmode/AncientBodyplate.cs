@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Avalon.Tiles.Furniture.Crafting;
 using Terraria;
 using Terraria.ID;
@@ -12,7 +13,7 @@ public class AncientBodyplate : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToArmor(35);
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 20);
 	}
 	public override void AddRecipes()

@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -18,7 +19,7 @@ public class TritanoriumChunk : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMisc(14, 14);
-		Item.rare = ModContent.RarityType<Rarities.MagentaRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Magenta_13>();
 		Item.value = Item.sellPrice(silver: 10);
 	}
 	//public override void AddRecipes()

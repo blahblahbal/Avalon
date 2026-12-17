@@ -20,6 +20,10 @@ public class CyclopsEyeball : ModItem
 		Item.rare = ItemRarityID.Blue;
 		Item.value = Item.buyPrice(0, 5, 0);
 	}
+	public override void AddRecipes()
+	{
+		CreateRecipe().AddTile(TileID.DemonAltar).AddIngredient(ItemID.Lens,3).AddIngredient(ItemID.Gel, 15).Register();
+	}
 	public override bool ModifyEquipTextureDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, EquipTexture equipTexture, string methodName)
 	{
 		var p = drawInfo.drawPlayer;

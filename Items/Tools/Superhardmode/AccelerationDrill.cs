@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -17,7 +18,7 @@ public class AccelerationDrill : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToDrill(ModContent.ProjectileType<Projectiles.Tools.AccelerationDrill>(), 400, 25, 7, 6, 9, knockback: 1f, width: 46, height: 16);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Silver_19>();
 		Item.value = Item.sellPrice(0, 20, 32);
 	}
 	public override void HoldItem(Player player)
@@ -54,7 +55,7 @@ public class AccelerationDrillSpeed : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToDrill(ModContent.ProjectileType<Projectiles.Tools.AccelerationDrill>(), 0, 25, 7, 6, 9, knockback: 1f, width: 46, height: 16);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Silver_19>();
 		Item.value = Item.sellPrice(0, 20, 32);
 	}
 	public override void HoldItem(Player player)

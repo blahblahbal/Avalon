@@ -2,6 +2,7 @@ using Avalon;
 using Avalon.Common.Extensions;
 using Avalon.Dusts;
 using Avalon.Projectiles.Melee.Swords;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -71,7 +72,7 @@ public class SoulEdge : ModItem
 	{
 		Item.DefaultToProjectileSword(ModContent.ProjectileType<SoulEdgeSlash>(), 292, 6.5f, 1f, 20, 20, shootsEveryUse: true, noMelee: true, width: 56, height: 62);
 		Item.noUseGraphic = true;
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 30);
 		Item.UseSound = null;
 	}

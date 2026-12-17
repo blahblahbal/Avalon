@@ -12,7 +12,7 @@ public class EggmanTrophy : ModItem
 		Item.DefaultToPlaceableTile(ModContent.TileType<BossTrophy>(), 5);
 		Item.width = 30;
 		Item.height = 30;
-		Item.rare = ModContent.RarityType<TealRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Teal_14>();
 		Item.value = Item.sellPrice(0, 1);
 	}
 }

@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -18,7 +19,7 @@ public class CrystalMinesKey : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMisc(14, 20);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Silver_19>();
 	}
 
 	// TODO: ADD RECIPE

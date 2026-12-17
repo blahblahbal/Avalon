@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -14,7 +15,7 @@ public class HellsteelPlate : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMisc(18, 24);
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 0, 2);
 	}
 }

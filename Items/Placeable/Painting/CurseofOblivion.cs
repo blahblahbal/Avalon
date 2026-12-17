@@ -11,6 +11,6 @@ public class CurseofOblivion : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPainting(ModContent.TileType<Paintings>(), 10);
-		Item.rare = ModContent.RarityType<DarkRedRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Oblivion_18>();
 	}
 }

@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -19,7 +20,7 @@ public class VorazylcumChunk : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMisc(14, 14);
-		Item.rare = ModContent.RarityType<Rarities.TealRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Teal_14>();
 		Item.value = Item.sellPrice(silver: 25);
 	}
 	//public override void AddRecipes()

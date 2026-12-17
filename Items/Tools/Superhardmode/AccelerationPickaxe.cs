@@ -1,4 +1,5 @@
 using Avalon.Common.Extensions;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -13,7 +14,7 @@ public class AccelerationPickaxe : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPickaxe(400, 28, 2f, 12, 12, 6);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Curse_16>();
 		Item.value = Item.sellPrice(0, 20, 32);
 	}
 	public override void AddRecipes()
@@ -57,7 +58,7 @@ public class AccelerationPickaxeSpeed : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPickaxe(0, 28, 2f, 12, 12, 6);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Curse_16>();
 		Item.value = Item.sellPrice(0, 20, 32);
 	}
 	//public override void AddRecipes()

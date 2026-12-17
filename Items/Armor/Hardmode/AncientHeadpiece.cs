@@ -1,6 +1,7 @@
 using Avalon.Common.Extensions;
 using Avalon.Common.Players;
 using Avalon.Items.Material;
+using Avalon.Rarities;
 using Avalon.Tiles.Furniture.Crafting;
 using Terraria;
 using Terraria.ID;
@@ -15,7 +16,7 @@ public class AncientHeadpiece : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToArmor(30);
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 10);
 	}
 

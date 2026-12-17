@@ -32,7 +32,7 @@ public class InvulnoplasmalDye : ModItem
 		int dye = Item.dye;
 
 		Item.CloneDefaults(ItemID.GelDye);
-		Item.rare = ModContent.RarityType<BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.dye = dye;
 	}
 }

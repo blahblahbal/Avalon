@@ -1,3 +1,4 @@
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -10,7 +11,7 @@ public class EyeoftheUniverse : ModItem
 		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Furniture.EyeoftheUniverse>(), 0);
 		Item.width = 50;
 		Item.height = 36;
-		Item.rare = ModContent.RarityType<Rarities.MagentaRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Magenta_13>();
 		Item.value = Item.sellPrice(0, 0, 10);
 	}
 }

@@ -19,7 +19,7 @@ public class FleshBoiler : ModItem
 	{
 		Item.DefaultToFlamethrower(ModContent.ProjectileType<CanisterFire>(), 55, 0.6f, 10f, 4, 20, false);
 		Item.useAmmo = ModContent.ItemType<Canister>();
-		Item.rare = ModContent.RarityType<BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 20);
 	}
 	//public override bool CanConsumeAmmo(Item ammo, Player player) => player.itemAnimation >= player.itemAnimationMax - 4;

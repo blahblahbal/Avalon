@@ -10,7 +10,7 @@ public class BubbleBoost : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToAccessory();
-		Item.rare = ModContent.RarityType<BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 15);
 	}
 

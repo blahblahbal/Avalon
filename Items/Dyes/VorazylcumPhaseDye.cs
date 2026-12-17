@@ -31,7 +31,7 @@ public class VorazylcumPhaseDye : ModItem
 		int dye = Item.dye;
 
 		Item.CloneDefaults(ItemID.GelDye);
-		Item.rare = ModContent.RarityType<FireOrangeRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Curse_16>();
 		Item.dye = dye;
 	}
 }

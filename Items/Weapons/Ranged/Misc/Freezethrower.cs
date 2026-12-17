@@ -1,5 +1,6 @@
 using Avalon.Common.Extensions;
 using Avalon.Projectiles.Ranged.Misc;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -18,7 +19,7 @@ public class Freezethrower : ModItem
 	{
 		Item.DefaultToFlamethrower(ModContent.ProjectileType<FreezethrowerProj>(), 70, 0.625f, 10.5f, 5, 30);
 		Item.ArmorPenetration = 30;
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 20);
 	}
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

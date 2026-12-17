@@ -1,3 +1,4 @@
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -8,7 +9,7 @@ public class HydrolythOre : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Ores.HydrolythOre>());
-		Item.rare = ModContent.RarityType<Rarities.TealRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Teal_14>();
 		Item.value = Item.sellPrice(0, 0, 15);
 	}
 }

@@ -10372,6 +10372,34 @@ Mods: {
 				DisplayName: Cyclops Eyeball
 				Tooltip: ""
 			}
+
+			RarityPreviewer: {
+				DisplayName: Rarity Previewer
+				Tooltip:
+					'''
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					a
+					'''
+			}
 		}
 
 		InfoDisplays: {

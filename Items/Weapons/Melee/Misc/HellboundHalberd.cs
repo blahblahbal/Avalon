@@ -1,5 +1,6 @@
 using Avalon.Common.Extensions;
 using Avalon.Projectiles.Melee.Misc;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -46,7 +47,7 @@ public class HellboundHalberd : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMace(ModContent.ProjectileType<HellboundHalberdProj>(), 213, 9f, ScaleMult, 26, crit: 0, width: 56, height: 62);
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 15);
 	}
 	public override bool MeleePrefix()

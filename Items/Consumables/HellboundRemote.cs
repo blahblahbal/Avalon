@@ -1,3 +1,4 @@
+using Avalon.Rarities;
 using Terraria.ModLoader;
 
 namespace Avalon.Items.Consumables;
@@ -13,7 +14,7 @@ public class HellboundRemote : ModItem
 	{
 		Item.width = 14;
 		Item.height = 26;
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 	}
 	//public override void AddRecipes()
 	//{

@@ -1,4 +1,5 @@
 using Avalon.Common.Players;
+using Avalon.Rarities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -10,7 +11,7 @@ public class BenevolentWard : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToAccessory();
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.sellPrice(0, 2);
 	}
 	public override void AddRecipes()

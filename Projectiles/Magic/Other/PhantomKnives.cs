@@ -1,6 +1,7 @@
 using Avalon.Common;
 using Avalon.Common.Extensions;
 using Avalon.Items.Weapons.Magic.Other;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
@@ -15,7 +16,7 @@ public class PhantomKnives : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToMagicWeaponSwing(ModContent.ProjectileType<PhantomKnife>(), 51, 3.75f, 18, 15f, 16, true, noUseGraphic: true, width: 18, height: 20);
-		Item.rare = ModContent.RarityType<Rarities.BlueRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Azure_12>();
 		Item.value = Item.sellPrice(0, 30);
 		Item.UseSound = SoundID.Item39;
 	}

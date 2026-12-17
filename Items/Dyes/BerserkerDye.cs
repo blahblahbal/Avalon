@@ -1,3 +1,4 @@
+using Avalon.Rarities;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Graphics.Shaders;
@@ -30,7 +31,7 @@ public class BerserkerDye : ModItem
 		int dye = Item.dye;
 
 		Item.CloneDefaults(ItemID.GelDye);
-		Item.rare = ModContent.RarityType<Rarities.DarkGreenRarity>();
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Silver_19>();
 		Item.dye = dye;
 	}
 }
