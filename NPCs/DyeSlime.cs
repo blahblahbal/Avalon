@@ -1,6 +1,7 @@
 using Avalon;
 using Avalon.Common;
 using Avalon.Items.Banners;
+using Daybreak.Common.Rendering;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -25,8 +26,6 @@ public class DyeSlime : ModNPC
 	public static int[] PreHardmodeDyes = {ItemID.BrownDye,ItemID.BlackDye,ItemID.SilverDye, ItemID.BrightBrownDye, ItemID.BrightSilverDye, ItemID.BrownAndBlackDye, ItemID.BrownAndSilverDye, ItemID.SilverAndBlackDye, ItemID.BlackAndWhiteDye,
 		ItemID.FlameDye, ItemID.FlameAndBlackDye, ItemID.FlameAndSilverDye, ItemID.GreenFlameDye, ItemID.GreenFlameAndBlackDye, ItemID.GreenFlameAndSilverDye, ItemID.BlueFlameDye, ItemID.BlueFlameAndBlackDye, ItemID.BlueFlameAndSilverDye, ItemID.IntenseFlameDye, ItemID.IntenseBlueFlameDye, ItemID.IntenseGreenFlameDye,
 		ItemID.CyanGradientDye, ItemID.VioletGradientDye, ItemID.YellowGradientDye, ItemID.RainbowDye, ItemID.IntenseRainbowDye };
-	//public static int[] HardmodeDyes = { ItemID.AcidDye,ItemID.BlueAcidDye,ItemID.RedAcidDye,ItemID.GelDye,ItemID.MushroomDye,ItemID.GrimDye,ItemID.HadesDye,ItemID.BurningHadesDye,ItemID.ShadowflameHadesDye,ItemID.MirageDye,ItemID.NegativeDye,ItemID.PhaseDye,ItemID.PurpleOozeDye,ItemID.ReflectiveDye,ItemID.ReflectiveCopperDye,ItemID.ReflectiveCopperDye,ItemID.ReflectiveGoldDye,ItemID.ReflectiveMetalDye,ItemID.ReflectiveObsidianDye,ItemID.ReflectiveSilverDye,ItemID.ShadowDye,ItemID.TwilightDye,ItemID.ShiftingSandsDye };
-	//public static int[] LaterHardmodeDyes = {ItemID.ChlorophyteDye, ItemID.LivingOceanDye, ItemID.LivingFlameDye, ItemID.LivingRainbowDye, ItemID.PixieDye, ItemID.WispDye, ItemID.InfernalWispDye, ItemID.UnicornWispDye };
 	int WhichDye;
 	public override void SetStaticDefaults()
 	{
@@ -157,7 +156,7 @@ public class DyeSlime : ModNPC
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
 		if (NPC.IsABestiaryIconDummy)
-			WhichDye = ItemID.RainbowDye;
+			WhichDye = ItemID.LivingRainbowDye;
 
 		else if (WhichDye == 0)
 			return false;
@@ -176,20 +175,15 @@ public class DyeSlime : ModNPC
 		Main.EntitySpriteDraw(itemTexture, NPC.Center - screenPos - new Vector2(0, 19 + (NPC.frame.Y / 50) * 2), capFrame, NPC.GetNPCColorTintedByBuffs(drawColor), NPC.rotation, capFrame.Size() / 2, 1, SpriteEffects.None);
 
 		DrawData d = new DrawData(tex, NPC.Bottom - screenPos, NPC.frame, NPC.GetNPCColorTintedByBuffs(drawColor) * 0.75f, NPC.rotation, new Vector2(NPC.frame.Width / 2, NPC.frame.Height - 4), NPC.scale, SpriteEffects.None);
-		if (!NPC.IsABestiaryIconDummy)
-		{
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-			GameShaders.Armor.GetShaderFromItemId(WhichDye).Apply(NPC, d);
-			Main.EntitySpriteDraw(d with { color = d.color * (NPC.life / (float)NPC.lifeMax) });
-			Main.spriteBatch.End();
-			Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
-			Main.EntitySpriteDraw(d with { color = d.color * (1f - (NPC.life / (float)NPC.lifeMax)) });
-		}
-		else
-		{
-			Main.EntitySpriteDraw(d);
-		}
+		
+		Main.spriteBatch.End(out var ss);
+		Main.spriteBatch.Begin(ss with { SortMode = SpriteSortMode.Immediate});
+		GameShaders.Armor.GetShaderFromItemId(WhichDye).Apply(NPC, d);
+		Main.EntitySpriteDraw(d with { color = d.color * (NPC.life / (float)NPC.lifeMax) });
+		Main.spriteBatch.End();
+		Main.spriteBatch.Begin(ss);
+		Main.EntitySpriteDraw(d with { color = d.color * (1f - (NPC.life / (float)NPC.lifeMax)) });
+
 		return false;
 	}
 	public override void OnKill()

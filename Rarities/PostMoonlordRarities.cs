@@ -179,8 +179,8 @@ public class PostMoonlordRarities
 	public class Gold_20 : GradientRarity
 	{
 		public override int OutlineBrightness => 90;
-		public override Color Color1 => new Color(229,214,64);
-		public override Color Color2 => new Color(180, 100, 32);
+		public override Color Color1 => new Color(255,230,64);
+		public override Color Color2 => new Color(148, 100, 32);
 		public override int GetPrefixedRarity(int offset, float valueMult)
 		{
 			switch (offset)
