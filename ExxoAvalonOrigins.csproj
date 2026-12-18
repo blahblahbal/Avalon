@@ -13,25 +13,16 @@
 	<ItemGroup>
 		<Folder Remove=".vs\ExxoAvalonOrigins\v17\" />
 		<AdditionalFiles Remove=".vs\ExxoAvalonOrigins\v17\**" />
-		<Folder Include="Buffs\Equipment\" />
-		<Folder Include="Buffs\Potions\" />
-		<Folder Include="Buffs\Stations\" />
-		<Folder Include="NPCs\Bosses\Hardmode\Mechasting\Projectiles\" />
-		<Folder Include="Projectiles\Ranged\Guns\" />
-		<Folder Include="Tiles\DarkMatter\" />
 	</ItemGroup>
 	<ItemGroup>
 		<Reference Include="AltLibrary">
 		  <HintPath>dllReferences\AltLibrary_v2.2.0.8.dll</HintPath>
 		</Reference>
-		<Reference Include="AltLibrary">
-		  <HintPath>dllReferences\AltLibrary_v2.1.2.8.dll</HintPath>
-		</Reference>
 		<Reference Include="MagicStorage">
 		  <HintPath>dllReferences\MagicStorage.dll</HintPath>
 		</Reference>
 		<Reference Include="ModLiquidLib">
-			<HintPath>dllReferences\ModLiquidLib_v2025.11.1.dll</HintPath>
+			<HintPath>dllReferences\ModLiquidLib_v2026.10.0.0.dll</HintPath>
 		</Reference>
 	</ItemGroup>
 	<ItemGroup>

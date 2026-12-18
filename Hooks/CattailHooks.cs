@@ -1,12 +1,10 @@
 using Avalon.Common;
-using Terraria.ModLoader;
-using Terraria;
-using MonoMod.Cil;
-using Microsoft.Xna.Framework;
-using Terraria.ID;
-using Terraria.GameContent.Drawing;
-using Terraria.Map;
 using Avalon.Tiles.Contagion;
+using Microsoft.Xna.Framework;
+using MonoMod.Cil;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace Avalon.Hooks;
 
@@ -14,7 +12,7 @@ internal class CattailHooks : ModHook
 {
 	public override void Load()
 	{
-		On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids += KillConjoinedGrass_PlaceThing;
+		//On_Player.PlaceThing_Tiles_PlaceIt_KillGrassForSolids += KillConjoinedGrass_PlaceThing;
 		On_Player.DoesPickTargetTransformOnKill += PickaxeKillTile;
 		IL_Liquid.DelWater += BurnGrass;
 		//IL_WorldGen.PlantCheck += PlantTileFrameIL;
@@ -92,7 +90,8 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc1(); //num2
 		c.EmitLdloc0(); //num
 		c.EmitLdloca(2); //ref num3
-		c.EmitDelegate((int x, int num2, int num, ref int num3) => {
+		c.EmitDelegate((int x, int num2, int num, ref int num3) =>
+		{
 			for (int i = x - num2; i <= x + num2; i++)
 			{
 				for (int k = num - num2; k <= num + num2; k++)
@@ -112,7 +111,8 @@ internal class CattailHooks : ModHook
 			i => i.MatchStloc(6));
 		c.EmitLdloc(5); //type
 		c.EmitLdloca(6); //ref num5
-		c.EmitDelegate((int type, ref int num5) => {
+		c.EmitDelegate((int type, ref int num5) =>
+		{
 			if (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>())
 			{
 				num5 = ModContent.TileType<ContagionLilyPads>();
@@ -128,7 +128,8 @@ internal class CattailHooks : ModHook
 		c.EmitLdarg(0); //x
 		c.EmitLdloc(0); //num
 		c.EmitLdloc(6); //num5
-		c.EmitDelegate((int x, int num, int num5) => {
+		c.EmitDelegate((int x, int num, int num5) =>
+		{
 			if (num5 == ModContent.TileType<ContagionLilyPads>())
 			{
 				Main.tile[x, num].TileType = (ushort)num5;
@@ -151,7 +152,8 @@ internal class CattailHooks : ModHook
 		c.EmitLdarg0(); //x
 		c.EmitLdarg1(); //y
 		c.EmitLdloca(3); //ref tile
-		c.EmitDelegate((int type, ref int num2, int x, int y, ref Tile tile) => { //we inject this to change the num2 to our tile when under a certain tile type (we use the TileID for creamlilypads as num2 for the same reasons as CheckCattail())
+		c.EmitDelegate((int type, ref int num2, int x, int y, ref Tile tile) =>
+		{ //we inject this to change the num2 to our tile when under a certain tile type (we use the TileID for creamlilypads as num2 for the same reasons as CheckCattail())
 			if (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>())
 			{
 				num2 = -1;
@@ -236,7 +238,8 @@ internal class CattailHooks : ModHook
 			}
 		});
 		c.EmitLdloc(1); //type
-		c.EmitDelegate((int type) => {
+		c.EmitDelegate((int type) =>
+		{
 			return type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>();
 		});
 		c.EmitBrfalse(IL_0000);
@@ -251,7 +254,8 @@ internal class CattailHooks : ModHook
 			i => i.MatchConvI2(),
 			i => i.MatchStindI2());
 		c.EmitLdloca(3); //ref Tile
-		c.EmitDelegate((ref Tile tile) => { //set the TileType to lilyPad since so the conversion between our and their tiles dont result in unintended consiquences
+		c.EmitDelegate((ref Tile tile) =>
+		{ //set the TileType to lilyPad since so the conversion between our and their tiles dont result in unintended consiquences
 			tile.TileType = TileID.LilyPad;
 		});
 	}
@@ -272,7 +276,8 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc(9); //j
 		c.EmitLdloc(0); //num
 		c.EmitLdloc(1); //num2
-		c.EmitDelegate((ref Tile tile5, int i, int j, int num, int num2) => {
+		c.EmitDelegate((ref Tile tile5, int i, int j, int num, int num2) =>
+		{
 			if (tile5.TileType == ModContent.TileType<Ickgrass>())
 			{ //Turns Ickgrass into dirt when lava is near
 				tile5.TileType = TileID.Dirt;
@@ -371,7 +376,8 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc2(); //num2
 		c.EmitLdloc0(); //num
 		c.EmitLdloca(3); //ref num3
-		c.EmitDelegate((int x, int num2, int num, ref int num3) => {
+		c.EmitDelegate((int x, int num2, int num, ref int num3) =>
+		{
 			for (int i = x - num2; i <= x + num2; i++)
 			{ //
 				for (int k = num - num2; k <= num + num2; k++)
@@ -392,7 +398,8 @@ internal class CattailHooks : ModHook
 			i => i.MatchStloc(7));
 		c.EmitLdloc(6); //type
 		c.EmitLdloca(7); //ref num5
-		c.EmitDelegate((int type, ref int num5) => {
+		c.EmitDelegate((int type, ref int num5) =>
+		{
 			if (type == ModContent.TileType<Ickgrass>())
 			{
 				num5 = ModContent.TileType<ContagionCattails>();
@@ -407,14 +414,16 @@ internal class CattailHooks : ModHook
 			i => i.MatchSub(),
 			i => i.MatchStloc0());
 		c.EmitLdloc(7); //num5
-		c.EmitDelegate((int num5) => {
+		c.EmitDelegate((int num5) =>
+		{
 			return num5 == ModContent.TileType<ContagionCattails>();
 		});
 		c.EmitBrfalse(IL_0000);
 		c.EmitLdloc(7); //num5
 		c.EmitLdarg(0); //x
 		c.EmitLdloc0(); //num
-		c.EmitDelegate((int num5, int x, int num) => {
+		c.EmitDelegate((int num5, int x, int num) =>
+		{
 			Tile tile2 = Main.tile[x, num];
 			tile2.HasTile = true;
 			Main.tile[x, num].TileType = (ushort)num5;
@@ -444,7 +453,8 @@ internal class CattailHooks : ModHook
 			i => i.MatchStloc(6));
 		c.EmitLdloc(5); //type
 		c.EmitLdloca(6); //ref num5
-		c.EmitDelegate((int type, ref int num5) => { //injects this delegate just before the switch to set num5 to the TileFrameY
+		c.EmitDelegate((int type, ref int num5) =>
+		{ //injects this delegate just before the switch to set num5 to the TileFrameY
 			if (type == ModContent.TileType<Ickgrass>())
 			{
 				num5 = ModContent.TileType<ContagionCattails>();
@@ -464,8 +474,9 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc1(); //flag
 		c.EmitLdloca(0); //ref num
 		c.EmitLdloca(6); //ref num5
-		c.EmitDelegate((int x, int num2, bool flag, ref int num, ref int num5) => { //to make injection easier, we insert this after the incrimenting of num,
-																					//this converts the tile if num5 is the creamcattail ID
+		c.EmitDelegate((int x, int num2, bool flag, ref int num, ref int num5) =>
+		{ //to make injection easier, we insert this after the incrimenting of num,
+		  //this converts the tile if num5 is the creamcattail ID
 			if (Main.tile[x, num2].TileType == ModContent.TileType<ContagionCattails>())
 			{
 				CoughcattailCheck(x, num2, ref num, ref flag);
@@ -497,7 +508,8 @@ internal class CattailHooks : ModHook
 			i => i.MatchStindI2());
 		c.EmitLdarg1(); //x
 		c.EmitLdloc(11); //k
-		c.EmitDelegate((int x, int k) => { //Adds tiletype to make sure we arent placing a CreamCattail instead
+		c.EmitDelegate((int x, int k) =>
+		{ //Adds tiletype to make sure we arent placing a CreamCattail instead
 			Main.tile[x, k].TileType = TileID.Cattail;
 		});
 	}

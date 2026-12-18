@@ -1,7 +1,5 @@
 using AltLibrary.Common.AltOres;
-using Avalon.Common;
 using Avalon.Common.Players;
-using Avalon.ModSupport;
 using Avalon.Tiles.Ores;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -414,14 +412,8 @@ public class RiftGogglesSystem : ModSystem
 		}
 	}
 }
-
-[ExtendsFromMod("AltLibrary")]
 public class RiftGogglesALData : ModSystem
 {
-	public override bool IsLoadingEnabled(Mod mod)
-	{
-		return AltLibrarySupport.Enabled;
-	}
 	public override void PostAddRecipes()
 	{
 		AddAltLibAlternates();
@@ -479,7 +471,7 @@ public static class RiftGogglesData
 		if (index >= list.Count) index = 0;
 		return list[index];
 	}
-	
+
 	public static List<int> CopperTier = new List<int>() { TileID.Copper, TileID.Tin, ModContent.TileType<BronzeOre>() };
 	public static List<int> IronTier = new List<int>() { TileID.Iron, TileID.Lead, ModContent.TileType<NickelOre>() };
 	public static List<int> SilverTier = new List<int>() { TileID.Silver, TileID.Tungsten, ModContent.TileType<ZincOre>() };

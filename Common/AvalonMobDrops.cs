@@ -1,38 +1,34 @@
 using Avalon.DropConditions;
 using Avalon.Items.Accessories.Hardmode;
 using Avalon.Items.Accessories.PreHardmode;
-using Avalon.Items.Ammo;
 using Avalon.Items.Armor.PreHardmode;
 using Avalon.Items.Consumables;
 using Avalon.Items.Material;
-using Avalon.Items.Material.Ores;
 using Avalon.Items.Material.Shards;
 using Avalon.Items.Material.TomeMats;
 using Avalon.Items.Other;
 using Avalon.Items.Placeable.Painting;
-using Avalon.Items.Placeable.HerbsAndSeeds;
 using Avalon.Items.Placeable.Trophy;
 using Avalon.Items.Potions.Buff;
 using Avalon.Items.Tools.PreHardmode;
 using Avalon.Items.Vanity;
-using Avalon.ModSupport;
+using Avalon.Items.Weapons.Magic.Tomes;
+using Avalon.Items.Weapons.Magic.Wands;
+using Avalon.Items.Weapons.Melee.Maces;
+using Avalon.Items.Weapons.Melee.Swords;
+using Avalon.Items.Weapons.Ranged.Longbows;
 using Avalon.ModSupport.Tokens;
+using Avalon.NPCs.BloodMoon;
 using Avalon.NPCs.Bosses.Hardmode.Mechasting;
+using Avalon.NPCs.Contagion;
+using Avalon.NPCs.Corruption;
+using Avalon.NPCs.Dungeon;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Avalon.NPCs.Contagion;
-using Avalon.NPCs.Corruption;
-using Avalon.NPCs.BloodMoon;
-using Avalon.NPCs.Dungeon;
-using Avalon.Items.Weapons.Melee.Swords;
-using Avalon.Items.Weapons.Melee.Maces;
-using Avalon.Items.Weapons.Ranged.Longbows;
-using Avalon.Items.Weapons.Magic.Tomes;
-using Avalon.Items.Weapons.Magic.Wands;
 
 namespace Avalon.Common;
 
@@ -137,7 +133,7 @@ public class AvalonMobDrops : GlobalNPC
 				ModContent.ItemType<PhantomShirt>(), ModContent.ItemType<PhantomPants>()));
 		}
 		#endregion
-		
+
 		npcLoot.Add(ItemDropRule.ByCondition(inJungle, ModContent.ItemType<EggmanTrophy>(), 750));
 
 		switch (npc.type)
@@ -295,39 +291,6 @@ public class AvalonMobDrops : GlobalNPC
 
 		if (npc.type == NPCID.EyeofCthulhu)
 		{
-			if (!AltLibrarySupport.Enabled)
-			{
-				// remove corruption loot
-				npcLoot.RemoveWhere(rule => rule is ItemDropWithConditionRule drop && drop.itemId == ItemID.DemoniteOre);
-				npcLoot.RemoveWhere(rule => rule is ItemDropWithConditionRule drop && drop.itemId == ItemID.CorruptSeeds);
-				npcLoot.RemoveWhere(rule => rule is ItemDropWithConditionRule drop && drop.itemId == ItemID.UnholyArrow);
-
-				// remove crimson loot
-				npcLoot.RemoveWhere(rule => rule is ItemDropWithConditionRule drop && drop.itemId == ItemID.CrimtaneOre);
-				npcLoot.RemoveWhere(rule => rule is ItemDropWithConditionRule drop && drop.itemId == ItemID.CrimsonSeeds);
-
-				// add corruption loot back
-				LeadingConditionRule corruptionRule = new LeadingConditionRule(corruptionNotContagion);
-				corruptionRule.OnSuccess(ItemDropRule.Common(ItemID.DemoniteOre, 1, 30, 90));
-				corruptionRule.OnSuccess(ItemDropRule.Common(ItemID.CorruptSeeds, 1, 1, 3));
-				corruptionRule.OnSuccess(ItemDropRule.Common(ItemID.UnholyArrow, 1, 20, 50));
-				npcLoot.Add(corruptionRule);
-
-				// add crimson loot back
-				LeadingConditionRule crimsonRule = new LeadingConditionRule(crimsonNotExpert);
-				crimsonRule.OnSuccess(ItemDropRule.Common(ItemID.CrimtaneOre, 1, 30, 90));
-				crimsonRule.OnSuccess(ItemDropRule.Common(ItemID.CrimsonSeeds, 1, 1, 3));
-				crimsonRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BloodyArrow>(), 1, 20, 50));
-				npcLoot.Add(crimsonRule);
-
-				// add contagion loot
-				LeadingConditionRule contagionRule = new LeadingConditionRule(contagionNotExpert);
-				contagionRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<BacciliteOre>(), 1, 30, 90));
-				contagionRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<ContagionSeeds>(), 1, 1, 3));
-				contagionRule.OnSuccess(ItemDropRule.Common(ModContent.ItemType<IckyArrow>(), 1, 20, 50));
-				npcLoot.Add(contagionRule);
-			}
-
 			npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ItemID.BloodMoonStarter, 12));
 		}
 
@@ -539,7 +502,7 @@ public class AvalonMobDrops : GlobalNPC
 		if (npc.type == NPCID.MartianTurret || npc.type == NPCID.GigaZapper || npc.type == ModContent.NPCType<Mechasting>())
 		{
 			// rubber boot
-			npcLoot.Add(ItemDropRule.StatusImmunityItem(ModContent.ItemType<RubberBoot>(), 100));	
+			npcLoot.Add(ItemDropRule.StatusImmunityItem(ModContent.ItemType<RubberBoot>(), 100));
 		}
 		if (npc.type == ModContent.NPCType<Cougher>() || npc.type == ModContent.NPCType<ContaminatedGhoul>())
 		{

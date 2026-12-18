@@ -1,7 +1,5 @@
-using Avalon.Common;
 using Avalon.Items.Placeable.Furniture;
 using Avalon.ModSupport;
-using Avalon.WorldGeneration.Enums;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -261,12 +259,7 @@ public class SavannaPot : ModTile
 						}
 						else
 						{
-							if (!AltLibrarySupport.EvilBiomeArrow(ref type2))
-							{
-								if (ModContent.GetInstance<AvalonWorld>().WorldEvil == WorldEvil.Corruption) type2 = ItemID.UnholyArrow;
-								else if (ModContent.GetInstance<AvalonWorld>().WorldEvil == WorldEvil.Crimson) type2 = ModContent.ItemType<Items.Ammo.BloodyArrow>();
-								else if (ModContent.GetInstance<AvalonWorld>().WorldEvil == WorldEvil.Contagion) type2 = ModContent.ItemType<Items.Ammo.IckyArrow>(); // contagion arrow
-							}
+							AltLibrarySupport.EvilBiomeArrow(ref type2);
 						}
 					}
 					Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, type2, stack2, false, 0, false);

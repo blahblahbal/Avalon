@@ -42,21 +42,9 @@ namespace Avalon.ModSupport;
 
 public class AltLibrarySupport : ModSystem
 {
-	static bool? enabled = null;
-	public static bool Enabled => enabled ??= ModLoader.HasMod(nameof(AltLibrary));
-	public override void Unload()
-	{
-		enabled = null;
-	}
 	public override void PostSetupContent()
 	{
-		[JITWhenModsEnabled(nameof(AltLibrary))]
-		static void Do()
-		{
-			ModContent.GetInstance<CrimsonAltBiome>().ArrowType = ModContent.ItemType<Items.Ammo.BloodyArrow>();
-		}
-		if (!Enabled) return;
-		Do();
+		ModContent.GetInstance<CrimsonAltBiome>().ArrowType = ModContent.ItemType<Items.Ammo.BloodyArrow>();
 	}
 	public override void PostUpdateTime()
 	{
@@ -64,41 +52,34 @@ public class AltLibrarySupport : ModSystem
 	}
 	public static void UpdateBiomeFields()
 	{
-		[JITWhenModsEnabled(nameof(AltLibrary))]
-		static void Do()
-		{
-			AltBiome evil = WorldBiomeManager.GetWorldEvil(true, true);
-			ref WorldEvil worldEvil = ref ModContent.GetInstance<AvalonWorld>().WorldEvil;
-			if (evil is ContagionAltBiome) worldEvil = WorldEvil.Contagion;
-			else if (evil is CrimsonAltBiome) worldEvil = WorldEvil.Crimson;
-			else if (evil is CorruptionAltBiome) worldEvil = WorldEvil.Corruption;
-			else worldEvil = WorldEvil.External;
+		AltBiome evil = WorldBiomeManager.GetWorldEvil(true, true);
+		ref WorldEvil worldEvil = ref ModContent.GetInstance<AvalonWorld>().WorldEvil;
+		if (evil is ContagionAltBiome) worldEvil = WorldEvil.Contagion;
+		else if (evil is CrimsonAltBiome) worldEvil = WorldEvil.Crimson;
+		else if (evil is CorruptionAltBiome) worldEvil = WorldEvil.Corruption;
+		else worldEvil = WorldEvil.External;
 
-			AltBiome jungle = WorldBiomeManager.GetWorldJungle(true);
-			ref WorldJungle worldJungle = ref ModContent.GetInstance<AvalonWorld>().WorldJungle;
-			if (jungle is SavannaAltBiome) worldJungle = WorldJungle.Savanna;
-			else if (jungle is JungleAltBiome) worldJungle = WorldJungle.Jungle;
-			else worldJungle = WorldJungle.External;
+		AltBiome jungle = WorldBiomeManager.GetWorldJungle(true);
+		ref WorldJungle worldJungle = ref ModContent.GetInstance<AvalonWorld>().WorldJungle;
+		if (jungle is SavannaAltBiome) worldJungle = WorldJungle.Savanna;
+		else if (jungle is JungleAltBiome) worldJungle = WorldJungle.Jungle;
+		else worldJungle = WorldJungle.External;
 
-			// if y'all add a Rhodium slot for other mods to use, put code to import that from AltLib too
-		}
-		if (!Enabled) return;
-		Do();
+		// if y'all add a Rhodium slot for other mods to use, put code to import that from AltLib too
 	}
-	[JITWhenModsEnabled(nameof(AltLibrary))]
 	public static void ImportSaveData()
 	{
 		AvalonWorld avalonWorld = ModContent.GetInstance<AvalonWorld>();
 		switch (avalonWorld.WorldEvil)
 		{
 			case WorldEvil.Corruption:
-				WorldBiomeManager.WorldEvilBiome = ModContent.GetInstance<CorruptionAltBiome>();
+				WorldBiomeManager.WorldEvil = ModContent.GetInstance<CorruptionAltBiome>();
 				break;
 			case WorldEvil.Crimson:
-				WorldBiomeManager.WorldEvilBiome = ModContent.GetInstance<CrimsonAltBiome>();
+				WorldBiomeManager.WorldEvil = ModContent.GetInstance<CrimsonAltBiome>();
 				break;
 			case WorldEvil.Contagion:
-				WorldBiomeManager.WorldEvilBiome = ModContent.GetInstance<ContagionAltBiome>();
+				WorldBiomeManager.WorldEvil = ModContent.GetInstance<ContagionAltBiome>();
 				break;
 		}
 		switch (avalonWorld.WorldJungle)
@@ -114,55 +95,32 @@ public class AltLibrarySupport : ModSystem
 	}
 	public static bool PreWorldGen(AvalonWorld world)
 	{
-		[JITWhenModsEnabled(nameof(AltLibrary))]
-		static void Do(AvalonWorld world)
+		if (WorldBiomeManager.GetWorldEvil(true) == ModContent.GetInstance<ContagionAltBiome>())
 		{
-			if (WorldBiomeManager.GetWorldEvil(true) == ModContent.GetInstance<ContagionAltBiome>())
-			{
-				AvalonWorld.contagionBG = WorldGen.genRand.Next(AvalonWorld.contagionBGCount);
-			}
+			AvalonWorld.contagionBG = WorldGen.genRand.Next(AvalonWorld.contagionBGCount);
 		}
-		if (!Enabled) return false;
-		Do(world);
 		return true;
 	}
 	public static void ReplaceShopConditions(ref Condition corruption, ref Condition crimson, ref Condition contagion)
 	{
-		[JITWhenModsEnabled(nameof(AltLibrary))]
-		static void Do(ref Condition corruption, ref Condition crimson, ref Condition contagion)
-		{
-			corruption = ShopConditions.GetWorldEvilCondition<CorruptionAltBiome>();
-			crimson = ShopConditions.GetWorldEvilCondition<CrimsonAltBiome>();
-			contagion = ShopConditions.GetWorldEvilCondition<ContagionAltBiome>();
-		}
-		if (!Enabled) return;
-		Do(ref corruption, ref crimson, ref contagion);
+		corruption = ShopConditions.GetWorldEvilCondition<CorruptionAltBiome>();
+		crimson = ShopConditions.GetWorldEvilCondition<CrimsonAltBiome>();
+		contagion = ShopConditions.GetWorldEvilCondition<ContagionAltBiome>();
 	}
 	public static bool EvilBiomeArrow(ref int itemType)
 	{
-		if (!Enabled) return false;
-		Do(ref itemType);
-		[JITWhenModsEnabled(nameof(AltLibrary))]
-		static void Do(ref int itemType)
-		{
-			itemType = WorldBiomeManager.GetWorldEvil(true, true).ArrowType ?? ItemID.UnholyArrow;
-		}
+		itemType = WorldBiomeManager.GetWorldEvil(true, true).ArrowType ?? ItemID.UnholyArrow;
 		return true;
 	}
 	public static void TryAddStalactite(int stalactite, params int[] anchors)
 	{
-		if (Enabled) AddStalactite(stalactite, anchors);
+		AltStalactites.AddStalactite(stalactite, anchors);
 	}
-	[JITWhenModsEnabled(nameof(AltLibrary))]
-	public static void AddStalactite(int stalactite, params int[] anchors) => AltStalactites.AddStalactite(stalactite, anchors);
 	public static void TryAddVine(int stalactite, params int[] anchors)
 	{
-		if (Enabled) AddVine(stalactite, anchors);
+		AltVines.AddVine(stalactite, anchors);
 	}
-	[JITWhenModsEnabled(nameof(AltLibrary))]
-	public static void AddVine(int stalactite, params int[] anchors) => AltVines.AddVine(stalactite, anchors);
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class ContagionAltBiome : AltBiome
 {
 	public override string WorldIcon => $"{nameof(Avalon)}/{ExxoAvalonOrigins.TextureAssetsPath}/UI/WorldCreation/IconOverlayContagion";
@@ -272,7 +230,6 @@ public class ContagionAltBiome : AltBiome
 			return context;
 		}
 	}
-	[ExtendsFromMod(nameof(AltLibrary))]
 	public class ContagionGenerationPass : EvilBiomeGenerationPass
 	{
 		public override string ProgressMessage => Language.GetTextValue("Mods.Avalon.World.Generation.Contagion.Message");
@@ -409,7 +366,6 @@ public class ContagionAltBiome : AltBiome
 		public override void PostGenerateEvil() { }
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class SavannaAltBiome : AltBiome
 {
 	public override string IconSmall => $"{nameof(Avalon)}/{ExxoAvalonOrigins.TextureAssetsPath}/UI/WorldIcons/IconTropics";
@@ -592,7 +548,6 @@ public class SavannaAltBiome : AltBiome
 		}
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class BronzeAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<CopperOreSlot>();
@@ -603,7 +558,6 @@ public class BronzeAltOre : AltOre
 		Watch = ModContent.ItemType<BronzeWatch>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class NickelAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<IronOreSlot>();
@@ -613,7 +567,6 @@ public class NickelAltOre : AltOre
 		bar = ModContent.ItemType<NickelBar>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class ZincAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<SilverOreSlot>();
@@ -624,7 +577,6 @@ public class ZincAltOre : AltOre
 		Watch = ModContent.ItemType<ZincWatch>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class BismuthAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<GoldOreSlot>();
@@ -635,7 +587,6 @@ public class BismuthAltOre : AltOre
 		Watch = ModContent.ItemType<BismuthWatch>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class DuritaniumAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<CobaltOreSlot>();
@@ -645,7 +596,6 @@ public class DuritaniumAltOre : AltOre
 		bar = ModContent.ItemType<DurataniumBar>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class NaquadahAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<MythrilOreSlot>();
@@ -655,7 +605,6 @@ public class NaquadahAltOre : AltOre
 		bar = ModContent.ItemType<NaquadahBar>();
 	}
 }
-[ExtendsFromMod(nameof(AltLibrary))]
 public class TroxiniumAltOre : AltOre
 {
 	public override OreSlot OreSlot => ModContent.GetInstance<AdamantiteOreSlot>();
