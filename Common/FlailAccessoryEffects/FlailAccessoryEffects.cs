@@ -1,9 +1,13 @@
-﻿using Avalon.Common.Extensions;
+﻿using Avalon;
+using Avalon.Common.Extensions;
 using Avalon.Common.Templates;
 using Avalon.Core;
 using Avalon.Items.Accessories.PreHardmode;
+using Avalon.Particles;
 using Avalon.Projectiles.Melee.Flails;
+using Daybreak.Common.Rendering;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using System.Reflection;
@@ -13,7 +17,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace Avalon.Common;
+namespace Avalon.Common.FlailAccessoryEffects;
 
 public class FlailAccessoryEffectsPlayer : ModPlayer
 {
@@ -23,6 +27,7 @@ public class FlailAccessoryEffectsPlayer : ModPlayer
 	public bool CloudBauble = false;
 	public bool Velcro = false;
 	public bool MeteorCrystal = false;
+	public bool Supercharger = false;
 	public override void ResetEffects()
 	{
 		foreach(var i in _info)
@@ -30,7 +35,7 @@ public class FlailAccessoryEffectsPlayer : ModPlayer
 			i.SetValue(this,false);
 	}
 }
-public class FlailAccessoryEffectProjectile : GlobalProjectile
+public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 {
 	public override bool InstancePerEntity => true;
 	public override bool AppliesToEntity(Projectile entity, bool lateInstantiation)
@@ -40,25 +45,35 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 	public bool shouldMakeBaubleLaunchEffect = true;
 	public bool MeteorCrystalDashActive = false;
 	public int VelcroTimer = 0;
+	public int SuperchargerTimer = 0;
+	public int SuperchargerTier = 0;
+
+	private static int SuperchargerMaxTime = 120;
 	public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
 	{
 		bitWriter.WriteBit(shouldMakeBaubleLaunchEffect);
 		bitWriter.WriteBit(MeteorCrystalDashActive);
 		binaryWriter.Write(VelcroTimer);
+		binaryWriter.Write(SuperchargerTimer);
 	}
 	public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader)
 	{
 		shouldMakeBaubleLaunchEffect = bitReader.ReadBit();
 		MeteorCrystalDashActive = bitReader.ReadBit();
 		VelcroTimer = binaryReader.ReadInt32();
+		SuperchargerTimer = binaryReader.ReadInt32();
 	}
 	public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		var modPlayer = projectile.Owner().GetModPlayer<FlailAccessoryEffectsPlayer>();
 		if (modPlayer.Velcro && projectile.ai[0] != (float)FlailTemplate.AIState.Spinning)
 		{
-			projectile.velocity = projectile.Center.DirectionTo(target.Center) * MathF.Max(1,projectile.velocity.Length());
-			VelcroTimer = projectile.localNPCHitCooldown / 2;
+			//projectile.velocity = projectile.Center.DirectionTo(target.Center) * MathF.Max(1,projectile.velocity.Length());
+			VelcroTimer = (int)(projectile.localNPCHitCooldown * 0.75f);
+			if (projectile.ai[0] == (float)FlailTemplate.AIState.LaunchingForward)
+			{
+				projectile.ai[1] -= VelcroTimer;
+			}
 		}
 	}
 	public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers)
@@ -74,8 +89,49 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 		var modPlayer = projectile.Owner().GetModPlayer<FlailAccessoryEffectsPlayer>();
 		bool cancelHorizontalDeceleration = false;
 
+		if (SuperchargerTimer > 0)
+		{
+			if (SuperchargerTimer >= SuperchargerMaxTime)
+			{
+				Dust d = Dust.NewDustPerfect(projectile.Center + Main.rand.NextVector2Circular(16, 16), DustID.Electric);
+				d.noGravity = true;
+				d.scale /= 2;
+				if (projectile.ai[0] is (float)FlailTemplate.AIState.Spinning)
+				{
+					d.velocity = Vector2.UnitY.RotatedBy((projectile.Center - projectile.Owner().Center).ToRotation()) * projectile.Owner().direction * projectile.Owner().gravDir;
+				}
+				else
+				{
+					d.velocity = projectile.velocity.RotatedByRandom(0.2f);
+				}
+			}
+			Lighting.AddLight(projectile.Center, new Vector3(1f, 1.25f, 1.5f) * SuperchargerTimer / (float)SuperchargerMaxTime);
+		}
+		if (projectile.ai[0] is (float)FlailTemplate.AIState.Spinning)
+		{
+			if (modPlayer.Supercharger)
+			{
+				if (SuperchargerTimer < SuperchargerMaxTime)
+					SuperchargerTimer++;
+				if (SuperchargerTimer == SuperchargerMaxTime)
+				{
+					for (int i = 0; i < 15; i++)
+					{
+						Dust d = Dust.NewDustPerfect(projectile.Center + Main.rand.NextVector2Circular(16, 16), DustID.Electric);
+						d.noGravity = true;
+						d.velocity *= 2;
+					}
+
+					SoundEngine.PlaySound(Sounds.Item.SuperchargerOn.Asset with { pitchVariance = 0.2f }, projectile.Center);
+					SoundEngine.PlaySound(Sounds.Item.SuperchargerLoop.Asset, projectile.Center);
+					SuperchargerTimer++;
+				}
+			}
+			return;
+		}
 		if (MeteorCrystalDashActive)
 		{
+			MeteorGlowOpacity = 1f;
 			for (int i = 0; i < 3; i++)
 			{
 				Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Torch);
@@ -86,7 +142,16 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 			if (projectile.ai[0] is (float)FlailTemplate.AIState.Retracting or (float)FlailTemplate.AIState.ForcedRetracting)
 				MeteorCrystalDashActive = false;
 		}
-
+		else if(MeteorGlowOpacity > 0.02f)
+		{
+			MeteorGlowOpacity *= 0.985f;
+		}
+		else
+		{
+			MeteorGlowOpacity = 0;
+		}
+		if (MeteorGlowOpacity > 0)
+			Lighting.AddLight(projectile.Center, new Vector3(1.5f * MeteorGlowOpacity, MeteorGlowOpacity * MeteorGlowOpacity, 0));
 		// superball reel in
 		if (modPlayer.SuperBall)
 		{
@@ -143,22 +208,72 @@ public class FlailAccessoryEffectProjectile : GlobalProjectile
 				}
 				if (modPlayer.MeteorCrystal) // meteor crystal visuals come later so the cloud bauble can affect them properly
 				{
-					SoundEngine.PlaySound(Sounds.Item.FireballImpact.Asset with { MaxInstances = 3}, projectile.position);
-					for (int i = 0; i < 15; i++)
+					MeteorGlowOpacity = 1f;
+					SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/meteor_shower_", [1, 2, 3]) with { MaxInstances = 15, volume = 0.8f, pitch = 0.5f }, projectile.Center);
+					//SoundEngine.PlaySound(Sounds.Item.MeteorCrystalLaunch.Asset with { MaxInstances = 3}, projectile.position);
+					for (int i = 0; i < 3; i++)
 					{
-						Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Torch);
-						d.velocity *= 2;
-						d.velocity += projectile.velocity * Main.rand.NextFloat(0.6f);
-						d.customData = 1;
-						d.scale += Main.rand.NextFloat(1.5f);
+						var p = VanillaParticles.RequestFadingParticle();
+						AssetReferences.Assets.Textures.WarpyCircleThing.Asset.Wait();
+						p.SetBasicInfo(AssetReferences.Assets.Textures.WarpyCircleThing.Asset, null, p.Velocity * 0.1f, projectile.Center);
+						int time = 20 + i * 5;
+						p.Scale = Vector2.Zero;
+						p.SetTypeInfo(time);
+						p.ScaleVelocity = new Vector2(1,Main.rand.NextFloat(0.4f,0.8f)) / time * (i * 0.5f + 1) * 1.5f;
+						p.ScaleAcceleration = -p.ScaleVelocity / time;
+						p.FadeInNormalizedTime = 0.1f;
+						p.FadeOutNormalizedTime = 0.1f;
+						switch (i)
+						{
+							case 0:
+								p.ColorTint = Color.OrangeRed with { A = 64 };
+								break;
+							case 1:
+								p.ColorTint = Color.IndianRed with { A = 32 };
+								break;
+							case 2:
+								p.ColorTint = Color.SlateGray with { A = 200 };
+								break;
+						}
+						p.ColorTint *= 0.5f;
+						p.Rotation = projectile.velocity.ToRotation() + Main.rand.NextFloat(-0.1f,0.1f) + MathHelper.PiOver2;
+						p.RotationVelocity = Main.rand.NextFloat(-0.01f, 0.01f);
+						Main.ParticleSystem_World_OverPlayers.Add(p);
 					}
+					for(int i = 0; i < 5; i++)
+					{
+						var p = VanillaParticles.RequestPrettySparkleParticle();
+						p.LocalPosition = projectile.Center + Main.rand.NextVector2Circular(16, 16) - projectile.velocity;
+						p.Velocity = projectile.velocity * Main.rand.NextFloat(0.1f,0.3f);
+						p.ColorTint = Color.OrangeRed with { A = 64 };
+						p.Scale = new Vector2(2,1);
+						p.DrawHorizontalAxis = false;
+						p.Rotation = projectile.velocity.ToRotation() + Main.rand.NextFloat(-0.1f, 0.1f) + MathHelper.PiOver2;
+						p.TimeToLive = Main.rand.Next(20, 40);
+						p.FadeInNormalizedTime = 0.1f;
+						p.FadeOutNormalizedTime = 0.2f;
+						Main.ParticleSystem_World_OverPlayers.Add(p);
+					}
+					//for (int i = 0; i < 15; i++)
+					//{
+					//	Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Torch);
+					//	d.velocity *= 2;
+					//	d.velocity += projectile.velocity * Main.rand.NextFloat(0.6f);
+					//	d.customData = 1;
+					//	d.scale += Main.rand.NextFloat(1.5f);
+					//}
 					for (int i = 0; i < 15; i++)
 					{
 						Dust d = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Torch);
 						d.velocity = Main.rand.NextVector2CircularEdge(3, 8).RotatedBy(projectile.velocity.ToRotation());
 						d.noGravity = true;
-						d.fadeIn = Main.rand.NextFloat(1.5f,2.5f);
 						d.scale += Main.rand.NextFloat(2);
+
+						Dust d2 = Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Smoke);
+						d2.velocity = Main.rand.NextVector2CircularEdge(5, 10).RotatedBy(projectile.velocity.ToRotation());
+						d2.noGravity = true;
+						d2.scale += Main.rand.NextFloat();
+						d2.alpha = Main.rand.Next(128);
 					}
 				}
 			}

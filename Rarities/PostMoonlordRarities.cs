@@ -4,6 +4,7 @@ using Daybreak.Common.Rendering;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Graphics;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -33,7 +34,9 @@ public class PostMoonlordRarities
 			var shader = AssetReferences.Effects.VerticalGradient.CreatePass0();
 			shader.Parameters.Color1 = Color1.ToVector4();
 			shader.Parameters.Color2 = Color2.ToVector4();
-			shader.Parameters.Offset = 1f;
+			shader.Parameters.TexCoordOffset = -0.15f;
+			shader.Parameters.TexCoordMultiplier = 3;
+			shader.Parameters.Power = 2;
 			shader.Apply();
 			sb.Begin(ss with { CustomEffect = shader.Shader });
 			for (int i = 0; i < 4; i++)
@@ -96,8 +99,8 @@ public class PostMoonlordRarities
 	}
 	public class Flame_15 : GradientRarity
 	{
-		public override Color Color1 => new Color(255, 200, 0);
-		public override Color Color2 => new Color(255, 32, 0);
+		public override Color Color1 => new Color(255, 220, 64);
+		public override Color Color2 => new Color(255, 64, 0);
 		public override int GetPrefixedRarity(int offset, float valueMult)
 		{
 			switch (offset)
@@ -113,7 +116,7 @@ public class PostMoonlordRarities
 	public class Curse_16 : GradientRarity
 	{
 		public override Color Color1 => new Color(255, 255, 0);
-		public override Color Color2 => new Color(0, 200, 32);
+		public override Color Color2 => new Color(0, 120, 32);
 		public override int GetPrefixedRarity(int offset, float valueMult)
 		{
 			switch (offset)
@@ -128,8 +131,8 @@ public class PostMoonlordRarities
 	}
 	public class Ocean_17 : GradientRarity
 	{
-		public override Color Color1 => new Color(0, 255, 255);
-		public override Color Color2 => new Color(0, 128, 255);
+		public override Color Color1 => new Color(128, 255, 255);
+		public override Color Color2 => new Color(0, 80, 255);
 		public override int GetPrefixedRarity(int offset, float valueMult)
 		{
 			switch (offset)
@@ -191,6 +194,41 @@ public class PostMoonlordRarities
 				case 1: return Type; //ModContent.RarityType<BlueGradient_17>();
 				case > 1: return Type; //ModContent.RarityType<BlueGradient_17>();
 			}
+		}
+	}
+	public class Ultrablivion_Final : ModRarity, IRarityTextRenderer
+	{
+		public override Color RarityColor => Color.White;
+		public void RenderText(SpriteBatch sb, DynamicSpriteFont font, string text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, RarityDrawContext drawContext, float maxWidth = -1, float spread = 2)
+		{
+			Vector2 size = font.MeasureString(text);
+			var target = RenderTargetPool.Shared.Rent(Main.instance.GraphicsDevice, (int)size.X + 2, (int)size.Y);
+			sb.End(out var ss);
+			using (target.Scope(true, Color.Transparent))
+			{
+				sb.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, ss.SamplerState, ss.DepthStencilState, ss.RasterizerState, null, Matrix.Identity);
+				ChatManager.DrawColorCodedString(sb, font, text, Vector2.Zero, color, 0, Vector2.Zero, Vector2.One, maxWidth);
+				sb.End();
+			}
+
+
+			var shader = AssetReferences.Effects.VerticalGradient.CreatePass0();
+			shader.Parameters.Color1 = Vector4.UnitW;
+			shader.Parameters.Color2 = new Vector4(0.5f,0,0,1);
+			shader.Parameters.TexCoordOffset = 0;
+			shader.Parameters.TexCoordMultiplier = 2;
+			shader.Parameters.Power = 2;
+			shader.Apply();
+			sb.Begin(ss with { CustomEffect = shader.Shader });
+			for (int i = 0; i < 4; i++)
+			{
+				sb.Draw(target.Target, position + (Main.rand.NextVector2CircularEdge(4,2) + Vector2.UnitX * target.Target.Width / 2) * scale, null, Color.Black * 0.5f, rotation + Main.rand.NextFloat(-0.1f,0.1f), origin + Vector2.UnitX * target.Target.Width / 2, scale, effects, 0);
+				sb.Draw(target.Target, position + new Vector2(spread, 0).RotatedBy(i * MathHelper.PiOver2) * scale, null, Color.White, rotation, origin, scale, effects, 0);
+			}
+			sb.End();
+			sb.Begin(ss);
+			sb.Draw(target.Target, position, null, new Color(0.7f, 0.3f, 1f).MultiplyRGB(color), rotation, origin, scale, effects, 0);
+			RenderTargetPool.Shared.Return(target);
 		}
 	}
 }

@@ -30,19 +30,68 @@ public class MeteorCrystalExplosion : ModProjectile
 		if (Projectile.ai[0] != 0)
 			return;
 		Projectile.ai[0]++;
+
+		Point center = (Projectile.Center + Projectile.velocity).ToTileCoordinates();
+		for (int x = center.X - 3; x < center.X + 3; x++)
+		{
+			for (int y = center.Y - 3; y < center.Y + 3; y++)
+			{
+				if (Main.tile[x, y].HasTile && !Main.tile[x, y].IsActuated && (Main.tileSolid[Main.tile[x, y].TileType] || Main.tileSolidTop[Main.tile[x, y].TileType]))
+				{
+					for (int i = 0; i < 5; i++)
+					{
+						Dust d = Main.dust[WorldGen.KillTile_MakeTileDust(x, y, Main.tile[x, y])];
+						d.velocity.Y -= Main.rand.NextFloat(4);
+						d.velocity.X *= 3;
+					}
+				}
+			}
+		}
+
+		for (int i = 0; i < 3; i++)
+		{
+			var p = VanillaParticles.RequestFadingParticle();
+			AssetReferences.Assets.Textures.WarpyCircleThing.Asset.Wait();
+			p.SetBasicInfo(AssetReferences.Assets.Textures.WarpyCircleThing.Asset, null, p.Velocity * 0.1f, Projectile.Center);
+			int time = 15 + i * 5;
+			p.Scale = Vector2.Zero;
+			p.SetTypeInfo(time);
+			p.ScaleVelocity = Vector2.One.RotatedByRandom(0.2f) / time * (i * 0.5f + 1) * 1.5f;
+			p.ScaleAcceleration = -p.ScaleVelocity / time;
+			p.FadeInNormalizedTime = 0.1f;
+			p.FadeOutNormalizedTime = 0.5f;
+			switch (i)
+			{
+				case 0:
+					p.ColorTint = Color.OrangeRed with { A = 64 };
+					break;
+				case 1:
+					p.ColorTint = Color.IndianRed with { A = 32 };
+					break;
+				case 2:
+					p.ColorTint = Color.SlateGray with { A = 200 };
+					break;
+			}
+			p.Rotation = Main.rand.NextFloatDirection();
+			p.RotationVelocity = Main.rand.NextFloat(-0.1f, 0.1f);
+			p.RotationAcceleration = -p.RotationVelocity / time;
+			Main.ParticleSystem_World_OverPlayers.Add(p);
+		}
+
 		var tex = AssetReferences.Assets.Textures.FlameExplosion.Asset;
 		tex.Wait();
-		var p = AnimatedParticle.Request();
-		p.SetBasicInfo(tex, 7, Vector2.Zero, Projectile.Center);
-		p.SetTypeInfo(Main.rand.Next(10, 20));
-		p.ColorTint = Color.White with { A = 128 };
-		p.Scale = Vector2.One * 1.25f;
-		p.Rotation = Main.rand.NextFloatDirection();
-		p.RotationVelocity = Main.rand.NextFloat(-0.05f, 0.05f);
-		p.ScaleVelocity = Vector2.One * Main.rand.NextFloat(-0.01f, 0.01f);
-		Main.ParticleSystem_World_OverPlayers.Add(p);
+		var p2 = AnimatedParticle.Request();
+		p2.SetBasicInfo(tex, 7, Vector2.Zero, Projectile.Center);
+		p2.SetTypeInfo(Main.rand.Next(10, 20));
+		p2.ColorTint = Color.White;
+		p2.Scale = Vector2.One * 1.25f;
+		p2.Rotation = Main.rand.NextFloatDirection();
+		p2.RotationVelocity = Main.rand.NextFloat(-0.05f, 0.05f);
+		p2.ScaleVelocity = Vector2.One * Main.rand.NextFloat(-0.01f, 0.01f);
+		Main.ParticleSystem_World_OverPlayers.Add(p2);
 
-		SoundEngine.PlaySound(Sounds.Item.HellrazerShot.Asset with { MaxInstances = 3 }, Projectile.position);
+		SoundEngine.PlaySound(new SoundStyle("Terraria/Sounds/Custom/meteor_shower_", [1, 2, 3]) with { MaxInstances = 3, volume = 0.8f, pitch = 0.5f }, Projectile.Center);
+		SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
 		for (int i = 0; i < 15; i++)
 		{
 			Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);

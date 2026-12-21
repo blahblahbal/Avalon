@@ -1,7 +1,10 @@
 using Avalon.Achievements;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -9,11 +12,15 @@ namespace Avalon.Projectiles;
 
 public class ThrowingRock : ModProjectile
 {
+	public override void SetStaticDefaults()
+	{
+		ProjectileID.Sets.TrailCacheLength[Type] = 5;
+		ProjectileID.Sets.TrailingMode[Type] = 2;
+	}
     public override void SetDefaults()
     {
-        Rectangle dims = this.GetDims();
-        Projectile.width = dims.Width;
-        Projectile.height = dims.Height;
+        Projectile.width = 20;
+		Projectile.height = 20;
         Projectile.aiStyle = -1;
         Projectile.friendly = true;
         Projectile.penetrate = -1;
@@ -23,22 +30,42 @@ public class ThrowingRock : ModProjectile
         Projectile.tileCollide = true;
     }
 
+	public override bool PreDraw(ref Color lightColor)
+	{
+		var tex = TextureAssets.Projectile[Type].Value;
+		for(int i = Projectile.oldPos.Length - 1; i > 0; i--)
+		{
+			float percent = i / (float)Projectile.oldPos.Length;
+			Main.EntitySpriteDraw(tex, Projectile.oldPos[i] - Main.screenPosition + Projectile.Size / 2, null, Color.Lerp(lightColor,Color.Black,0.5f) * Projectile.Opacity * 0.3f * (1f - percent), Projectile.oldRot[i], tex.Size() / 2, Projectile.scale, SpriteEffects.None);
+		}
+		Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, null, lightColor * Projectile.Opacity, Projectile.rotation, tex.Size() / 2, Projectile.scale, SpriteEffects.None);
+		return false;
+	}
     public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
     {
+		height -= 6;
+		width -= 6;
         fallThrough = false;
         return true;
     }
-    public override bool OnTileCollide(Vector2 oldVelocity)
-    {
+	public override bool OnTileCollide(Vector2 oldVelocity)
+	{
+		bool sound = false;
         if (Projectile.velocity.X != oldVelocity.X)
         {
+			sound = true;
             Projectile.velocity.X = oldVelocity.X * -0.75f;
         }
-        if (Projectile.velocity.Y != oldVelocity.Y && oldVelocity.Y > 1.5)
+        if (Projectile.velocity.Y != oldVelocity.Y && oldVelocity.Y > 2)
         {
-            Projectile.velocity.Y = oldVelocity.Y * -0.7f;
+			sound = true;
+			Projectile.velocity.Y = oldVelocity.Y * -0.5f;
         }
-        SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
+		if (sound)
+		{
+			Collision.HitTiles(Projectile.position, oldVelocity, Projectile.width, Projectile.height);
+			SoundEngine.PlaySound(SoundID.Item10 with { volume = Utils.Remap(Projectile.velocity.Length(), 6, 3, 0.5f, 1f) }, Projectile.position);
+		}
         Point tile = Projectile.Center.ToTileCoordinates();
         if (tile.X < 10)
             tile.X = 10;
@@ -70,8 +97,18 @@ public class ThrowingRock : ModProjectile
         }
         Projectile.rotation += Projectile.velocity.X * 0.1f;
         Projectile.velocity.Y += 0.2f;
+		if(Projectile.timeLeft < 60)
+		{
+			Projectile.Opacity = Projectile.timeLeft / 60f;
+		}
         if (Projectile.ai[1] == 1)
         {
+			for(int i = 0; i < 15; i++)
+			{
+				Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Stone);
+				d.color = new Color(0.6f, 0.7f, 0.8f);
+				d.velocity.Y--;
+			}
             Projectile.Kill();
         }
     }

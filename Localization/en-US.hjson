@@ -10212,7 +10212,7 @@ Mods: {
 			}
 
 			CloudBauble: {
-				DisplayName: Cloud Bauble
+				DisplayName: Cloud in a Bauble
 				Tooltip: Flails jump towards the cursor when dropped
 			}
 
@@ -10374,7 +10374,7 @@ Mods: {
 			}
 
 			RarityPreviewer: {
-				DisplayName: Rarity Previewer
+				DisplayName: Rarity Previewer (R-Click to save png)
 				Tooltip:
 					'''
 					a
@@ -10399,6 +10399,11 @@ Mods: {
 					a
 					a
 					'''
+			}
+
+			Supercharger: {
+				DisplayName: Supercharger
+				Tooltip: ""
 			}
 		}
 

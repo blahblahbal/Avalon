@@ -1,4 +1,5 @@
 using Avalon.Common;
+using Avalon.Common.Extensions;
 using Avalon.Common.Players;
 using Avalon.Items.Material.Shards;
 using Microsoft.Xna.Framework;
@@ -68,9 +69,7 @@ public class CloudGloveBuilderToggle : BuilderToggle
 
 	public override bool Active()
 	{
-		return Main.LocalPlayer.HasItemInFunctionalAccessories(ItemID.HandOfCreation) ||
-			Main.LocalPlayer.HasItemInArmor(ModContent.ItemType<CloudGlove>()) ||
-			Main.LocalPlayer.HasItemInArmor(ModContent.ItemType<ObsidianGlove>());
+		return Main.LocalPlayer.AvalonPlayer.CloudGlove;
 	}
 	public override int NumberOfStates => 2;
 	public override string Texture => "Avalon/Assets/Textures/UI/CloudGloveToggle";

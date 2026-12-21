@@ -1,5 +1,5 @@
-using Avalon.Common;
 using Avalon.Common.Extensions;
+using Avalon.Common.FlailAccessoryEffects;
 using Avalon.Common.Templates;
 using Microsoft.Xna.Framework;
 using System;

@@ -1,4 +1,5 @@
 using Avalon.PlayerDrawLayers;
+using Avalon.Rarities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -29,7 +30,7 @@ public class PointingLaser : ModItem
 		Item.autoReuse = true;
 		Item.channel = true;
 		Item.shoot = ModContent.ProjectileType<Projectiles.PointingLaser>();
-		Item.rare = ItemRarityID.Pink;
+		Item.rare = ModContent.RarityType<PostMoonlordRarities.Oblivion_18>();
 
 		Item.GetGlobalItem<ItemGlowmask>().CustomPostDrawInWorld = true;
 	}

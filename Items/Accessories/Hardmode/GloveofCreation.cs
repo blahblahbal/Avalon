@@ -21,15 +21,20 @@ public class GloveofCreation : ModItem
 		player.GetModPlayer<AvalonPlayer>().ObsidianGlove = true;
 		player.equippedAnyWallSpeedAcc = true;
 		player.equippedAnyTileSpeedAcc = true;
-		player.autoPaint = true;
 		player.equippedAnyTileRangeAcc = true;
 		player.treasureMagnet = true;
 		player.chiselSpeed = true;
+		player.autoPaint = true;
 		player.portableStoolInfo.SetStats(26, 26, 26);
 	}
 	public override void UpdateVanity(Player player)
 	{
-		UpdateAccessory(player, false);
+		var p = player.GetModPlayer<AvalonPlayer>();
+		p.CloudGlove = p.ObsidianGlove = true;
+	}
+	public override void UpdateInventory(Player player)
+	{
+		player.autoPaint = true;
 	}
 	public override void AddRecipes()
 	{

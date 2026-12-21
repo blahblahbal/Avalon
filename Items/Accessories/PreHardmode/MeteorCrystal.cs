@@ -1,4 +1,4 @@
-using Avalon.Common;
+using Avalon.Common.FlailAccessoryEffects;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
