@@ -9,7 +9,7 @@ namespace Avalon.Tiles.Contagion;
 public class ContagionVines : VineTemplate
 {
 	public override int[] Anchors => [ModContent.TileType<ContagionGrass>(), ModContent.TileType<ContagionJungleGrass>(), ModContent.TileType<ContagionSavannaGrass>()];
-	public override int[][] GrowChances => [[60, 20, 0, 0], [60, 20, 70, 7], [90, 30, 0, 0]];
+	public override (int[], int[], int, int) GrowChanceDenominators => ([60, 60, 90], [0, 70, 0], 20, 7);
 	public override bool IsTileBiomeSightable(int i, int j, ref Color sightColor)
 	{
 		sightColor = ExxoAvalonOrigins.ContagionBiomeSightColor;

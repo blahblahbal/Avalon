@@ -10,7 +10,7 @@ public class Ectovines : VineTemplate
 {
 	public override bool DropsVineRope => true;
 	public override int[] Anchors => [ModContent.TileType<Ectograss>()];
-	public override int[][] GrowChances => [[70, 7, 35, 4]]; // Approximate values considering they fucked up the vanilla code
+	public override (int[], int[], int, int) GrowChanceDenominators => ([70], [35], 7, 4); // Approximate values to match the ash vines since they fucked up the vanilla code and copy pasted it for some vine types twice in different places in the same method
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();

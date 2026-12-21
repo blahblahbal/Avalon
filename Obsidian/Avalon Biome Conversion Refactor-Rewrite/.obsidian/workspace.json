@@ -62,9 +62,37 @@
               "icon": "lucide-file",
               "title": "Vines"
             }
+          },
+          {
+            "id": "a2b39b27301b7c11",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "WorldGeneration.GenSystem.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "WorldGeneration.GenSystem"
+            }
+          },
+          {
+            "id": "409c55ad4257a0ec",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "WorldGeneration.Enums.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "WorldGeneration.Enums"
+            }
           }
         ],
-        "currentTab": 3
+        "currentTab": 5
       }
     ],
     "direction": "vertical"
@@ -231,34 +259,35 @@
       "bases:Create new base": false
     }
   },
-  "active": "07dd14854d064b66",
+  "active": "409c55ad4257a0ec",
   "lastOpenFiles": [
-    "Solutions.md",
-    "Plants.md",
-    "Vines.md",
     "Common.AvalonWorld.cs.md",
-    "Biomes.Contagion.cs.md",
-    "✅ WorldGeneration.Passes.Contagion.cs.md",
-    "WorldGeneration.Passes.ConversionHelper.cs.md",
+    "Common.SpawnHelper.cs.md",
+    "Common.Templates.GrassTemplate.cs.md",
+    "Data.Sets.TileSets.md",
+    "Herbs.md",
+    "Hooks.BacciliteReplacement.cs.md",
+    "Hooks.CattailHooks.cs.md",
     "Hooks.ContagionConversionHook.cs.md",
+    "Hooks.ContagionSpread.cs.md",
+    "Hooks.Tropics.cs.md",
+    "ModSupport.AltLib.AltLibrarySupport.cs.md",
+    "Plants.md",
+    "Saplings.md",
+    "Seeds.md",
+    "Solutions.md",
     "Systems.BiomeTileCounts.cs.md",
     "Tiles.Contagion.ContagionShortGrass.cs.md",
-    "WorldGeneration.Passes.ShortGrass.cs.md",
-    "Data.Sets.TileSets.md",
-    "Common.Templates.GrassTemplate.cs.md",
-    "Hooks.CattailHooks.cs.md",
-    "Hooks.BacciliteReplacement.cs.md",
-    "Herbs.md",
-    "Common.SpawnHelper.cs.md",
-    "Seeds.md",
-    "Untitled.canvas",
-    "Untitled.base",
-    "Hooks.Tropics.cs.md",
+    "WorldGenerations.Passes.ShortGrass.cs.md",
     "WorldGeneration.SecretSeeds.retroWorldGen.cs.md",
-    "Hooks.ContagionSpread.cs.md",
-    "Saplings.md",
-    "Trees.md",
+    "WorldGeneration.Passes.ShortGrass.cs.md",
+    "WorldGeneration.Passes.ConversionHelper.cs.md",
     "WorldGeneration.Passes.ContagionVines.cs.md",
-    "WorldGenerations.Passes.ShortGrass.cs.md"
+    "WorldGeneration.GenSystem.md",
+    "WorldGeneration.Enums.md",
+    "Biomes.Contagion.cs.md",
+    "Vines.md",
+    "Untitled.canvas",
+    "Untitled.base"
   ]
 }

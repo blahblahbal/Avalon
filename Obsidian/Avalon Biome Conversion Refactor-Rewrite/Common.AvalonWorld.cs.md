@@ -10,3 +10,7 @@ CheckContagionCatTail()
 
 List<int> ContagionCountCollection
 	This probably just needs to be moved
+
+WorldEvil WorldEvil
+WorldJungle WorldJungle
+	They MUST be kept in the mod, in order to port legacy worlds. However, all uses except for in ModSupport.AltLib.AltLibrarySupport.ImportSaveData() should (probably) be removed (possible retain world icon rendering too?)

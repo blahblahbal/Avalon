@@ -1,5 +1,6 @@
 ﻿using AltLibrary.Common.Hooks;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
@@ -23,7 +24,6 @@ public abstract class VineTemplate : ModTile
 	/// </summary>
 	public virtual int[] Anchors => [];
 	/// <summary>
-	/// <b>[ [</b>Overground from anchor, Overground from self, Underground from anchor, Underground from self<b>]</b>, <b>[</b>Array two with the same elements<b>]</b>, <b>[</b>etc...<b>] ]</b>.<br></br>
 	/// Fill this out for each tile inside your <see cref="Anchors"/> array.<br></br>
 	/// Set to 0 to disable growth.<br></br><br></br>
 	/// 
@@ -38,6 +38,14 @@ public abstract class VineTemplate : ModTile
 	/// <see cref="TileID.CrimsonGrass"/>/<see cref="TileID.CrimsonJungleGrass"/> = 60<br></br>
 	/// <see cref="TileID.AshGrass"/> = 70
 	/// </code>
+	/// Underground from anchor:
+	/// <code>
+	/// <see cref="TileID.JungleGrass"/> = 5 AND 30 (It does it twice)<br></br>
+	/// <see cref="TileID.MushroomGrass"/> = 70 AND 70 (It does it twice)<br></br>
+	/// <see cref="TileID.CorruptJungleGrass"/> = 70 <br></br>
+	/// <see cref="TileID.CrimsonJungleGrass"/> = 70 <br></br>
+	/// <see cref="TileID.AshGrass"/> = 70 AND 70  (It does it twice)
+	/// </code>
 	/// Overground from self:
 	/// <code>
 	/// <see cref="TileID.Vines"/>/<see cref="TileID.VineFlowers"/> = 1 (Intended value is 20, erroneously set to 1)<br></br>
@@ -48,24 +56,16 @@ public abstract class VineTemplate : ModTile
 	/// <see cref="TileID.CrimsonVines"/> = 20<br></br>
 	/// <see cref="TileID.AshVines"/> = 7
 	/// </code>
-	/// Underground from anchor:
-	/// <code>
-	/// <see cref="TileID.JungleGrass"/> = 5 AND 30 (It does it twice)<br></br>
-	/// <see cref="TileID.MushroomGrass"/> = 70 AND 70 (It does it twice)<br></br>
-	/// <see cref="TileID.CorruptJungleGrass"/> = 70 <br></br>
-	/// <see cref="TileID.CrimsonJungleGrass"/> = 70 <br></br>
-	/// <see cref="TileID.AshGrass"/> = 70 AND 70  (It does it twice)
-	/// </code>
 	/// Underground from self:
 	/// <code>
 	/// <see cref="TileID.JungleVines"/> = 5 AND 10 (It does it twice)<br></br>
 	/// <see cref="TileID.MushroomVines"/> = 7 AND 7 (It does it twice)<br></br>
-	/// <see cref="TileID.CorruptVines"/> = 7 (Only on <see cref="TileID.CorruptJungleGrass"/>)<br></br>
-	/// <see cref="TileID.CrimsonVines"/> = 7 (Only on <see cref="TileID.CrimsonJungleGrass"/>)<br></br>
+	/// <see cref="TileID.CorruptVines"/> = 7<br></br>
+	/// <see cref="TileID.CrimsonVines"/> = 7<br></br>
 	/// <see cref="TileID.AshVines"/> = 7 AND 7 (It does it twice)
 	/// </code>
 	/// </summary>
-	public virtual int[][] GrowChances => [];
+	public virtual (int[] OvergroundFromAnchor, int[] UndergroundFromAnchor, int OvergroundFromSelf, int UndergroundFromSelf) GrowChanceDenominators => ([], [], 0, 0);
 	public override void SetStaticDefaults()
 	{
 		Main.tileCut[Type] = true;
@@ -135,11 +135,6 @@ public class VineTemplateGlobalTile : GlobalTile
 	// Random growth behavior:
 	public override void RandomUpdate(int i, int j, int type)
 	{
-		if (j >= Main.worldSurface - 1)
-		{
-			return; // ExampleVine only grows above ground
-		}
-
 		Tile tile = Main.tile[i, j];
 		if (!tile.HasUnactuatedTile)
 		{
@@ -150,11 +145,13 @@ public class VineTemplateGlobalTile : GlobalTile
 		bool isAnchor = false;
 		int vineTileID = -1;
 		int[] anchors = [];
+		(int[] OvergroundFromAnchor, int[] UndergroundFromAnchor, int OvergroundFromSelf, int UndergroundFromSelf) growChanceTuple = ([], [], 0, 0);
 		if (ModContent.GetModTile(tile.TileType) is VineTemplate template)
 		{
 			isVine = true;
 			vineTileID = tile.TileType;
 			anchors = template.Anchors;
+			growChanceTuple = template.GrowChanceDenominators;
 		}
 		else
 		{
@@ -164,16 +161,27 @@ public class VineTemplateGlobalTile : GlobalTile
 				isAnchor = true;
 				vineTileID = vineTypeForAnchor;
 				anchors = template2.Anchors;
+				growChanceTuple = template2.GrowChanceDenominators;
 			}
 		}
 
 		// Vine tiles usually grow on themselves (from the tip) or on any tile they spawn from (grass tiles usually). GrowMoreVines checks that the nearby area isn't already full of vines.
 		if ((isVine || isAnchor) && WorldGen.GrowMoreVines(i, j))
 		{
-			int growChance = 70;
+			int growChance = 0;
 			if (isVine)
 			{
-				growChance = 7; // 10 times more likely to extend an existing vine than start a new vine
+				growChance = (j >= Main.worldSurface - 1) ? growChanceTuple.UndergroundFromSelf : growChanceTuple.OvergroundFromSelf;
+			}
+			else if (isAnchor)
+			{
+				int index = anchors.IndexOf(tile.TileType);
+				growChance = (j >= Main.worldSurface - 1) ? growChanceTuple.UndergroundFromAnchor[index] : growChanceTuple.OvergroundFromAnchor[index];
+			}
+
+			if (growChance == 0) // return if the chance to grow is zero
+			{
+				return;
 			}
 
 			int below = j + 1;

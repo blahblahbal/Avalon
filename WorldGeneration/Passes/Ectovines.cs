@@ -9,37 +9,37 @@ namespace Avalon.WorldGeneration.Passes;
 
 internal class Ectovines : GenPass
 {
-    public Ectovines() : base("Ectovines", 897.331f) { }
+	public Ectovines() : base("Ectovines", 897.331f) { }
 
-    protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
-    {
+	protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
+	{
 		if (ModContent.GetInstance<AvalonClientConfig>().UnimplementedStructureGen)
 		{
-			for (int num586 = 0; num586 < Main.maxTilesX; num586++)
+			for (int x = 0; x < Main.maxTilesX; x++)
 			{
-				int num587 = 0;
-				for (int num589 = 0; num589 < Main.maxTilesY; num589++)
+				int vineLength = 0;
+				for (int y = 0; y < Main.maxTilesY; y++)
 				{
-					if (num587 > 0 && !Main.tile[num586, num589].HasTile)
+					if (vineLength > 0 && !Main.tile[x, y].HasTile)
 					{
-						Main.tile[num586, num589].TileType = (ushort)ModContent.TileType<Tiles.Hellcastle.Ectovines>();
-						Tile t = Main.tile[num586, num589];
+						Main.tile[x, y].TileType = (ushort)ModContent.TileType<Tiles.Hellcastle.Ectovines>();
+						Tile t = Main.tile[x, y];
 						t.HasTile = true;
-						num587--;
+						vineLength--;
 					}
 					else
 					{
-						num587 = 0;
+						vineLength = 0;
 					}
 
-					if (Main.tile[num586, num589].HasTile &&
-						Main.tile[num586, num589].TileType == (ushort)ModContent.TileType<Ectograss>() &&
-						!Main.tile[num586, num589].BottomSlope && WorldGen.genRand.Next(5) < 3)
+					if (Main.tile[x, y].HasTile &&
+						Main.tile[x, y].TileType == (ushort)ModContent.TileType<Ectograss>() &&
+						!Main.tile[x, y].BottomSlope && WorldGen.genRand.Next(5) < 3)
 					{
-						num587 = WorldGen.genRand.Next(1, 10);
+						vineLength = WorldGen.genRand.Next(1, 10);
 					}
 				}
 			}
 		}
-    }
+	}
 }

@@ -8,7 +8,7 @@ namespace Avalon.Tiles.Savanna;
 public class SavannaVines : VineTemplate
 {
 	public override int[] Anchors => [ModContent.TileType<SavannaGrass>()];
-	public override int[][] GrowChances => [[120, 40, 0, 0]];
+	public override (int[], int[], int, int) GrowChanceDenominators => ([120], [0], 40, 0);
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();
