@@ -10403,7 +10403,7 @@ Mods: {
 
 			Supercharger: {
 				DisplayName: Supercharger
-				Tooltip: ""
+				Tooltip: "Charges up flails as they are swung"
 			}
 		}
 

@@ -8,6 +8,7 @@ using Avalon.Projectiles.Melee.Flails;
 using Daybreak.Common.Rendering;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Utilities;
 using System;
 using System.IO;
 using System.Reflection;
@@ -46,9 +47,8 @@ public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 	public bool MeteorCrystalDashActive = false;
 	public int VelcroTimer = 0;
 	public int SuperchargerTimer = 0;
-	public int SuperchargerTier = 0;
-
-	private static int SuperchargerMaxTime = 120;
+	private static int SuperchargerMaxTime = 180;
+	private SlotId _superchargerLoop;
 	public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter)
 	{
 		bitWriter.WriteBit(shouldMakeBaubleLaunchEffect);
@@ -62,6 +62,15 @@ public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 		MeteorCrystalDashActive = bitReader.ReadBit();
 		VelcroTimer = binaryReader.ReadInt32();
 		SuperchargerTimer = binaryReader.ReadInt32();
+	}
+
+	public override void OnKill(Projectile projectile, int timeLeft)
+	{
+		SoundEngine.TryGetActiveSound(_superchargerLoop, out var sound);
+		if (sound != null)
+		{
+			sound.Stop();
+		}
 	}
 	public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 	{
@@ -105,6 +114,20 @@ public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 					d.velocity = projectile.velocity.RotatedByRandom(0.2f);
 				}
 			}
+			SoundEngine.TryGetActiveSound(_superchargerLoop, out var sound);
+			if (sound == null)
+			{
+				_superchargerLoop = SoundEngine.PlaySound(Sounds.Item.SuperchargerLoop.Asset with { IsLooped = true }, projectile.Center);
+				SoundEngine.TryGetActiveSound(_superchargerLoop, out sound);
+			}
+			if (sound != null)
+			{
+				float percent = SuperchargerTimer / (float)SuperchargerMaxTime;
+				if (percent <= 1)
+					percent /= 2;
+				sound.Volume = percent;
+				sound.Position = projectile.Center;
+			}
 			Lighting.AddLight(projectile.Center, new Vector3(1f, 1.25f, 1.5f) * SuperchargerTimer / (float)SuperchargerMaxTime);
 		}
 		if (projectile.ai[0] is (float)FlailTemplate.AIState.Spinning)
@@ -123,7 +146,6 @@ public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 					}
 
 					SoundEngine.PlaySound(Sounds.Item.SuperchargerOn.Asset with { pitchVariance = 0.2f }, projectile.Center);
-					SoundEngine.PlaySound(Sounds.Item.SuperchargerLoop.Asset, projectile.Center);
 					SuperchargerTimer++;
 				}
 			}

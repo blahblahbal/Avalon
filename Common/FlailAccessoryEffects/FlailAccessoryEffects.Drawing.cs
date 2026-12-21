@@ -90,7 +90,7 @@ public partial class FlailAccessoryEffectProjectile : GlobalProjectile
 				radial.Parameters.Power = 1f;
 				radial.Apply();
 				Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, Main.Rasterizer, radial.Shader, Matrix.Identity);
-				Main.spriteBatch.Draw(_target.Target, radial.Parameters.Center, null, Color.Gray * percent, 0, radial.Parameters.Center, 1, SpriteEffects.None, 0);
+				Main.spriteBatch.Draw(_target.Target, radial.Parameters.Center, null, Color.Black * percent, 0, radial.Parameters.Center, 1, SpriteEffects.None, 0);
 				Main.spriteBatch.End();
 
 				// the glowy
