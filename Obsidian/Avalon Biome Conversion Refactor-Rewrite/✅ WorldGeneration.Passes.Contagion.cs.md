@@ -1,0 +1,1 @@
+Moved to WorldGeneration.Biomes.ContagionGen.cs, removed the generation pass (handled by alt lib), now only contains generation methods

@@ -18,7 +18,7 @@ public class SpawnHelper
 	public static bool Contagion(ref NPCSpawnInfo spawnInfo)
 	{
 		return !spawnInfo.Player.InPillarZone() && ((spawnInfo.Player.InModBiome<Contagion>() && spawnInfo.SpawnTileType == ModContent.TileType<BacciliteOre>())
-			|| spawnInfo.SpawnTileType == ModContent.TileType<Ickgrass>()
+			|| spawnInfo.SpawnTileType == ModContent.TileType<ContagionGrass>()
 			|| spawnInfo.SpawnTileType == ModContent.TileType<ContagionJungleGrass>()
 			|| spawnInfo.SpawnTileType == ModContent.TileType<Chunkstone>()
 			|| spawnInfo.SpawnTileType == ModContent.TileType<Snotsand>()

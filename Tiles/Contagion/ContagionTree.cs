@@ -30,7 +30,7 @@ public class ContagionTree : ModTree
     {
         GrowsOnTileId = new int[]
             {
-                ModContent.TileType<Ickgrass>(),
+                ModContent.TileType<ContagionGrass>(),
                 ModContent.TileType<ContagionJungleGrass>()
             };
 		texture = ModContent.Request<Texture2D>("Avalon/Tiles/Contagion/ContagionTree");

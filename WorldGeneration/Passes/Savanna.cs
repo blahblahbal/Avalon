@@ -1,7 +1,7 @@
 using AltLibrary.Common.Systems;
 using Avalon.Common;
 using Avalon.Hooks;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Avalon.ModSupport.MLL.Liquids;
 using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework;
@@ -227,7 +227,7 @@ internal class Savanna
 	public static void GlowingMushroomsandJunglePlantsTask(GenerationProgress progress, GameConfiguration passConfig)
 	{
 		progress.Set(1f);
-		int grass = ModContent.TileType<Tiles.Savanna.SavannaShortGrass>();
+		int grass = ModContent.TileType<Tiles.Savanna.SavannaPlants>();
 		for (int num207 = 0; num207 < Main.maxTilesX; num207++)
 		{
 			for (int num208 = 0; num208 < Main.maxTilesY; num208++)

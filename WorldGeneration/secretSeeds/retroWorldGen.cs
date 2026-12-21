@@ -1446,7 +1446,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 			if (evil == WorldEvil.Contagion)
 			{
 				stone = (ushort)ModContent.TileType<Chunkstone>();
-				grass = (ushort)ModContent.TileType<Ickgrass>();
+				grass = (ushort)ModContent.TileType<ContagionGrass>();
 				orb = (ushort)ModContent.TileType<SnotOrb>();
 			}
 
@@ -7829,7 +7829,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 			for (j = y; Main.tile[i, j].TileType == 20; j++)
 			{
 			}
-			if (Main.tile[i, j].HasTile && Main.tile[i, j].TileType == 2 && Main.tile[i, j - 1].WallType == 0 && Main.tile[i, j - 1].LiquidAmount == 0 && ((Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109)) || (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109))))
+			if (Main.tile[i, j].HasTile && Main.tile[i, j].TileType == 2 && Main.tile[i, j - 1].WallType == 0 && Main.tile[i, j - 1].LiquidAmount == 0 && ((Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109)) || (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109))))
 			{
 				int num = 1;
 				if (WorldGen.EmptyTileCheck(i - num, i + num, j - 55, j - 1, 20))
@@ -8094,11 +8094,11 @@ namespace Avalon.WorldGeneration.SecretSeeds
 					int num5 = WorldGen.genRand.Next(3);
 					bool flag3 = false;
 					bool flag4 = false;
-					if (Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109))
+					if (Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109))
 					{
 						flag3 = true;
 					}
-					if (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109))
+					if (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109))
 					{
 						flag4 = true;
 					}
@@ -8286,7 +8286,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 			for (j = y; Main.tile[i, j].TileType == 20; j++)
 			{
 			}
-			if (((Main.tile[i - 1, j - 1].LiquidAmount != 0 || Main.tile[i - 1, j - 1].LiquidAmount != 0 || Main.tile[i + 1, j - 1].LiquidAmount != 0) && Main.tile[i, j].TileType != 60) || !Main.tile[i, j].HasTile || (Main.tile[i, j].TileType != 2 && Main.tile[i, j].TileType != 23 && Main.tile[i, j].TileType != TileID.CrimsonGrass && Main.tile[i, j].TileType != ModContent.TileType<Ickgrass>() && Main.tile[i, j].TileType != 60 && Main.tile[i, j].TileType != 109 && Main.tile[i, j].TileType != 147) || Main.tile[i, j - 1].WallType != 0 || ((!Main.tile[i - 1, j].HasTile || (Main.tile[i - 1, j].TileType != 2 && Main.tile[i - 1, j].TileType != 23 && Main.tile[i - 1, j].TileType != TileID.CrimsonGrass && Main.tile[i - 1, j].TileType != ModContent.TileType<Ickgrass>() && Main.tile[i - 1, j].TileType != 60 && Main.tile[i - 1, j].TileType != 109 && Main.tile[i - 1, j].TileType != 147)) && (!Main.tile[i + 1, j].HasTile || (Main.tile[i + 1, j].TileType != 2 && Main.tile[i + 1, j].TileType != 23 && Main.tile[i + 1, j].TileType != TileID.CrimsonGrass && Main.tile[i + 1, j].TileType != ModContent.TileType<Ickgrass>() && Main.tile[i + 1, j].TileType != 60 && Main.tile[i + 1, j].TileType != 109 && Main.tile[i + 1, j].TileType != 147))))
+			if (((Main.tile[i - 1, j - 1].LiquidAmount != 0 || Main.tile[i - 1, j - 1].LiquidAmount != 0 || Main.tile[i + 1, j - 1].LiquidAmount != 0) && Main.tile[i, j].TileType != 60) || !Main.tile[i, j].HasTile || (Main.tile[i, j].TileType != 2 && Main.tile[i, j].TileType != 23 && Main.tile[i, j].TileType != TileID.CrimsonGrass && Main.tile[i, j].TileType != ModContent.TileType<ContagionGrass>() && Main.tile[i, j].TileType != 60 && Main.tile[i, j].TileType != 109 && Main.tile[i, j].TileType != 147) || Main.tile[i, j - 1].WallType != 0 || ((!Main.tile[i - 1, j].HasTile || (Main.tile[i - 1, j].TileType != 2 && Main.tile[i - 1, j].TileType != 23 && Main.tile[i - 1, j].TileType != TileID.CrimsonGrass && Main.tile[i - 1, j].TileType != ModContent.TileType<ContagionGrass>() && Main.tile[i - 1, j].TileType != 60 && Main.tile[i - 1, j].TileType != 109 && Main.tile[i - 1, j].TileType != 147)) && (!Main.tile[i + 1, j].HasTile || (Main.tile[i + 1, j].TileType != 2 && Main.tile[i + 1, j].TileType != 23 && Main.tile[i + 1, j].TileType != TileID.CrimsonGrass && Main.tile[i + 1, j].TileType != ModContent.TileType<ContagionGrass>() && Main.tile[i + 1, j].TileType != 60 && Main.tile[i + 1, j].TileType != 109 && Main.tile[i + 1, j].TileType != 147))))
 			{
 				return;
 			}
@@ -8560,11 +8560,11 @@ namespace Avalon.WorldGeneration.SecretSeeds
 			int num6 = WorldGen.genRand.Next(3);
 			bool flag3 = false;
 			bool flag4 = false;
-			if (Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109 || Main.tile[i - 1, j].TileType == 147))
+			if (Main.tile[i - 1, j].HasTile && (Main.tile[i - 1, j].TileType == 2 || Main.tile[i - 1, j].TileType == 23 || Main.tile[i - 1, j].TileType == TileID.CrimsonGrass || Main.tile[i - 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i - 1, j].TileType == 60 || Main.tile[i - 1, j].TileType == 109 || Main.tile[i - 1, j].TileType == 147))
 			{
 				flag3 = true;
 			}
-			if (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<Ickgrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109 || Main.tile[i + 1, j].TileType == 147))
+			if (Main.tile[i + 1, j].HasTile && (Main.tile[i + 1, j].TileType == 2 || Main.tile[i + 1, j].TileType == 23 || Main.tile[i + 1, j].TileType == TileID.CrimsonGrass || Main.tile[i + 1, j].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[i + 1, j].TileType == 60 || Main.tile[i + 1, j].TileType == 109 || Main.tile[i + 1, j].TileType == 147))
 			{
 				flag4 = true;
 			}
@@ -8782,7 +8782,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 				{
 					PlaceAlch(num, num2 - 1, 2);
 				}
-				if (Main.tile[num, num2].TileType == 23 || Main.tile[num, num2].TileType == 25 || Main.tile[num, num2].TileType == TileID.CrimsonGrass || Main.tile[num, num2].TileType == TileID.Crimstone || Main.tile[num, num2].TileType == ModContent.TileType<Ickgrass>() || Main.tile[num, num2].TileType == ModContent.TileType<Chunkstone>())
+				if (Main.tile[num, num2].TileType == 23 || Main.tile[num, num2].TileType == 25 || Main.tile[num, num2].TileType == TileID.CrimsonGrass || Main.tile[num, num2].TileType == TileID.Crimstone || Main.tile[num, num2].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[num, num2].TileType == ModContent.TileType<Chunkstone>())
 				{
 					PlaceAlch(num, num2 - 1, 3);
 				}
@@ -8839,7 +8839,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 						}
 						break;
 					case 3:
-						if (Main.tile[x, y + 1].TileType != 23 && Main.tile[x, y + 1].TileType != 25 && Main.tile[x, y + 1].TileType != TileID.CrimsonGrass && Main.tile[x, y + 1].TileType != TileID.Crimstone && Main.tile[x, y + 1].TileType != ModContent.TileType<Ickgrass>() && Main.tile[x, y + 1].TileType != ModContent.TileType<Chunkstone>() && Main.tile[x, y + 1].TileType != 78)
+						if (Main.tile[x, y + 1].TileType != 23 && Main.tile[x, y + 1].TileType != 25 && Main.tile[x, y + 1].TileType != TileID.CrimsonGrass && Main.tile[x, y + 1].TileType != TileID.Crimstone && Main.tile[x, y + 1].TileType != ModContent.TileType<ContagionGrass>() && Main.tile[x, y + 1].TileType != ModContent.TileType<Chunkstone>() && Main.tile[x, y + 1].TileType != 78)
 						{
 							flag = true;
 						}
@@ -8895,7 +8895,7 @@ namespace Avalon.WorldGeneration.SecretSeeds
 							WorldGen.PlaceTile(i, j - 1, 3, mute: true);
 						}
 					}
-					else if ((Main.tile[i, j].TileType == 23 || Main.tile[i, j].TileType == TileID.CrimsonGrass || Main.tile[i, j].TileType == ModContent.TileType<Ickgrass>()) && Main.tile[i, j].HasTile && !Main.tile[i, j - 1].HasTile)
+					else if ((Main.tile[i, j].TileType == 23 || Main.tile[i, j].TileType == TileID.CrimsonGrass || Main.tile[i, j].TileType == ModContent.TileType<ContagionGrass>()) && Main.tile[i, j].HasTile && !Main.tile[i, j - 1].HasTile)
 					{
 						WorldGen.PlaceTile(i, j - 1, 24, mute: true);
 					}

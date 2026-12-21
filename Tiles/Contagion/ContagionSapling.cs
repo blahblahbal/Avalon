@@ -28,7 +28,7 @@ public class ContagionSapling : ModTile
         TileObjectData.newTile.CoordinatePadding = 2;
         TileObjectData.newTile.AnchorValidTiles = new int[]
             {
-                ModContent.TileType<Ickgrass>(),
+                ModContent.TileType<ContagionGrass>(),
                 ModContent.TileType<ContagionJungleGrass>()
             };
         TileObjectData.newTile.StyleHorizontal = true;

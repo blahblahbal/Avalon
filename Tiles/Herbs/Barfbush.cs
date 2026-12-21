@@ -15,7 +15,7 @@ public class Barfbush : ModHerb
     public override int SeedDrop => ModContent.ItemType<BarfbushSeeds>();
     public override int[] ValidAnchorTiles => new int[]
     {
-        ModContent.TileType<Ickgrass>(),
+        ModContent.TileType<ContagionGrass>(),
         ModContent.TileType<Chunkstone>()
     };
     public override LocalizedText MapName => this.GetLocalization("MapEntry");

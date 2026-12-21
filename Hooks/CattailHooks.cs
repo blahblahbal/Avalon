@@ -36,7 +36,7 @@ internal class CattailHooks : ModHook
 			Tile tile = Main.tile[i, j];
 			if (forced || Collision.EmptyTile(i, j) || !Main.tileSolid[num])
 			{
-				if (num == ModContent.TileType<ContagionShortGrass>())
+				if (num == ModContent.TileType<ContagionPlants>())
 				{
 					if (WorldGen.IsFitToPlaceFlowerIn(i, j, num))
 					{
@@ -113,7 +113,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloca(6); //ref num5
 		c.EmitDelegate((int type, ref int num5) =>
 		{
-			if (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>())
+			if (type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<Snotsand>())
 			{
 				num5 = ModContent.TileType<ContagionLilyPads>();
 			}
@@ -154,7 +154,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloca(3); //ref tile
 		c.EmitDelegate((int type, ref int num2, int x, int y, ref Tile tile) =>
 		{ //we inject this to change the num2 to our tile when under a certain tile type (we use the TileID for creamlilypads as num2 for the same reasons as CheckCattail())
-			if (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>())
+			if (type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<Snotsand>())
 			{
 				num2 = -1;
 				int num3 = ModContent.TileType<ContagionLilyPads>();
@@ -240,7 +240,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc(1); //type
 		c.EmitDelegate((int type) =>
 		{
-			return type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<Snotsand>();
+			return type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<Snotsand>();
 		});
 		c.EmitBrfalse(IL_0000);
 		c.EmitRet(); //return
@@ -278,7 +278,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloc(1); //num2
 		c.EmitDelegate((ref Tile tile5, int i, int j, int num, int num2) =>
 		{
-			if (tile5.TileType == ModContent.TileType<Ickgrass>())
+			if (tile5.TileType == ModContent.TileType<ContagionGrass>())
 			{ //Turns Ickgrass into dirt when lava is near
 				tile5.TileType = TileID.Dirt;
 				WorldGen.SquareTileFrame(i, j);
@@ -313,7 +313,7 @@ internal class CattailHooks : ModHook
 	}
 	private bool PickaxeKillTile(On_Player.orig_DoesPickTargetTransformOnKill orig, Player self, HitTile hitCounter, int damage, int x, int y, int pickPower, int bufferIndex, Tile tileTarget)
 	{
-		if (hitCounter.AddDamage(bufferIndex, damage, updateAmount: false) >= 100 && tileTarget.TileType == ModContent.TileType<Ickgrass>())
+		if (hitCounter.AddDamage(bufferIndex, damage, updateAmount: false) >= 100 && tileTarget.TileType == ModContent.TileType<ContagionGrass>())
 		{
 			return true;
 		}
@@ -330,7 +330,7 @@ internal class CattailHooks : ModHook
 			for (int j = Player.tileTargetY - 1; j <= Player.tileTargetY + 1; j++)
 			{
 				Tile tile = Main.tile[i, j];
-				if (!tile.HasTile || self.inventory[self.selectedItem].createTile == tile.TileType || tile.TileType != ModContent.TileType<Ickgrass>())
+				if (!tile.HasTile || self.inventory[self.selectedItem].createTile == tile.TileType || tile.TileType != ModContent.TileType<ContagionGrass>())
 				{
 					continue;
 				}
@@ -400,7 +400,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloca(7); //ref num5
 		c.EmitDelegate((int type, ref int num5) =>
 		{
-			if (type == ModContent.TileType<Ickgrass>())
+			if (type == ModContent.TileType<ContagionGrass>())
 			{
 				num5 = ModContent.TileType<ContagionCattails>();
 			}
@@ -455,7 +455,7 @@ internal class CattailHooks : ModHook
 		c.EmitLdloca(6); //ref num5
 		c.EmitDelegate((int type, ref int num5) =>
 		{ //injects this delegate just before the switch to set num5 to the TileFrameY
-			if (type == ModContent.TileType<Ickgrass>())
+			if (type == ModContent.TileType<ContagionGrass>())
 			{
 				num5 = ModContent.TileType<ContagionCattails>();
 			}

@@ -83,7 +83,7 @@ public class AvalonGlobalTile : GlobalTile
 		{
 			Main.tileSpelunker[tile] = true;
 		}
-		foreach(int tile in ores)
+		foreach (int tile in ores)
 		{
 			TileID.Sets.Ore[tile] = true;
 		}
@@ -213,7 +213,7 @@ public class AvalonGlobalTile : GlobalTile
 			}
 		}
 		CoolGemsparkBlock.time++;
-		CoolGemsparkBlock.time = (byte)(CoolGemsparkBlock.time % 212); 
+		CoolGemsparkBlock.time = (byte)(CoolGemsparkBlock.time % 212);
 		#endregion
 	}
 	public override void FloorVisuals(int type, Player player)
@@ -434,7 +434,7 @@ public class AvalonGlobalTile : GlobalTile
 
 		// four leaf clover drops
 		if (type is TileID.CorruptPlants or TileID.JunglePlants or TileID.JunglePlants2 or TileID.CrimsonPlants or TileID.Plants or TileID.Plants2 ||
-			type == ModContent.TileType<ContagionShortGrass>())
+			type == ModContent.TileType<ContagionPlants>())
 		{
 			bool doRealCloverDrop = false;
 			bool doFakeCloverDrop = false;

@@ -43,7 +43,7 @@ public class BiomeTileCounts : ModSystem
 		ContagionTiles = tileCounts[ModContent.TileType<Chunkstone>()] +
 						 tileCounts[ModContent.TileType<HardenedSnotsand>()] +
 						 tileCounts[ModContent.TileType<Snotsandstone>()] +
-						 tileCounts[ModContent.TileType<Ickgrass>()] +
+						 tileCounts[ModContent.TileType<ContagionGrass>()] +
 						 tileCounts[ModContent.TileType<ContagionJungleGrass>()] +
 						 tileCounts[ModContent.TileType<Snotsand>()] +
 						 tileCounts[ModContent.TileType<YellowIce>()];

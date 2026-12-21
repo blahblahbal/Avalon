@@ -4,6 +4,7 @@ using Avalon.NPCs.Corruption;
 using Avalon.NPCs.Hellcastle;
 using Avalon.NPCs.Savanna;
 using Avalon.NPCs.Underground;
+using System.Collections.Generic;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,6 +13,10 @@ namespace Avalon.Data.Sets;
 [ReinitializeDuringResizeArrays]
 public static class NPCSets
 {
+	/// <summary>
+	/// Defines NPCs which get transformed by powders.
+	/// </summary>
+	public static Dictionary<int, int> BiomeNPCTransformations = [];
 	//public static bool[] DontDropPotions = NPCID.Sets.Factory.CreateBoolSet(false, ModContent.NPCType<HomingRocket>());
 	public static bool[] StunOrSlowResistant = NPCID.Sets.Factory.CreateNamedSet("StunOrSlowResistant").Description("Set for multi-part npcs primarily, or anything that really needs to be immune to any slows or CC. Doesn't include bosses (except EOW) because the only things that use this don't go on them either.").RegisterBoolSet(
 		[

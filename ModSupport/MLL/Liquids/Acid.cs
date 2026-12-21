@@ -76,7 +76,7 @@ public class Acid : ModLiquid
 	{
 		Tile tile = Main.tile[i, j];
 		// grasses into dirt
-		if (tile.TileType == TileID.Grass || tile.TileType == TileID.CorruptGrass || tile.TileType == TileID.HallowedGrass || tile.TileType == TileID.CrimsonGrass || tile.TileType == TileID.GolfGrass || tile.TileType == TileID.GolfGrassHallowed || tile.TileType == ModContent.TileType<Ickgrass>())
+		if (tile.TileType == TileID.Grass || tile.TileType == TileID.CorruptGrass || tile.TileType == TileID.HallowedGrass || tile.TileType == TileID.CrimsonGrass || tile.TileType == TileID.GolfGrass || tile.TileType == TileID.GolfGrassHallowed || tile.TileType == ModContent.TileType<ContagionGrass>())
 		{
 			tile.TileType = TileID.Dirt;
 			WorldGen.SquareTileFrame(i, j);

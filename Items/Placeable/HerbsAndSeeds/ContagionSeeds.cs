@@ -49,7 +49,7 @@ public class ContagionSeeds : ModItem
 		{
 			if (tile.TileType == TileID.Dirt)
 			{
-				Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<Ickgrass>();
+				Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<ContagionGrass>();
 				WorldGen.SquareTileFrame(Player.tileTargetX, Player.tileTargetY, true);
 				SoundEngine.PlaySound(SoundID.Dig, player.Center);
 				return true;

@@ -79,7 +79,7 @@ internal class Tropics : ModHook
     {
         //Utilities.AddAlternativeIdChecks(il, TileID.JungleGrass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Tropics.TropicalGrass>())[id]);
         Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<ContagionJungleGrass>())[id]);
-        Utilities.AddAlternativeIdChecks(il, TileID.Grass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Ickgrass>())[id]);
+        Utilities.AddAlternativeIdChecks(il, TileID.Grass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<ContagionGrass>())[id]);
     }
 
     private void IL_WorldGen_GenerateWorld(ILContext il)
@@ -91,8 +91,8 @@ internal class Tropics : ModHook
     private void IL_WorldGen_PlaceJunglePlant(ILContext il)
     {
         Utilities.AddAlternativeIdChecks(il, TileID.JungleGrass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>())[id]);
-        Utilities.AddAlternativeIdChecks(il, TileID.JunglePlants, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaShortGrass>())[id]);
-        Utilities.AddAlternativeIdChecks(il, TileID.JunglePlants2, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaLongGrass>())[id]);
+        Utilities.AddAlternativeIdChecks(il, TileID.JunglePlants, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaPlants>())[id]);
+        Utilities.AddAlternativeIdChecks(il, TileID.JunglePlants2, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaPlantsTall>())[id]);
         Utilities.AddAlternativeIdChecks(il, TileID.PlantDetritus, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaBushes>())[id]);
     }
 

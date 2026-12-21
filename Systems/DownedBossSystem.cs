@@ -1,5 +1,5 @@
 using Avalon.Common;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Avalon.WorldGeneration.Enums;
 using System.IO;
 using Terraria;

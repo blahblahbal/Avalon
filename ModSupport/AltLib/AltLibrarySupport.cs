@@ -5,6 +5,7 @@ using AltLibrary.Common.Conditions;
 using AltLibrary.Common.Hooks;
 using AltLibrary.Common.Systems;
 using AltLibrary.Core.Generation;
+using Avalon;
 using Avalon.Common;
 using Avalon.Items.Accessories.PreHardmode;
 using Avalon.Items.Material;
@@ -18,6 +19,8 @@ using Avalon.Items.Weapons.Melee.Swords;
 using Avalon.NPCs.Contagion;
 using Avalon.NPCs.Critters;
 using Avalon.Tiles.Contagion;
+using Avalon.Tiles.Savanna;
+using Avalon.Walls;
 using Avalon.Walls.Contagion.ContagionBoilWall;
 using Avalon.Walls.Contagion.ContagionCystWall;
 using Avalon.Walls.Contagion.ContagionGrassWall;
@@ -25,6 +28,7 @@ using Avalon.Walls.Contagion.ContagionLumpWall;
 using Avalon.Walls.Contagion.ContagionMouldWall;
 using Avalon.Walls.Contagion.HardenedSnotsandWall;
 using Avalon.Walls.Contagion.SnotsandstoneWall;
+using Avalon.WorldGeneration.Biomes;
 using Avalon.WorldGeneration.Enums;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
@@ -38,7 +42,7 @@ using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 using Savanna = Avalon.WorldGeneration.Passes.Savanna;
 
-namespace Avalon.ModSupport;
+namespace Avalon.ModSupport.AltLib;
 
 public class AltLibrarySupport : ModSystem
 {
@@ -133,8 +137,9 @@ public class ContagionAltBiome : AltBiome
 	{
 		BiomeType = BiomeType.Evil;
 
-		AddTileConversion(ModContent.TileType<Ickgrass>(), TileID.Grass);
+		AddTileConversion(ModContent.TileType<ContagionGrass>(), TileID.Grass);
 		AddTileConversion(ModContent.TileType<ContagionJungleGrass>(), TileID.JungleGrass);
+		AddTileConversion(ModContent.TileType<ContagionSavannaGrass>(), TileID.JungleGrass);
 		AddTileConversion(ModContent.TileType<Chunkstone>(), TileID.Stone);
 		AddTileConversion(ModContent.TileType<Snotsand>(), TileID.Sand);
 		AddTileConversion(ModContent.TileType<Snotsandstone>(), TileID.Sandstone);
@@ -237,7 +242,7 @@ public class ContagionAltBiome : AltBiome
 		{
 			WorldBiomeGeneration.ChangeRange.ResetRange();
 
-			WorldGeneration.Passes.Contagion.ContagionRunner(evilBiomePosition, (int)GenVars.worldSurfaceLow - 10 + (Main.maxTilesY / 8));
+			ContagionGen.ContagionRunner(evilBiomePosition, (int)GenVars.worldSurfaceLow - 10 + (Main.maxTilesY / 8));
 			for (int i = evilBiomePositionWestBound; i < evilBiomePositionEastBound; i++)
 			{
 				int j = (int)GenVars.worldSurfaceLow;
@@ -284,7 +289,7 @@ public class ContagionAltBiome : AltBiome
 						if (Main.tile[num57, num224].TileType == TileID.Dirt && num224 < Main.worldSurface - 1.0 && !flag13)
 						{
 							WorldGen.grassSpread = 0;
-							WorldGen.SpreadGrass(num57, num224, 0, ModContent.TileType<Ickgrass>(), true, default);
+							WorldGen.SpreadGrass(num57, num224, 0, ModContent.TileType<ContagionGrass>(), true, default);
 						}
 						flag13 = true;
 						if (Main.tile[num57, num224].TileType == TileID.Stone && num57 >= evilBiomePositionWestBound + WorldGen.genRand.Next(5) && num57 <= evilBiomePositionEastBound - WorldGen.genRand.Next(5))
@@ -293,7 +298,7 @@ public class ContagionAltBiome : AltBiome
 						}
 						if (Main.tile[num57, num224].TileType == TileID.Grass)
 						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<Ickgrass>();
+							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<ContagionGrass>();
 						}
 						if (Main.tile[num57, num224].TileType == TileID.IceBlock)
 						{
@@ -376,7 +381,42 @@ public class SavannaAltBiome : AltBiome
 	public override void SetStaticDefaults()
 	{
 		BiomeType = BiomeType.Jungle;
-		BiomeGrass = ModContent.TileType<Tiles.Savanna.SavannaGrass>();
+
+		AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass);
+		AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud);
+		AddTileConversion(ModContent.TileType<ContagionSavannaGrass>(), ModContent.TileType<ContagionJungleGrass>());
+		AddTileConversion(ModContent.TileType<CorruptSavannaGrass>(), TileID.CorruptJungleGrass);
+		AddTileConversion(ModContent.TileType<CrimsonSavannaGrass>(), TileID.CrimsonJungleGrass);
+		//AddTileConversion(ModContent.TileType<SavannaIce>(), ModContent.TileType<GreenIce>());
+
+		//FountainTile = ModContent.TileType<Tiles.Furniture.Functional.WaterFountains>();
+		//FountainTileStyle = 1;
+
+		//SeedType = ModContent.ItemType<SavannaSeeds>();
+		BiomeOre = ModContent.TileType<Tiles.Ores.XanthophyteOre>();
+		BiomeOreItem = ModContent.ItemType<XanthophyteOre>();
+		//BiomeOreBrick = ModContent.TileType<XanthophyteBrick>();
+
+		//BiomeChestItem = ModContent.ItemType<SavannaBiomeChestItem>();
+		//BiomeChestTile = ModContent.TileType<SavannaChest>();
+		//BiomeChestTileStyle = 1;
+		//BiomeKeyItem = ModContent.ItemType<SavannaKey>();
+
+		//MimicType = ModContent.NPCType<SavannaMimic>();
+
+		AddWallConversions<LoamWall>(
+			WallID.MudUnsafe,
+			WallID.MudWallEcho
+		);
+		AddWallConversions<SavannaGrassWall>(
+			WallID.GrassUnsafe,
+			WallID.Grass,
+			WallID.FlowerUnsafe,
+			WallID.Flower
+		);
+
+		// idk the equivalent for a jungle alt
+		//EvilBiomeGenerationPass = new ContagionGenerationPass();
 	}
 	public override AltMaterialContext MaterialContext => new()
 	{
@@ -521,11 +561,11 @@ public class SavannaAltBiome : AltBiome
 									}
 									if (Main.tile[q, z].TileType == TileID.Plants)
 									{
-										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaShortGrass>();
+										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaPlants>();
 									}
 									if (Main.tile[q, z].TileType == TileID.Plants2)
 									{
-										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaLongGrass>();
+										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaPlantsTall>();
 									}
 								}
 							}

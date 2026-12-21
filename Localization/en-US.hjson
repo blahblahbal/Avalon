@@ -12193,6 +12193,7 @@ Mods: {
 			SpiritPoppy.MapEntry: Spirit Poppy
 			GiantGravestone.MapEntry: Giant Gravestone
 			BasaltObelisk.MapEntry: Basalt Obelisk
+			SavannaPlants.MapEntry1: Mods.Avalon.Tiles.SavannaPlants.MapEntry1
 		}
 
 		Prefixes: {

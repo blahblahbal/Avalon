@@ -9,7 +9,7 @@ using Avalon.Items.Material;
 using Avalon.Items.Other;
 using Avalon.Items.Placeable.HerbsAndSeeds;
 using Avalon.Items.Placeable.Tile;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Avalon.NPCs.Bosses.Hardmode.WallOfSteel;
 using Avalon.NPCs.Contagion;
 using Avalon.NPCs.Hellcastle;

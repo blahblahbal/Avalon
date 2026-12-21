@@ -1,5 +1,5 @@
 using Avalon.Items.Placeable.Furniture;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;

@@ -1,5 +1,6 @@
+using Avalon;
 using Avalon.Common;
-using Avalon.Tiles;
+using Avalon.ModSupport.AltLib;
 using Avalon.Tiles.Contagion;
 using Avalon.Walls.Contagion.ChunkstoneWall;
 using Microsoft.Xna.Framework;
@@ -7,335 +8,15 @@ using System;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
-using Terraria.IO;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
-namespace Avalon.WorldGeneration.Passes;
+namespace Avalon.WorldGeneration.Biomes;
 
-internal class Contagion : GenPass
+/// <summary>
+/// For the generation pass see <see cref="ContagionAltBiome.ContagionGenerationPass"/>
+/// </summary>
+internal class ContagionGen
 {
-	public Contagion(string name, float loadWeight) : base(name, loadWeight)
-	{
-	}
-	protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
-	{
-		int jungleXMax = Main.maxTilesX;
-		int jungleXMin = 0;
-		int iceXMax = Main.maxTilesX;
-		int iceXMin = 0;
-		for (int tileXCoord = 0; tileXCoord < Main.maxTilesX; tileXCoord++)
-		{
-			for (int tileYCoord = 0; (double)tileYCoord < Main.worldSurface; tileYCoord++)
-			{
-				if (Main.tile[tileXCoord, tileYCoord].HasTile)
-				{
-					if (Main.tile[tileXCoord, tileYCoord].TileType == TileID.JungleGrass || Main.tile[tileXCoord, tileYCoord].TileType == ModContent.TileType<Tiles.Savanna.SavannaGrass>())
-					{
-						if (tileXCoord < jungleXMax)
-						{
-							jungleXMax = tileXCoord;
-						}
-						if (tileXCoord > jungleXMin)
-						{
-							jungleXMin = tileXCoord;
-						}
-					}
-					else if (Main.tile[tileXCoord, tileYCoord].TileType == TileID.SnowBlock || Main.tile[tileXCoord, tileYCoord].TileType == TileID.IceBlock)
-					{
-						if (tileXCoord < iceXMax)
-						{
-							iceXMax = tileXCoord;
-						}
-						if (tileXCoord > iceXMin)
-						{
-							iceXMin = tileXCoord;
-						}
-					}
-				}
-			}
-		}
-		int buffer = 10;
-		jungleXMax -= buffer;
-		jungleXMin += buffer;
-		iceXMax -= buffer;
-		iceXMin += buffer;
-
-		progress.Message = Language.GetTextValue("Mods.Avalon.World.Generation.Contagion.Message");
-		double num766 = Main.maxTilesX * 0.00045;
-		if (WorldGen.remixWorldGen)
-		{
-			num766 *= 2.0;
-		}
-		int[] positions = new int[4];
-		for (int num767 = 0; num767 < num766; num767++)
-		{
-			int num768 = iceXMax;
-			int num769 = iceXMin;
-			int num770 = jungleXMax;
-			int num771 = jungleXMin;
-
-			float num209 = (float)(num767 / num766);
-			bool flag12 = false;
-			int xCoordEvil = 0;
-			int evilLeftCoord = 0;
-			int evilRightCoord = 0;
-			while (!flag12)
-			{
-				flag12 = true;
-				int num214 = Main.maxTilesX / 2;
-				int num215 = 200;
-				if (GenVars.dungeonX < Main.maxTilesX * 0.5)
-				{
-					xCoordEvil = WorldGen.genRand.Next(600, Main.maxTilesX - 320);
-				}
-				else
-				{
-					xCoordEvil = WorldGen.genRand.Next(320, Main.maxTilesX - 600);
-				}
-				evilLeftCoord = xCoordEvil - WorldGen.genRand.Next(200) - 100;
-				evilRightCoord = xCoordEvil + WorldGen.genRand.Next(200) + 100;
-				if (evilLeftCoord < 285)
-				{
-					evilLeftCoord = 285;
-				}
-				if (evilRightCoord > Main.maxTilesX - 285)
-				{
-					evilRightCoord = Main.maxTilesX - 285;
-				}
-				if (evilLeftCoord < GenVars.evilBiomeBeachAvoidance)
-				{
-					evilLeftCoord = GenVars.evilBiomeBeachAvoidance;
-				}
-				if (evilRightCoord > Main.maxTilesX - GenVars.evilBiomeBeachAvoidance)
-				{
-					evilRightCoord = Main.maxTilesX - GenVars.evilBiomeBeachAvoidance;
-				}
-				if (xCoordEvil < evilLeftCoord + GenVars.evilBiomeAvoidanceMidFixer)
-				{
-					xCoordEvil = evilLeftCoord + GenVars.evilBiomeAvoidanceMidFixer;
-				}
-				if (xCoordEvil > evilRightCoord - GenVars.evilBiomeAvoidanceMidFixer)
-				{
-					xCoordEvil = evilRightCoord - GenVars.evilBiomeAvoidanceMidFixer;
-				}
-				if (GenVars.dungeonSide < 0 && evilLeftCoord < 400)
-				{
-					evilLeftCoord = 400;
-				}
-				else if (GenVars.dungeonSide > 0 && evilLeftCoord > Main.maxTilesX - 400)
-				{
-					evilLeftCoord = Main.maxTilesX - 400;
-				}
-				if (evilLeftCoord < GenVars.dungeonLocation + 150 && evilRightCoord > GenVars.dungeonLocation - 150)
-				{
-					flag12 = false;
-				}
-				if (xCoordEvil > num214 - num215 && xCoordEvil < num214 + num215)
-				{
-					flag12 = false;
-				}
-				if (evilLeftCoord > num214 - num215 && evilLeftCoord < num214 + num215)
-				{
-					flag12 = false;
-				}
-				if (evilRightCoord > num214 - num215 && evilRightCoord < num214 + num215)
-				{
-					flag12 = false;
-				}
-				if (num767 > 0)
-				{
-					if (Math.Abs(xCoordEvil - positions[num767 - 1]) < 150)
-					{
-						flag12 = false;
-					}
-				}
-				#region ug desert avoidance
-				if (!WorldGen.remixWorldGen)
-				{
-					if (!WorldGen.tenthAnniversaryWorldGen)
-					{
-						if (xCoordEvil > num214 - num215 && xCoordEvil < num214 + num215)
-						{
-							flag12 = false;
-						}
-						if (evilLeftCoord > num214 - num215 && evilLeftCoord < num214 + num215)
-						{
-							flag12 = false;
-						}
-						if (evilRightCoord > num214 - num215 && evilRightCoord < num214 + num215)
-						{
-							flag12 = false;
-						}
-					}
-					if (xCoordEvil > GenVars.UndergroundDesertLocation.X && xCoordEvil < GenVars.UndergroundDesertLocation.X + GenVars.UndergroundDesertLocation.Width)
-					{
-						flag12 = false;
-					}
-					if (evilLeftCoord > GenVars.UndergroundDesertLocation.X && evilLeftCoord < GenVars.UndergroundDesertLocation.X + GenVars.UndergroundDesertLocation.Width)
-					{
-						flag12 = false;
-					}
-					if (evilRightCoord > GenVars.UndergroundDesertLocation.X && evilRightCoord < GenVars.UndergroundDesertLocation.X + GenVars.UndergroundDesertLocation.Width)
-					{
-						flag12 = false;
-					}
-				}
-				#endregion
-				for (int num216 = evilLeftCoord; num216 < evilRightCoord; num216++)
-				{
-					for (int num217 = 0; num217 < (int)Main.worldSurface; num217 += 5)
-					{
-						if (Main.tile[num216, num217].HasTile && Main.tileDungeon[Main.tile[num216, num217].TileType])
-						{
-							flag12 = false;
-							break;
-						}
-						if (!flag12)
-						{
-							break;
-						}
-					}
-				}
-				#region jungle avoidance
-				if (evilLeftCoord < num769 && evilRightCoord > num768)
-				{
-					num768++;
-					num769--;
-					flag12 = false;
-				}
-				if (evilLeftCoord < num771 && evilRightCoord > num770)
-				{
-					num770++;
-					num771--;
-					flag12 = false;
-				}
-				#endregion
-			}
-			ContagionRunner(xCoordEvil, (int)GenVars.worldSurfaceLow - 10 + (Main.maxTilesY / 8));
-			positions[num767] = xCoordEvil;
-			for (int num218 = evilLeftCoord; num218 < evilRightCoord; num218++)
-			{
-				int num219 = (int)GenVars.worldSurfaceLow;
-				while (num219 < Main.worldSurface - 1.0)
-				{
-					if (Main.tile[num218, num219].HasTile)
-					{
-						int num220 = num219 + WorldGen.genRand.Next(10, 14);
-						for (int num221 = num219; num221 < num220; num221++)
-						{
-							if (Main.tile[num218, num221].TileType == TileID.JungleGrass && num218 >= evilLeftCoord + WorldGen.genRand.Next(5) && num218 < evilRightCoord - WorldGen.genRand.Next(5))
-							{
-								Main.tile[num218, num221].TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
-							}
-						}
-						break;
-					}
-					num219++;
-				}
-			}
-			double num222 = Main.worldSurface + 40.0;
-			for (int num223 = evilLeftCoord; num223 < evilRightCoord; num223++)
-			{
-				num222 += WorldGen.genRand.Next(-2, 3);
-				if (num222 < Main.worldSurface + 30.0)
-				{
-					num222 = Main.worldSurface + 30.0;
-				}
-				if (num222 > Main.worldSurface + 50.0)
-				{
-					num222 = Main.worldSurface + 50.0;
-				}
-				int num57 = num223;
-				bool flag13 = false;
-				int num224 = (int)GenVars.worldSurfaceLow;
-				while (num224 < num222)
-				{
-					if (Main.tile[num57, num224].HasTile)
-					{
-						if (Main.tile[num57, num224].TileType == TileID.Sand && num57 >= evilLeftCoord + WorldGen.genRand.Next(5) && num57 <= evilRightCoord - WorldGen.genRand.Next(5))
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<Snotsand>();
-						}
-						if (Main.tile[num57, num224].TileType == TileID.Dirt && num224 < Main.worldSurface - 1.0 && !flag13)
-						{
-							WorldGen.grassSpread = 0;
-							WorldGen.SpreadGrass(num57, num224, 0, ModContent.TileType<Ickgrass>(), true, default);
-						}
-						flag13 = true;
-						if (Main.tile[num57, num224].TileType == TileID.Stone && num57 >= evilLeftCoord + WorldGen.genRand.Next(5) && num57 <= evilRightCoord - WorldGen.genRand.Next(5))
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<Chunkstone>();
-						}
-						if (Main.tile[num57, num224].TileType == TileID.Grass)
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<Ickgrass>();
-						}
-						if (Main.tile[num57, num224].TileType == TileID.IceBlock)
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<YellowIce>();
-						}
-						if (Main.tile[num57, num224].TileType == TileID.HardenedSand)
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<HardenedSnotsand>();
-						}
-						if (Main.tile[num57, num224].TileType == TileID.Sandstone)
-						{
-							Main.tile[num57, num224].TileType = (ushort)ModContent.TileType<Snotsandstone>();
-						}
-					}
-					num224++;
-				}
-			}
-			int num225 = WorldGen.genRand.Next(10, 15);
-			for (int num226 = 0; num226 < num225; num226++)
-			{
-				int num227 = 0;
-				bool flag14 = false;
-				int num228 = 0;
-				while (!flag14)
-				{
-					num227++;
-					int num229 = WorldGen.genRand.Next(evilLeftCoord - num228, evilRightCoord + num228);
-					int num230 = WorldGen.genRand.Next((int)(Main.worldSurface - num228 / 2), (int)(Main.worldSurface + 100.0 + num228));
-					if (num227 > 100)
-					{
-						num228++;
-						num227 = 0;
-					}
-					if (!Main.tile[num229, num230].HasTile)
-					{
-						while (!Main.tile[num229, num230].HasTile)
-						{
-							num230++;
-						}
-						num230--;
-					}
-					else
-					{
-						while (Main.tile[num229, num230].HasTile && num230 > Main.worldSurface)
-						{
-							num230--;
-						}
-					}
-					if (num228 > 10 || (Main.tile[num229, num230 + 1].HasTile && Main.tile[num229, num230 + 1].TileType == TileID.Crimstone))
-					{
-						WorldGen.Place3x2(num229, num230, (ushort)ModContent.TileType<IckyAltar>());
-						if (Main.tile[num229, num230].TileType == (ushort)ModContent.TileType<IckyAltar>())
-						{
-							flag14 = true;
-						}
-					}
-					if (num228 > 100)
-					{
-						flag14 = true;
-					}
-				}
-			}
-		}
-	}
-
 	/// <summary>
 	/// A helper method that checks if the angle is too close to a List of angles.
 	/// </summary>
@@ -439,7 +120,7 @@ internal class Contagion : GenPass
 					Tile t = Main.tile[k, l];
 					t.HasTile = false;
 				}
-				if (((dist <= shrunkradius && dist >= shrunkradius - wallthickness) || 
+				if (((dist <= shrunkradius && dist >= shrunkradius - wallthickness) ||
 					(dist <= shrunkradius - wallthickness - shrunktunnelwidth && dist >= shrunkradius - (wallthickness * 2) - shrunktunnelwidth)) &&
 					Main.tile[k, l].TileType != (ushort)ModContent.TileType<SnotOrb>())
 				{
@@ -970,14 +651,14 @@ internal class Contagion : GenPass
 							Main.tile[i, j].TileType = type;
 							//if (Vector2.Distance(new Vector2(i, j), new Vector2(x, y)) <= r - 1)
 							//{
-								Main.tile[i, j].WallType = (ushort)ModContent.WallType<ChunkstoneWall>();
+							Main.tile[i, j].WallType = (ushort)ModContent.WallType<ChunkstoneWall>();
 							//}
 							WorldGen.SquareTileFrame(i, j);
 						}
-                        
+
 						//if (!Main.tile[i, j].HasTile && Main.tile[i, j].WallType != ModContent.WallType<ChunkstoneWall>())
 						//{
-                            
+
 						//}
 					}
 				}

@@ -1,6 +1,6 @@
 using Avalon.Common;
 using Avalon.Items.Weapons.Ranged.Bows;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Avalon.World.Passes;
 using Avalon.WorldGeneration.Enums;
 using Avalon.WorldGeneration.Passes;

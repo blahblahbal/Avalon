@@ -21,7 +21,7 @@ namespace Avalon.Hooks
 		{
 			if (Main.tile[x, y + 1].TileType == ModContent.TileType<Chunkstone>() ||
 				Main.tile[x, y + 1].TileType == ModContent.TileType<Snotsand>() ||
-				Main.tile[x, y + 1].TileType == ModContent.TileType<Ickgrass>())
+				Main.tile[x, y + 1].TileType == ModContent.TileType<ContagionGrass>())
 			{
 				style = 0;
 				type = (ushort)ModContent.TileType<ContagionPot>();

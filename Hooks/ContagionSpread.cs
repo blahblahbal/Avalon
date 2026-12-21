@@ -22,7 +22,7 @@ namespace Avalon.Hooks
 		}
 		private void IL_WorldGen_StonePatch(MonoMod.Cil.ILContext il)
 		{
-			Utilities.AddAlternativeIdChecks(il, TileID.CrimsonGrass, id => TileID.Sets.Factory.CreateBoolSet(ModContent.TileType<Ickgrass>())[id]);
+			Utilities.AddAlternativeIdChecks(il, TileID.CrimsonGrass, id => TileID.Sets.Factory.CreateBoolSet(ModContent.TileType<ContagionGrass>())[id]);
 		}
 	}
 }

@@ -1,0 +1,1 @@
+Example Mod is missing TileID.Sets.DrawFlipMode[Type] = 1;

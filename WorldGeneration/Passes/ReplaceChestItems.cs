@@ -4,7 +4,7 @@ using Avalon.Items.Consumables;
 using Avalon.Items.Material;
 using Avalon.Items.Weapons.Magic.Other;
 using Avalon.Items.Weapons.Magic.Wands;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Terraria;
 using Terraria.ID;
 using Terraria.IO;

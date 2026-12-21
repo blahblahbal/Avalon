@@ -12,7 +12,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -635,21 +634,6 @@ public static class ClassExtensions
 			}
 		}
 	}
-	public static void AttemptToConvertNPCToContagion(this NPC n)
-	{
-		if (n.type == NPCID.Bunny)
-		{
-			n.Transform(ModContent.NPCType<NPCs.Critters.ContaminatedBunny>());
-		}
-		if (n.type == NPCID.Goldfish)
-		{
-			n.Transform(ModContent.NPCType<NPCs.Critters.ContaminatedGoldfish>());
-		}
-		if (n.type == NPCID.Penguin)
-		{
-			n.Transform(ModContent.NPCType<NPCs.Critters.ContaminatedPenguin>());
-		}
-	}
 	/// <summary>
 	/// Has not been tested on all npc types yet. Just update this method if it doesn't work in your case ig.
 	/// </summary>
@@ -869,7 +853,7 @@ public static class ClassExtensions
 
 	public static void DrawGas(Texture2D texture, Color color, Projectile projectile, float spread, int iterations)
 	{
-		Rectangle frame = texture.Frame(1, Main.projFrames[projectile.type],0,projectile.frame);
+		Rectangle frame = texture.Frame(1, Main.projFrames[projectile.type], 0, projectile.frame);
 		Vector2 drawPos = projectile.Center - Main.screenPosition;
 		Main.EntitySpriteDraw(texture, drawPos, frame, color * projectile.Opacity, projectile.rotation, frame.Size() / 2, projectile.scale, SpriteEffects.None, 0);
 

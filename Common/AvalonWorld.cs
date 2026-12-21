@@ -1,6 +1,6 @@
 using Avalon.Hooks;
 using Avalon.Logic;
-using Avalon.ModSupport;
+using Avalon.ModSupport.AltLib;
 using Avalon.NPCs.Bosses.PreHardmode.DesertBeak;
 using Avalon.NPCs.Hallow;
 using Avalon.NPCs.Hell;
@@ -114,9 +114,7 @@ public class AvalonWorld : ModSystem
 
 	public static float contagionBGFlash;
 
-	public WorldJungleSelection SelectedWorldJungle { get; set; } = WorldJungleSelection.Random;
-
-	public static int totalSick; //Amount of Tiles 
+	public static int totalSick; //Amount of Tiles
 	public static int totalSick2; //Amount of tiles calculated again
 	public static byte tSick; //Percent of world is infected
 	public static int[] NewTileCounts = new int[TileLoader.TileCount]; //to account for all new modded tiles and not just the vanilla tile amount
@@ -477,11 +475,11 @@ public class AvalonWorld : ModSystem
 				int type = Main.tile[xCoord, yCoord].TileType;
 				if ((type == ModContent.TileType<ContagionThornyBushes>()) && WorldGen.genRand.NextBool(3))
 				{
-					WorldGen.GrowSpike(xCoord, yCoord, (ushort)ModContent.TileType<ContagionThornyBushes>(), (ushort)ModContent.TileType<Ickgrass>());
+					WorldGen.GrowSpike(xCoord, yCoord, (ushort)ModContent.TileType<ContagionThornyBushes>(), (ushort)ModContent.TileType<ContagionGrass>());
 				}
 				else if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 &&
 					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
-					WorldGen.genRand.NextBool(13) && (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<ContagionJungleGrass>()))
+					WorldGen.genRand.NextBool(13) && (type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<ContagionJungleGrass>()))
 				{
 					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<ContagionThornyBushes>(), mute: true);
 				}
@@ -539,19 +537,13 @@ public class AvalonWorld : ModSystem
 			#endregion
 
 			#region killing things if the block above/below isn't the necessary type
-			// kill contagion vines if block above isn't contagion grass
-			if (!(Main.tile[xCoord, num9].TileType == ModContent.TileType<Ickgrass>() || Main.tile[xCoord, num9].TileType == ModContent.TileType<ContagionJungleGrass>() || Main.tile[xCoord, num9].TileType == ModContent.TileType<ContagionVines>()) &&
-				Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionVines>())
-			{
-				WorldGen.KillTile(xCoord, yCoord);
-			}
 			// kill contagion short grass if block below isn't contagion grass
-			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<Ickgrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>()) && Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionShortGrass>())
+			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>()) && Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionPlants>())
 			{
 				WorldGen.KillTile(xCoord, yCoord);
 			}
 			// kill barfbush if block below isn't contagion grass or chunkstone
-			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<Ickgrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<Chunkstone>() || Data.Sets.TileSets.SuitableForPlantingHerbs[Main.tile[xCoord, num11].TileType]) &&
+			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<Chunkstone>() || Data.Sets.TileSets.SuitableForPlantingHerbs[Main.tile[xCoord, num11].TileType]) &&
 				Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Barfbush>())
 			{
 				WorldGen.KillTile(xCoord, yCoord);
@@ -568,7 +560,7 @@ public class AvalonWorld : ModSystem
 					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
 					WorldGen.genRand.NextBool(15) && num14 == ModContent.TileType<LaziteGrass>())
 				{
-					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<LaziteShortGrass>(), true);
+					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<LazitePlants>(), true);
 					Main.tile[xCoord, num9].TileFrameX = (short)(WorldGen.genRand.Next(0, 10) * 18);
 					if (Main.tile[xCoord, num9].HasTile)
 					{
@@ -656,14 +648,14 @@ public class AvalonWorld : ModSystem
 			#endregion
 
 			#region contagion shortgrass/barfbush spawning
-			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Ickgrass>() || Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionJungleGrass>())
+			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionJungleGrass>())
 			{
 				int num14 = Main.tile[xCoord, yCoord].TileType;
 				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 &&
 					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
-					WorldGen.genRand.NextBool(5) && (num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
+					WorldGen.genRand.NextBool(5) && (num14 == ModContent.TileType<ContagionGrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
 				{
-					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<ContagionShortGrass>(), true);
+					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<ContagionPlants>(), true);
 					Main.tile[xCoord, num9].TileFrameX = (short)(WorldGen.genRand.Next(0, 11) * 18);
 					if (Main.tile[xCoord, num9].HasTile)
 					{
@@ -677,7 +669,7 @@ public class AvalonWorld : ModSystem
 					}
 				}
 
-				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 && !Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid && WorldGen.genRand.NextBool(yCoord > Main.worldSurface ? 500 : 200) && (num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
+				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 && !Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid && WorldGen.genRand.NextBool(yCoord > Main.worldSurface ? 500 : 200) && (num14 == ModContent.TileType<ContagionGrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
 				{
 					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<Barfbush>(), true, false, -1, 0);
 					if (Main.tile[xCoord, num9].HasTile)
@@ -689,50 +681,6 @@ public class AvalonWorld : ModSystem
 					{
 						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
 					}
-				}
-				bool flag2 = false;
-				for (int m = num7; m < num8; m++)
-				{
-					for (int n = num9; n < num10; n++)
-					{
-						if ((xCoord != m || yCoord != n) && Main.tile[m, n].HasTile)
-						{
-							if (Main.tile[m, n].TileType == 0 || ((num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()) && Main.tile[m, n].TileType == TileID.Grass))
-							{
-								TileColorCache color = Main.tile[xCoord, yCoord].BlockColorAndCoating();
-								WorldGen.SpreadGrass(m, n, 0, num14, false, color);
-								if (num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>())
-								{
-									WorldGen.SpreadGrass(m, n, TileID.Grass, ModContent.TileType<Ickgrass>(), false, color);
-								}
-								if (num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>())
-								{
-									WorldGen.SpreadGrass(m, n, TileID.JungleGrass, ModContent.TileType<ContagionJungleGrass>(), false, color);
-								}
-								if (num14 == ModContent.TileType<Ickgrass>() || num14 == ModContent.TileType<ContagionJungleGrass>())
-								{
-									WorldGen.SpreadGrass(m, n, TileID.HallowedGrass, ModContent.TileType<Ickgrass>(), false, color);
-								}
-								if (Main.tile[m, n].TileType == ModContent.TileType<Ickgrass>() || Main.tile[m, n].TileType == ModContent.TileType<ContagionJungleGrass>())
-								{
-									WorldGen.SquareTileFrame(m, n, true);
-									flag2 = true;
-								}
-							}
-							if (Main.tile[m, n].TileType == 0 || (num14 == 109 && Main.tile[m, n].TileType == 2) || (num14 == 109 && Main.tile[m, n].TileType == 23) || (num14 == 109 && Main.tile[m, n].TileType == 199))
-							{
-								if (num14 == TileID.HallowedGrass)
-								{
-									TileColorCache color = Main.tile[xCoord, yCoord].BlockColorAndCoating();
-									WorldGen.SpreadGrass(m, n, ModContent.TileType<Ickgrass>(), num14, false, color);
-								}
-							}
-						}
-					}
-				}
-				if (Main.netMode == NetmodeID.Server && flag2)
-				{
-					NetMessage.SendTileSquare(-1, xCoord, yCoord, 3);
 				}
 			}
 			#endregion
@@ -778,56 +726,13 @@ public class AvalonWorld : ModSystem
 			}
 			#endregion
 
-			#region contagion vines growing
-			if ((Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Ickgrass>() ||
-				 Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionJungleGrass>() ||
-				 Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionVines>()) &&
-				WorldGen.genRand.NextBool(15) && !Main.tile[xCoord, yCoord + 1].HasTile &&
-				Main.tile[xCoord, yCoord + 1].LiquidType != LiquidID.Lava)
-			{
-				bool flag10 = false;
-				for (int num47 = yCoord; num47 > yCoord - 10; num47--)
-				{
-					if (Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = false;
-						break;
-					}
-
-					if (Main.tile[xCoord, num47].HasTile &&
-						(Main.tile[xCoord, num47].TileType == ModContent.TileType<Ickgrass>() ||
-						 Main.tile[xCoord, num47].TileType == ModContent.TileType<ContagionJungleGrass>()) &&
-						!Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = true;
-						break;
-					}
-				}
-
-				if (flag10)
-				{
-					int num48 = xCoord;
-					int num49 = yCoord + 1;
-					Main.tile[num48, num49].TileType = (ushort)ModContent.TileType<ContagionVines>();
-
-					Tile t = Main.tile[num48, num49];
-					t.HasTile = true;
-					WorldGen.SquareTileFrame(num48, num49);
-					if (Main.netMode == NetmodeID.Server)
-					{
-						NetMessage.SendTileSquare(-1, num48, num49, 3);
-					}
-				}
-			}
-			#endregion
-
 			#region tropical shortgrass to long grass
-			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<SavannaShortGrass>() && WorldGen.genRand.NextBool(3) && Main.tile[xCoord, yCoord].TileFrameX < 144)
+			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<SavannaPlants>() && WorldGen.genRand.NextBool(3) && Main.tile[xCoord, yCoord].TileFrameX < 144)
 			{
 				if (WorldGen.genRand.NextBool(4))
 					Main.tile[xCoord, yCoord].TileFrameX = (short)(162 + WorldGen.genRand.Next(8) * 18);
 
-				Main.tile[xCoord, yCoord].TileType = (ushort)ModContent.TileType<SavannaLongGrass>();
+				Main.tile[xCoord, yCoord].TileType = (ushort)ModContent.TileType<SavannaPlantsTall>();
 				if (Main.netMode == NetmodeID.Server)
 					NetMessage.SendTileSquare(-1, xCoord, yCoord);
 			}
@@ -859,7 +764,7 @@ public class AvalonWorld : ModSystem
 					WorldGen.genRand.NextBool(5) && num14 == ModContent.TileType<SavannaGrass>())
 				{
 					Tile t2 = Main.tile[xCoord, num9];
-					t2.TileType = (ushort)ModContent.TileType<SavannaShortGrass>();
+					t2.TileType = (ushort)ModContent.TileType<SavannaPlants>();
 
 					if (WorldGen.genRand.NextBool(60) && num9 > Main.rockLayer) // shroom cap
 					{
@@ -916,47 +821,6 @@ public class AvalonWorld : ModSystem
 				}
 			}
 			#endregion tropical grass
-
-			#region tropics vines growing
-			if ((Main.tile[xCoord, yCoord].TileType == ModContent.TileType<SavannaGrass>() ||
-				Main.tile[xCoord, yCoord].TileType == ModContent.TileType<SavannaVines>()) &&
-				WorldGen.genRand.NextBool(15) && !Main.tile[xCoord, yCoord + 1].HasTile &&
-				Main.tile[xCoord, yCoord + 1].LiquidType != LiquidID.Lava)
-			{
-				bool flag10 = false;
-				for (int num47 = yCoord; num47 > yCoord - 10; num47--)
-				{
-					if (Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = false;
-						break;
-					}
-
-					if (Main.tile[xCoord, num47].HasTile &&
-						Main.tile[xCoord, num47].TileType == ModContent.TileType<SavannaGrass>() &&
-						!Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = true;
-						break;
-					}
-				}
-
-				if (flag10)
-				{
-					int num48 = xCoord;
-					int num49 = yCoord + 1;
-					Main.tile[num48, num49].TileType = (ushort)ModContent.TileType<SavannaVines>();
-
-					Tile t = Main.tile[num48, num49];
-					t.HasTile = true;
-					WorldGen.SquareTileFrame(num48, num49);
-					if (Main.netMode == NetmodeID.Server)
-					{
-						NetMessage.SendTileSquare(-1, num48, num49, 3);
-					}
-				}
-			}
-			#endregion tropical vines
 		}
 
 		#region more fallen stars
@@ -1660,47 +1524,7 @@ public class AvalonWorld : ModSystem
 				int typeUp = tileUp.TileType;
 				Tile tileDown = Main.tile[x, y + 1];
 				int typeDown = tileDown.TileType;
-				if (type == ModContent.TileType<Ickgrass>())
-				{
-					tile.TileType = TileID.Grass;
-					if (typeDown == ModContent.TileType<ContagionVines>())
-					{
-						for (int downVar = 1; typeDown == ModContent.TileType<ContagionVines>() && !Main.tileSolid[typeDown]; downVar++)
-						{
-							Tile tileDownVar = Main.tile[x, y + downVar];
-							int typeDownVar = tileDownVar.TileType;
-							if (typeDownVar == ModContent.TileType<ContagionVines>())
-							{
-								tileDownVar.TileType = TileID.Vines;
-							}
-							else
-							{
-								break;
-							}
-						}
-					}
-				}
-				if (type == ModContent.TileType<ContagionJungleGrass>())
-				{
-					tile.TileType = TileID.JungleGrass;
-					if (typeDown == ModContent.TileType<ContagionVines>())
-					{
-						for (int downVar = 1; typeDown == ModContent.TileType<ContagionVines>() && !Main.tileSolid[typeDown]; downVar++)
-						{
-							Tile tileDownVar = Main.tile[x, y + downVar];
-							int typeDownVar = tileDownVar.TileType;
-							if (typeDownVar == ModContent.TileType<ContagionVines>())
-							{
-								tileDownVar.TileType = TileID.JungleVines;
-							}
-							else
-							{
-								break;
-							}
-						}
-					}
-				}
-				else if (type == ModContent.TileType<YellowIce>())
+				if (type == ModContent.TileType<YellowIce>())
 				{
 					tile.TileType = TileID.IceBlock;
 				}
@@ -1720,7 +1544,7 @@ public class AvalonWorld : ModSystem
 				{
 					tile.TileType = TileID.HardenedSand;
 				}
-				else if (type == ModContent.TileType<ContagionShortGrass>())
+				else if (type == ModContent.TileType<ContagionPlants>())
 				{
 					tile.TileType = TileID.Plants;
 				}
@@ -1745,7 +1569,7 @@ public class AvalonWorld : ModSystem
 			}
 			if (Main.tile[x, y] != null)
 			{
-				if (type == ModContent.TileType<Ickgrass>() || type == ModContent.TileType<ContagionJungleGrass>() || type == TileID.CrimsonGrass || type == TileID.CrimsonJungleGrass || type == TileID.CorruptGrass || type == TileID.CorruptJungleGrass || type == TileID.Grass || type == TileID.HallowedGrass)
+				if (type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<ContagionJungleGrass>() || type == TileID.CrimsonGrass || type == TileID.CrimsonJungleGrass || type == TileID.CorruptGrass || type == TileID.CorruptJungleGrass || type == TileID.Grass || type == TileID.HallowedGrass)
 				{
 					tile.TileType = TileID.JungleGrass;
 				}
@@ -1823,28 +1647,12 @@ public class AvalonWorld : ModSystem
 				int typeUp = tileUp.TileType;
 				Tile tileDown = Main.tile[x, y + 1];
 				int typeDown = tileDown.TileType;
-				if (TileID.Sets.Conversion.Grass[type] && type != ModContent.TileType<Ickgrass>())
+				if (TileID.Sets.Conversion.Grass[type] && type != ModContent.TileType<ContagionGrass>())
 				{
-					tile.TileType = (ushort)ModContent.TileType<Ickgrass>();
+					tile.TileType = (ushort)ModContent.TileType<ContagionGrass>();
 					if (typeUp == TileID.Plants || typeUp == TileID.Plants2 || typeUp == TileID.CorruptPlants || typeUp == TileID.CrimsonPlants || typeUp == TileID.HallowedPlants || typeUp == TileID.HallowedPlants2 || typeUp == TileID.JunglePlants || typeUp == TileID.JunglePlants2)
 					{
-						tileUp.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
-					}
-					if (TileID.Sets.IsVine[typeDown] && typeDown != ModContent.TileType<ContagionVines>())
-					{
-						for (int downVar = 1; TileID.Sets.IsVine[typeDown] && !Main.tileSolid[typeDown]; downVar++)
-						{
-							Tile tileDownVar = Main.tile[x, y + downVar];
-							int typeDownVar = tileDownVar.TileType;
-							if (TileID.Sets.IsVine[typeDownVar] && typeDownVar != ModContent.TileType<ContagionVines>())
-							{
-								tileDownVar.TileType = (ushort)ModContent.TileType<ContagionVines>();
-							}
-							else
-							{
-								break;
-							}
-						}
+						tileUp.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 					}
 				}
 				if (TileID.Sets.Conversion.JungleGrass[type] && type != ModContent.TileType<ContagionJungleGrass>())
@@ -1852,23 +1660,7 @@ public class AvalonWorld : ModSystem
 					tile.TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
 					if (typeUp == TileID.Plants || typeUp == TileID.Plants2 || typeUp == TileID.CorruptPlants || typeUp == TileID.CrimsonPlants || typeUp == TileID.HallowedPlants || typeUp == TileID.HallowedPlants2 || typeUp == TileID.JunglePlants || typeUp == TileID.JunglePlants2)
 					{
-						tileUp.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
-					}
-					if (TileID.Sets.IsVine[typeDown] && typeDown != ModContent.TileType<ContagionVines>())
-					{
-						for (int downVar = 1; TileID.Sets.IsVine[typeDown] && !Main.tileSolid[typeDown]; downVar++)
-						{
-							Tile tileDownVar = Main.tile[x, y + downVar];
-							int typeDownVar = tileDownVar.TileType;
-							if (TileID.Sets.IsVine[typeDownVar] && typeDownVar != ModContent.TileType<ContagionVines>())
-							{
-								tileDownVar.TileType = (ushort)ModContent.TileType<ContagionVines>();
-							}
-							else
-							{
-								break;
-							}
-						}
+						tileUp.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 					}
 				}
 				else if (TileID.Sets.Conversion.Ice[type] && type != ModContent.TileType<YellowIce>())
@@ -1895,29 +1687,29 @@ public class AvalonWorld : ModSystem
 				{
 					if ((tile.TileFrameX > 144 && tile.TileFrameX < 162 || tile.TileFrameX % 414 > 144 && tile.TileFrameX % 414 < 162) && type != TileID.CrimsonPlants)
 					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
+						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 						tile.TileFrameX %= 414 - 18;
 					}
 					else if (tile.TileFrameX % 414 == 144 && type == TileID.CrimsonPlants)
 					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
+						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 						tile.TileFrameX %= 414 - 18;
 					}
 					else if (tile.TileFrameX % 414 == 270 && type == TileID.CrimsonPlants)
 					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
+						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 						tile.TileFrameX = 144;
 					}
 					else
 					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionShortGrass>();
+						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
 						tile.TileFrameX %= 414;
 					}
-					if (TileID.Sets.Conversion.Grass[typeDown] && typeDown != ModContent.TileType<Ickgrass>())
+					if (TileID.Sets.Conversion.Grass[typeDown] && typeDown != ModContent.TileType<ContagionGrass>())
 					{
-						tileDown.TileType = (ushort)ModContent.TileType<Ickgrass>();
+						tileDown.TileType = (ushort)ModContent.TileType<ContagionGrass>();
 					}
-					if (TileID.Sets.Conversion.JungleGrass[typeDown] && typeDown != ModContent.TileType<Ickgrass>())
+					if (TileID.Sets.Conversion.JungleGrass[typeDown] && typeDown != ModContent.TileType<ContagionGrass>())
 					{
 						tileDown.TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
 					}
@@ -1996,7 +1788,7 @@ public class AvalonWorld : ModSystem
 		}
 		int type = Main.tile[x, num2].TileType;
 		int num5 = -1;
-		if (type == ModContent.TileType<Ickgrass>())
+		if (type == ModContent.TileType<ContagionGrass>())
 		{
 			num5 = ModContent.TileType<ContagionCattails>();
 		}
@@ -2549,7 +2341,7 @@ public class AvalonWorld : ModSystem
 	#region Contagion Collection
 	public static List<int> ContagionCountCollection = new List<int> {
 				ModContent.TileType<Chunkstone>(),
-				ModContent.TileType<Ickgrass>(),
+				ModContent.TileType<ContagionGrass>(),
 				ModContent.TileType<ContagionJungleGrass>(),
 				ModContent.TileType<Snotsand>(),
 				ModContent.TileType<YellowIce>(),

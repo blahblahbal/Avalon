@@ -1,0 +1,1 @@
+I think this is just for npc spawns, so I think this can remain
