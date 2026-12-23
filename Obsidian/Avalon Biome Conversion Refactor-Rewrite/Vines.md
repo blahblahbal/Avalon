@@ -8,9 +8,12 @@ Make sure these use alt lib
 
 il edit for GrowMoreVines to handle cases where we might want to change the max amount of vines in proximity before they stop growing (this is ONLY different for the hanging mushrooms, so not strictly necessary)
 
+
 Terraria.WorldGen
 	UpdateWorld_UndergroundTile()
 		For some vines underground it seems to erroneously have duplicate code for growing them, inspect whether some of it runs or not
+	KillTile_DropBait()
+		Jungle vines drop bait in here
 
 Common.Templates.VineTemplate.cs
 	This has an Anchors array which could possibly be changed to use TileSets later on, and possibly even share the same TileSets with plants, because they would require the same anchors

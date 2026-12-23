@@ -13,7 +13,7 @@ namespace Avalon.Tiles.Blastplains;
 
 public class LaziteGrass : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.SavannaGrassSoilTypes;
+	public override int[] SoilTypes => TileSets.LaziteGrassSoilTypes;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 
 	//public override int ShortGrass => ModContent.TileType<SavannaShortGrass>();

@@ -1,37 +1,34 @@
+using Avalon.Common.Templates;
+using Avalon.Core;
+using Avalon.Data.Sets;
 using Avalon.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using Terraria;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Hellcastle;
 
-public class Ectograss : ModTile
+public class Ectograss : GrassTemplate
 {
-	private Asset<Texture2D>? glow;
+	public override int[] SoilTypes => TileSets.EctograssSoilTypes;
+	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override void SetStaticDefaults()
 	{
-		glow = ModContent.Request<Texture2D>(Texture + "_Glow");
+		base.SetStaticDefaults();
 
-		AddMapEntry(new Color(27, 194, 254));
-		Main.tileSolid[Type] = true;
-		Main.tileBrick[Type] = true;
-		Main.tileBlockLight[Type] = true;
-		Main.tileBlendAll[Type] = true;
-		Main.tileMergeDirt[Type] = true;
 		Main.tileLighted[Type] = true;
+
+		// Indicates that this tile is a grass tile that uses Ash as its "dirt" tile.
 		TileID.Sets.NeedsGrassFraming[Type] = true;
 		TileID.Sets.NeedsGrassFramingDirt[Type] = TileID.Ash;
-		TileID.Sets.CanBeDugByShovel[Type] = true;
-		TileID.Sets.Grass[Type] = true;
-		RegisterItemDrop(ItemID.AshBlock);
-		DustType = DustID.Silt;
+
+		DustType = DustID.Ash;
+		AddMapEntry(new Color(27, 194, 254));
 	}
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
 	{
-		TileGlowDrawing.DrawGlowmask(i, j, Color.White, glow);
+		TileGlowDrawing.DrawGlowmask(i, j, Color.White, AssetReferences.Tiles.Hellcastle.Ectograss_Glow.Asset);
 	}
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 	{
@@ -39,12 +36,4 @@ public class Ectograss : ModTile
 		g = 200f / 255f;
 		b = 254f / 255f;
 	}
-	//public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	//{
-	//    if (fail && !effectOnly)
-	//    {
-	//        Main.tile[i, j].TileType = TileID.Ash;
-	//        WorldGen.SquareTileFrame(i, j);
-	//    }
-	//}
 }

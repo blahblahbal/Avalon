@@ -1,0 +1,1 @@
+This sets vanilla alt ore variables and nothing else, I assume alt lib handles this (this also seems like it would have broken alt lib compat with how it functions, so even if it needs to stay, it needs to be changed to support alt lib)

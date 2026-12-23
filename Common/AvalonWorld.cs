@@ -7,21 +7,11 @@ using Avalon.NPCs.Hell;
 using Avalon.Reflection;
 using Avalon.Systems;
 using Avalon.Tiles;
-using Avalon.Tiles.Blastplains;
 using Avalon.Tiles.Contagion;
 using Avalon.Tiles.Dungeon;
-using Avalon.Tiles.Hellcastle;
 using Avalon.Tiles.Herbs;
 using Avalon.Tiles.Ores;
 using Avalon.Tiles.Savanna;
-using Avalon.Walls.Contagion.ChunkstoneWall;
-using Avalon.Walls.Contagion.ContagionBoilWall;
-using Avalon.Walls.Contagion.ContagionCystWall;
-using Avalon.Walls.Contagion.ContagionGrassWall;
-using Avalon.Walls.Contagion.ContagionLumpWall;
-using Avalon.Walls.Contagion.ContagionMouldWall;
-using Avalon.Walls.Contagion.HardenedSnotsandWall;
-using Avalon.Walls.Contagion.SnotsandstoneWall;
 using Avalon.WorldGeneration.Enums;
 using Microsoft.Xna.Framework;
 using System;
@@ -42,38 +32,6 @@ namespace Avalon.Common;
 
 public class AvalonWorld : ModSystem
 {
-	public enum CopperVariant
-	{
-		Copper,
-		Tin,
-		Bronze,
-		Random,
-	}
-
-	public enum IronVariant
-	{
-		Iron,
-		Lead,
-		Nickel,
-		Random,
-	}
-
-	public enum SilverVariant
-	{
-		Silver,
-		Tungsten,
-		Zinc,
-		Random,
-	}
-
-	public enum GoldVariant
-	{
-		Gold,
-		Platinum,
-		Bismuth,
-		Random,
-	}
-
 	public enum RhodiumVariant
 	{
 		Rhodium = 0,
@@ -103,10 +61,6 @@ public class AvalonWorld : ModSystem
 	public static int WallOfSteelF { get; set; }
 	public static int WallOfSteelT { get; set; }
 
-	public static CopperVariant CopperOre = CopperVariant.Random;
-	public static IronVariant IronOre = IronVariant.Random;
-	public static SilverVariant SilverOre = SilverVariant.Random;
-	public static GoldVariant GoldOre = GoldVariant.Random;
 	public static RhodiumVariant? RhodiumOre { get; set; }
 
 	public const int contagionBGCount = 2;
@@ -537,70 +491,11 @@ public class AvalonWorld : ModSystem
 			#endregion
 
 			#region killing things if the block above/below isn't the necessary type
-			// kill contagion short grass if block below isn't contagion grass
-			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>()) && Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionPlants>())
-			{
-				WorldGen.KillTile(xCoord, yCoord);
-			}
 			// kill barfbush if block below isn't contagion grass or chunkstone
 			if (!(Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<ContagionJungleGrass>() || Main.tile[xCoord, num11].TileType == ModContent.TileType<Chunkstone>() || Data.Sets.TileSets.SuitableForPlantingHerbs[Main.tile[xCoord, num11].TileType]) &&
 				Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Barfbush>())
 			{
 				WorldGen.KillTile(xCoord, yCoord);
-			}
-			#endregion
-
-			#region lazite grass
-			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<LaziteGrass>())
-			{
-				int num14 = Main.tile[xCoord, yCoord].TileType;
-
-				// where lazite tallgrass would grow
-				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 &&
-					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
-					WorldGen.genRand.NextBool(15) && num14 == ModContent.TileType<LaziteGrass>())
-				{
-					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<LazitePlants>(), true);
-					Main.tile[xCoord, num9].TileFrameX = (short)(WorldGen.genRand.Next(0, 10) * 18);
-					if (Main.tile[xCoord, num9].HasTile)
-					{
-						Tile t = Main.tile[xCoord, num9];
-						t.TileColor = Main.tile[xCoord, yCoord].TileColor;
-					}
-
-					if (Main.netMode == NetmodeID.Server && Main.tile[xCoord, num9].HasTile)
-					{
-						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
-					}
-				}
-
-				bool flag2 = false;
-				for (int m = num7; m < num8; m++)
-				{
-					for (int n = num9; n < num10; n++)
-					{
-						if ((xCoord != m || yCoord != n) && Main.tile[m, n].HasTile)
-						{
-							if (Main.tile[m, n].TileType == ModContent.TileType<BlastedStone>())
-							{
-								TileColorCache color = Main.tile[xCoord, yCoord].BlockColorAndCoating();
-								WorldGen.SpreadGrass(m, n, ModContent.TileType<BlastedStone>(),
-									ModContent.TileType<LaziteGrass>(), false, color);
-							}
-
-							if (Main.tile[m, n].TileType == num14)
-							{
-								WorldGen.SquareTileFrame(m, n);
-								flag2 = true;
-							}
-						}
-					}
-				}
-
-				if (Main.netMode == NetmodeID.Server && flag2)
-				{
-					NetMessage.SendTileSquare(-1, xCoord, yCoord, 3);
-				}
 			}
 			#endregion
 
@@ -613,62 +508,10 @@ public class AvalonWorld : ModSystem
 			}
 			#endregion
 
-			#region impgrass
-			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Ectograss>())
-			{
-				int num14 = Main.tile[xCoord, yCoord].TileType;
-				bool flag2 = false;
-				for (int m = num7; m < num8; m++)
-				{
-					for (int n = num9; n < num10; n++)
-					{
-						if ((xCoord != m || yCoord != n) && Main.tile[m, n].HasTile)
-						{
-							if (Main.tile[m, n].TileType == TileID.Ash)
-							{
-								TileColorCache color = Main.tile[xCoord, yCoord].BlockColorAndCoating();
-								WorldGen.SpreadGrass(m, n, TileID.Ash, ModContent.TileType<Ectograss>(), false,
-									color);
-							}
-
-							if (Main.tile[m, n].TileType == num14)
-							{
-								WorldGen.SquareTileFrame(m, n);
-								flag2 = true;
-							}
-						}
-					}
-				}
-
-				if (Main.netMode == NetmodeID.Server && flag2)
-				{
-					NetMessage.SendTileSquare(-1, xCoord, yCoord, 3);
-				}
-			}
-			#endregion
-
-			#region contagion shortgrass/barfbush spawning
+			#region contagion barfbush spawning
 			if (Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionGrass>() || Main.tile[xCoord, yCoord].TileType == ModContent.TileType<ContagionJungleGrass>())
 			{
 				int num14 = Main.tile[xCoord, yCoord].TileType;
-				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 &&
-					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
-					WorldGen.genRand.NextBool(5) && (num14 == ModContent.TileType<ContagionGrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
-				{
-					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<ContagionPlants>(), true);
-					Main.tile[xCoord, num9].TileFrameX = (short)(WorldGen.genRand.Next(0, 11) * 18);
-					if (Main.tile[xCoord, num9].HasTile)
-					{
-						Tile t = Main.tile[xCoord, num9];
-						t.TileColor = Main.tile[xCoord, yCoord].TileColor;
-					}
-
-					if (Main.netMode == NetmodeID.Server && Main.tile[xCoord, num9].HasTile)
-					{
-						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
-					}
-				}
-
 				if (!Main.tile[xCoord, num9].HasTile && Main.tile[xCoord, num9].LiquidAmount == 0 && !Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid && WorldGen.genRand.NextBool(yCoord > Main.worldSurface ? 500 : 200) && (num14 == ModContent.TileType<ContagionGrass>() || num14 == ModContent.TileType<ContagionJungleGrass>()))
 				{
 					WorldGen.PlaceTile(xCoord, num9, ModContent.TileType<Barfbush>(), true, false, -1, 0);
@@ -680,47 +523,6 @@ public class AvalonWorld : ModSystem
 					if (Main.netMode == NetmodeID.Server && Main.tile[xCoord, num9].HasTile)
 					{
 						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
-					}
-				}
-			}
-			#endregion
-
-			#region ectovines growing
-			if ((Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Ectograss>() ||
-				 Main.tile[xCoord, yCoord].TileType == ModContent.TileType<Ectovines>()) &&
-				WorldGen.genRand.NextBool(15) && !Main.tile[xCoord, yCoord + 1].HasTile && // change back to NextBool(15)
-				Main.tile[xCoord, yCoord + 1].LiquidType != LiquidID.Lava)
-			{
-				bool flag10 = false;
-				for (int num47 = yCoord; num47 > yCoord - 10; num47--)
-				{
-					if (Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = false;
-						break;
-					}
-
-					if (Main.tile[xCoord, num47].HasTile &&
-						Main.tile[xCoord, num47].TileType == ModContent.TileType<Ectograss>() &&
-						!Main.tile[xCoord, num47].BottomSlope)
-					{
-						flag10 = true;
-						break;
-					}
-				}
-
-				if (flag10)
-				{
-					int num48 = xCoord;
-					int num49 = yCoord + 1;
-					Main.tile[num48, num49].TileType = (ushort)ModContent.TileType<Ectovines>();
-
-					Tile t = Main.tile[num48, num49];
-					t.HasTile = true;
-					WorldGen.SquareTileFrame(num48, num49);
-					if (Main.netMode == NetmodeID.Server)
-					{
-						NetMessage.SendTileSquare(-1, num48, num49, 3);
 					}
 				}
 			}
@@ -757,67 +559,6 @@ public class AvalonWorld : ModSystem
 					{
 						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
 					}
-				}
-				// regular grass
-				if (!Main.tile[xCoord, num9].HasTile &&
-					!Main.tile[xCoord, yCoord].IsHalfBlock && Main.tile[xCoord, yCoord].Slope == SlopeType.Solid &&
-					WorldGen.genRand.NextBool(5) && num14 == ModContent.TileType<SavannaGrass>())
-				{
-					Tile t2 = Main.tile[xCoord, num9];
-					t2.TileType = (ushort)ModContent.TileType<SavannaPlants>();
-
-					if (WorldGen.genRand.NextBool(60) && num9 > Main.rockLayer) // shroom cap
-					{
-						t2.TileFrameX = 8 * 18;
-					}
-					else if (WorldGen.genRand.NextBool(230) && num9 > Main.rockLayer) // nature's gift
-					{
-						t2.TileFrameX = 9 * 18;
-					}
-					else if (WorldGen.genRand.NextBool(15))
-					{
-						t2.TileFrameX = (short)(WorldGen.genRand.Next(10, 23) * 18);
-					}
-					else
-					{
-						t2.TileFrameX = (short)(WorldGen.genRand.Next(8) * 18);
-					}
-
-					if (Main.tile[xCoord, num9].HasTile)
-					{
-						t2.TileColor = Main.tile[xCoord, yCoord].TileColor;
-					}
-
-					if (Main.netMode == NetmodeID.Server && Main.tile[xCoord, num9].HasTile)
-					{
-						NetMessage.SendTileSquare(-1, xCoord, num9, 1);
-					}
-				}
-				bool flag2 = false;
-				for (int m = num7; m < num8; m++)
-				{
-					for (int n = num9; n < num10; n++)
-					{
-						if ((xCoord != m || yCoord != n) && Main.tile[m, n].HasTile)
-						{
-							if (Main.tile[m, n].TileType == ModContent.TileType<Loam>())
-							{
-								TileColorCache color = Main.tile[xCoord, yCoord].BlockColorAndCoating();
-								WorldGen.SpreadGrass(m, n, ModContent.TileType<Loam>(), ModContent.TileType<SavannaGrass>(), false, color);
-							}
-
-							if (Main.tile[m, n].TileType == num14)
-							{
-								//WorldGen.SquareTileFrame(m, n);
-								flag2 = true;
-							}
-						}
-					}
-				}
-
-				if (Main.netMode == NetmodeID.Server && flag2)
-				{
-					NetMessage.SendTileSquare(-1, xCoord, yCoord, 3);
 				}
 			}
 			#endregion tropical grass
@@ -1470,267 +1211,6 @@ public class AvalonWorld : ModSystem
 		{
 			ChatHelper.BroadcastChatMessage(NetworkText.FromKey("Mods.Avalon.Altars.Hallowed"), new Color(220, 170, 0));
 		}
-	}
-	public static void ConvertFromThings(int x, int y, int convert, bool tileframe = true)
-	{
-		Tile tile = Main.tile[x, y];
-		int type = tile.TileType;
-		int wall = tile.WallType;
-		if (!WorldGen.InWorld(x, y, 1))
-		{
-			return;
-		}
-		// convert from contagion to purity
-		if (convert == 0)
-		{
-			if (Main.tile[x, y] != null)
-			{
-				if (wall == ModContent.WallType<ContagionGrassWallUnsafe>())
-				{
-					Main.tile[x, y].WallType = WallID.GrassUnsafe;
-				}
-				else if (wall == ModContent.WallType<ChunkstoneWall>() || wall == ModContent.WallType<ChunkstoneWallSafe>())
-				{
-					Main.tile[x, y].WallType = WallID.Stone;
-				}
-				else if (wall == ModContent.WallType<ContagionLumpWallUnsafe>() || wall == ModContent.WallType<ContagionLumpWall>())
-				{
-					Main.tile[x, y].WallType = WallID.RocksUnsafe1;
-				}
-				else if (wall == ModContent.WallType<ContagionMouldWallUnsafe>() || wall == ModContent.WallType<ContagionMouldWall>())
-				{
-					Main.tile[x, y].WallType = WallID.RocksUnsafe2;
-				}
-				else if (wall == ModContent.WallType<ContagionCystWallUnsafe>() || wall == ModContent.WallType<ContagionCystWall>())
-				{
-					Main.tile[x, y].WallType = WallID.RocksUnsafe3;
-				}
-				else if (wall == ModContent.WallType<ContagionBoilWallUnsafe>() || wall == ModContent.WallType<ContagionBoilWall>())
-				{
-					Main.tile[x, y].WallType = WallID.RocksUnsafe4;
-				}
-				else if (wall == ModContent.WallType<HardenedSnotsandWallUnsafe>() || wall == ModContent.WallType<HardenedSnotsandWall>())
-				{
-					Main.tile[x, y].WallType = WallID.HardenedSand;
-				}
-				else if (wall == ModContent.WallType<SnotsandstoneWallUnsafe>() || wall == ModContent.WallType<SnotsandstoneWall>())
-				{
-					Main.tile[x, y].WallType = WallID.Sandstone;
-				}
-			}
-			if (Main.tile[x, y] != null)
-			{
-				Tile tileUp = Main.tile[x, y - 1];
-				int typeUp = tileUp.TileType;
-				Tile tileDown = Main.tile[x, y + 1];
-				int typeDown = tileDown.TileType;
-				if (type == ModContent.TileType<YellowIce>())
-				{
-					tile.TileType = TileID.IceBlock;
-				}
-				else if (type == ModContent.TileType<Snotsand>())
-				{
-					tile.TileType = TileID.Sand;
-				}
-				else if (type == ModContent.TileType<Chunkstone>())
-				{
-					tile.TileType = TileID.Stone;
-				}
-				else if (type == ModContent.TileType<Snotsandstone>())
-				{
-					tile.TileType = TileID.Sandstone;
-				}
-				else if (type == ModContent.TileType<HardenedSnotsand>())
-				{
-					tile.TileType = TileID.HardenedSand;
-				}
-				else if (type == ModContent.TileType<ContagionPlants>())
-				{
-					tile.TileType = TileID.Plants;
-				}
-				//if (TileID.Sets.Conversion.Grass[type] || type == 0)
-				//{
-				//    WorldGen.SquareTileFrame(x, y);
-				//}
-			}
-		}
-		if (convert == 1)
-		{
-			if (Main.tile[x, y] != null)
-			{
-				if (wall == ModContent.WallType<ContagionGrassWallUnsafe>() || wall == WallID.CrimsonGrassUnsafe || wall == WallID.CorruptGrassUnsafe || wall == WallID.HallowedGrassUnsafe)
-				{
-					Main.tile[x, y].WallType = WallID.JungleUnsafe;
-				}
-				else if (wall == WallID.DirtUnsafe)
-				{
-					Main.tile[x, y].WallType = WallID.MudUnsafe;
-				}
-			}
-			if (Main.tile[x, y] != null)
-			{
-				if (type == ModContent.TileType<ContagionGrass>() || type == ModContent.TileType<ContagionJungleGrass>() || type == TileID.CrimsonGrass || type == TileID.CrimsonJungleGrass || type == TileID.CorruptGrass || type == TileID.CorruptJungleGrass || type == TileID.Grass || type == TileID.HallowedGrass)
-				{
-					tile.TileType = TileID.JungleGrass;
-				}
-				else if (type == TileID.Dirt)
-				{
-					tile.TileType = TileID.Mud;
-				}
-				else if (type == ModContent.TileType<Snotsand>() || type == TileID.Sand || type == TileID.Crimsand || type == TileID.Ebonsand || type == TileID.Pearlsand)
-				{
-					tile.TileType = TileID.Sand;
-				}
-				else if (type == ModContent.TileType<Chunkstone>() || type == TileID.Pearlstone || type == TileID.Crimstone || type == TileID.Ebonstone)
-				{
-					tile.TileType = TileID.Stone;
-				}
-				else if (type == ModContent.TileType<Snotsandstone>() || type == TileID.HallowSandstone || type == TileID.CrimsonSandstone || type == TileID.CorruptSandstone)
-				{
-					tile.TileType = TileID.Sandstone;
-				}
-				else if (type == ModContent.TileType<HardenedSnotsand>() || type == TileID.HallowHardenedSand || type == TileID.CrimsonHardenedSand || type == TileID.CorruptHardenedSand)
-				{
-					tile.TileType = TileID.HardenedSand;
-				}
-				//else if (type == ModContent.TileType<YellowIce>() || type == TileID.HallowedIce || type == TileID.FleshIce || type == TileID.CorruptIce || type == TileID.IceBlock)
-				//{
-				//    tile.type = (ushort)ModContent.TileType<GreenIce>();
-				//}
-				//if (TileID.Sets.Conversion.Grass[type] || type == 0)
-				//{
-				//    WorldGen.SquareTileFrame(x, y);
-				//}
-			}
-		}
-		// contagion from things
-		if (convert == 2)
-		{
-			if (Main.tile[x, y] != null)
-			{
-				if (WallID.Sets.Conversion.Grass[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ContagionGrassWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.Stone[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ChunkstoneWall>();
-				}
-				else if (WallID.Sets.Conversion.NewWall1[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ContagionLumpWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.NewWall2[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ContagionMouldWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.NewWall3[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ContagionCystWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.NewWall4[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<ContagionBoilWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.HardenedSand[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<HardenedSnotsandWallUnsafe>();
-				}
-				else if (WallID.Sets.Conversion.Sandstone[wall])
-				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<SnotsandstoneWallUnsafe>();
-				}
-			}
-			if (Main.tile[x, y] != null)
-			{
-				Tile tileUp = Main.tile[x, y - 1];
-				int typeUp = tileUp.TileType;
-				Tile tileDown = Main.tile[x, y + 1];
-				int typeDown = tileDown.TileType;
-				if (TileID.Sets.Conversion.Grass[type] && type != ModContent.TileType<ContagionGrass>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<ContagionGrass>();
-					if (typeUp == TileID.Plants || typeUp == TileID.Plants2 || typeUp == TileID.CorruptPlants || typeUp == TileID.CrimsonPlants || typeUp == TileID.HallowedPlants || typeUp == TileID.HallowedPlants2 || typeUp == TileID.JunglePlants || typeUp == TileID.JunglePlants2)
-					{
-						tileUp.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-					}
-				}
-				if (TileID.Sets.Conversion.JungleGrass[type] && type != ModContent.TileType<ContagionJungleGrass>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
-					if (typeUp == TileID.Plants || typeUp == TileID.Plants2 || typeUp == TileID.CorruptPlants || typeUp == TileID.CrimsonPlants || typeUp == TileID.HallowedPlants || typeUp == TileID.HallowedPlants2 || typeUp == TileID.JunglePlants || typeUp == TileID.JunglePlants2)
-					{
-						tileUp.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-					}
-				}
-				else if (TileID.Sets.Conversion.Ice[type] && type != ModContent.TileType<YellowIce>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<YellowIce>();
-				}
-				else if (TileID.Sets.Conversion.Sand[type] && type != ModContent.TileType<Snotsand>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<Snotsand>();
-				}
-				else if (TileID.Sets.Conversion.Stone[type] && type != ModContent.TileType<Chunkstone>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<Chunkstone>();
-				}
-				else if (TileID.Sets.Conversion.Sandstone[type] && type != ModContent.TileType<Snotsandstone>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<Snotsandstone>();
-				}
-				else if (TileID.Sets.Conversion.HardenedSand[type] && type != ModContent.TileType<HardenedSnotsand>())
-				{
-					tile.TileType = (ushort)ModContent.TileType<HardenedSnotsand>();
-				}
-				else if (type == TileID.Plants || type == TileID.Plants2 || type == TileID.CorruptPlants || type == TileID.CrimsonPlants || type == TileID.HallowedPlants || type == TileID.HallowedPlants2 || type == TileID.JunglePlants || type == TileID.JunglePlants2)
-				{
-					if ((tile.TileFrameX > 144 && tile.TileFrameX < 162 || tile.TileFrameX % 414 > 144 && tile.TileFrameX % 414 < 162) && type != TileID.CrimsonPlants)
-					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-						tile.TileFrameX %= 414 - 18;
-					}
-					else if (tile.TileFrameX % 414 == 144 && type == TileID.CrimsonPlants)
-					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-						tile.TileFrameX %= 414 - 18;
-					}
-					else if (tile.TileFrameX % 414 == 270 && type == TileID.CrimsonPlants)
-					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-						tile.TileFrameX = 144;
-					}
-					else
-					{
-						tile.TileType = (ushort)ModContent.TileType<ContagionPlants>();
-						tile.TileFrameX %= 414;
-					}
-					if (TileID.Sets.Conversion.Grass[typeDown] && typeDown != ModContent.TileType<ContagionGrass>())
-					{
-						tileDown.TileType = (ushort)ModContent.TileType<ContagionGrass>();
-					}
-					if (TileID.Sets.Conversion.JungleGrass[typeDown] && typeDown != ModContent.TileType<ContagionGrass>())
-					{
-						tileDown.TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
-					}
-				}
-				//if (TileID.Sets.Conversion.Grass[type] || type == 0)
-				//{
-				//    WorldGen.SquareTileFrame(x, y);
-				//}
-			}
-		}
-		//if (tileframe)
-		//{
-		//    if (Main.netMode == NetmodeID.SinglePlayer)
-		//    {
-		//        WorldGen.SquareTileFrame(x, y);
-		//    }
-		//    else if (Main.netMode == NetmodeID.Server)
-		//    {
-		//        NetMessage.SendTileSquare(-1, x, y, 1);
-		//    }
-		//}
 	}
 
 	public static void CheckContagionCatTail(int x, int j)

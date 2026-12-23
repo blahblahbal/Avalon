@@ -1,8 +1,7 @@
 using Avalon.Common;
 using Avalon.Tiles.Contagion;
+using Avalon.Tiles.Savanna;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -13,55 +12,18 @@ public class ContagionSeeds : ModItem
 	public override string Texture => ModContent.GetInstance<AvalonConfig>().VanillaTextureReplacement ? $"Avalon/Items/Placeable/HerbsAndSeeds/{Name}_Alt" : base.Texture;
 	public override void SetStaticDefaults()
 	{
-		Item.ResearchUnlockCount = 25;
-	}
+		Item.ResearchUnlockCount = 25; // example mod is missing this
 
+		ItemID.Sets.GrassSeeds[Type] = true;
+		ItemID.Sets.GrassSeedDirtTiles[Type] = [TileID.Dirt, TileID.Mud, ModContent.TileType<Loam>()];
+
+		ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true; // Seeds are not recovered when grass tiles are destroyed.
+	}
 	public override void SetDefaults()
 	{
-		Item.useTurn = true;
-		Item.autoReuse = true;
-		Item.consumable = true;
-		Item.width = 14;
-		Item.height = 14;
-		Item.useTime = 10;
-		Item.useAnimation = 15;
-		Item.useStyle = ItemUseStyleID.Swing;
-		Item.maxStack = Item.CommonMaxStack;
-		Item.value = Item.buyPrice(silver: 5);
+		Item.DefaultToPlaceableTile(ModContent.TileType<ContagionGrass>());
+		Item.value = Item.buyPrice(copper: 20);
 	}
 
-	public override void HoldItem(Player player)
-	{
-		if (Main.myPlayer == player.whoAmI)
-		{
-			if (player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
-			{
-				player.cursorItemIconEnabled = true;
-				player.cursorItemIconID = Type;
-			}
-		}
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		Terraria.Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
-		if (tile.HasTile && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, TileReachCheckSettings.Simple))
-		{
-			if (tile.TileType == TileID.Dirt)
-			{
-				Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<ContagionGrass>();
-				WorldGen.SquareTileFrame(Player.tileTargetX, Player.tileTargetY, true);
-				SoundEngine.PlaySound(SoundID.Dig, player.Center);
-				return true;
-			}
-			else if (tile.TileType == TileID.Mud)
-			{
-				Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<ContagionJungleGrass>();
-				WorldGen.SquareTileFrame(Player.tileTargetX, Player.tileTargetY, true);
-				SoundEngine.PlaySound(SoundID.Dig, player.Center);
-				return true;
-			}
-		}
-		return false;
-	}
+	// Note: The OverridePlacementTile hook exists on both ModItem and ModTile. ExampleGrass.OverridePlacementTile handles changing the grass tile placed by this item depending on the existing "dirt" tile. We could have implemented that here, but there are some cases where OverridePlacementTile is called without any Item context, so in this case it is better to implement that logic in the ModTile instead of the ModItem.
 }

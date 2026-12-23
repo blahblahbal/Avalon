@@ -18,9 +18,9 @@ internal class SavannaVines : GenPass
 			{
 				if (vineLength > 0 && !Main.tile[x, y].HasTile)
 				{
-					Main.tile[x, y].TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaVines>();
 					Tile t = Main.tile[x, y];
 					t.HasTile = true;
+					t.TileType = (ushort)ModContent.TileType<Tiles.Savanna.SavannaVines>();
 					vineLength--;
 				}
 				else
@@ -28,9 +28,7 @@ internal class SavannaVines : GenPass
 					vineLength = 0;
 				}
 
-				if (Main.tile[x, y].HasTile &&
-					Main.tile[x, y].TileType == (ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>() &&
-					!Main.tile[x, y].BottomSlope && WorldGen.genRand.Next(5) < 3)
+				if (Main.tile[x, y].HasTile && Main.tile[x, y].TileType == (ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>() && !Main.tile[x, y].BottomSlope && WorldGen.genRand.Next(5) < 3)
 				{
 					vineLength = WorldGen.genRand.Next(1, 10);
 				}

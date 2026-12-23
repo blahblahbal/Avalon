@@ -8,7 +8,7 @@ public abstract class GrassTemplate : ModTile
 {
 	/// <summary>
 	/// Override this and make it a reference to your array.<br></br>
-	/// Array references are weird I just hope this works.
+	/// Make sure your array contains the soil and grass pairs for the biome this grass is part of, not the one it's infecting. Eg. Crimson Savanna Grass uses TileSets.CrimsonGrassSoilTypes instead of TileSets.SavannaGrassSoilTypes.
 	/// </summary>
 	public virtual int[] SoilTypes => [];
 	/// <summary>
@@ -42,7 +42,7 @@ public abstract class GrassTemplate : ModTile
 		TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false; // Prevents the existing tile from losing its half-brick status when this grass is placed over it.
 		TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
 		TileID.Sets.ChecksForMerge[Type] = true;
-		//TileID.Sets.GrassNotKilledWhenSurrounded[Type] = true; // Would allow the tile to stay even when surrounded by solid tiles.
+		//TileID.Sets.GrassNotKilledWhenSurrounded[Type] = true; // Would allow the tile to stay even when surrounded by solid tiles. Only used for evil biome's jungle grass in vanilla, jungle grass might have its logic separate, requires testing.
 	}
 
 	public override void OverridePlacementTile(int i, int j, Item item, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace)

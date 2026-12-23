@@ -8,9 +8,8 @@ namespace Avalon.Tiles.Savanna;
 
 public class CorruptSavannaGrass : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.SavannaGrassSoilTypes;
+	public override int[] SoilTypes => TileSets.CorruptGrassSoilTypes;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
-
 	public override int ShortPlants => TileID.CorruptPlants;
 	public override void SetStaticDefaults()
 	{
@@ -19,7 +18,6 @@ public class CorruptSavannaGrass : GrassTemplate
 		// Indicates that this tile is a grass tile that uses Loam as its "dirt" tile.
 		TileID.Sets.NeedsGrassFraming[Type] = true;
 		TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<Loam>();
-
 		TileID.Sets.GrassNotKilledWhenSurrounded[Type] = true;
 
 		AddMapEntry(new Color(141, 137, 223));

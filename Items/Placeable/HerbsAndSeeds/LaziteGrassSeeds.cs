@@ -1,7 +1,6 @@
 using Avalon.Common;
 using Avalon.Tiles.Blastplains;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -12,32 +11,18 @@ public class LaziteGrassSeeds : ModItem
 	public override string Texture => ModContent.GetInstance<AvalonConfig>().VanillaTextureReplacement ? $"Avalon/Items/Placeable/HerbsAndSeeds/{Name}_Alt" : base.Texture;
 	public override void SetStaticDefaults()
 	{
-		Item.ResearchUnlockCount = 25;
-	}
+		Item.ResearchUnlockCount = 25; // example mod is missing this
 
+		ItemID.Sets.GrassSeeds[Type] = true;
+		ItemID.Sets.GrassSeedDirtTiles[Type] = [ModContent.TileType<BlastedStone>()];
+
+		ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true; // Seeds are not recovered when grass tiles are destroyed.
+	}
 	public override void SetDefaults()
 	{
-		Item.useTurn = true;
-		Item.autoReuse = true;
-		Item.consumable = true;
-		Item.width = 14;
-		Item.height = 14;
-		Item.useTime = 10;
-		Item.useAnimation = 15;
-		Item.useStyle = ItemUseStyleID.Swing;
-		Item.maxStack = Item.CommonMaxStack;
-		Item.value = Item.sellPrice(silver: 4);
+		Item.DefaultToPlaceableTile(ModContent.TileType<LaziteGrass>());
+		Item.value = Item.buyPrice(copper: 20);
 	}
 
-	public override bool? UseItem(Player player)
-	{
-		Terraria.Tile tile = Framing.GetTileSafely(Player.tileTargetX, Player.tileTargetY);
-		if (tile.HasTile && tile.TileType == ModContent.TileType<BlastedStone>() && player.IsInTileInteractionRange(Player.tileTargetX, Player.tileTargetY, Terraria.DataStructures.TileReachCheckSettings.Simple))
-		{
-			Main.tile[Player.tileTargetX, Player.tileTargetY].TileType = (ushort)ModContent.TileType<LaziteGrass>();
-			SoundEngine.PlaySound(SoundID.Dig, player.Center);
-			return true;
-		}
-		return false;
-	}
+	// Note: The OverridePlacementTile hook exists on both ModItem and ModTile. ExampleGrass.OverridePlacementTile handles changing the grass tile placed by this item depending on the existing "dirt" tile. We could have implemented that here, but there are some cases where OverridePlacementTile is called without any Item context, so in this case it is better to implement that logic in the ModTile instead of the ModItem.
 }

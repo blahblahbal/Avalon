@@ -1,66 +1,40 @@
+using Avalon.Common.Templates;
 using Avalon.Dusts;
 using Avalon.Items.Material;
+using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Contagion;
 
 [LegacyName("ContagionShortGrass")]
-public class ContagionPlants : ModTile
+public class ContagionPlants : PlantsTemplate
 {
+	public override int[] Anchors => [ModContent.TileType<ContagionGrass>(), ModContent.TileType<ContagionJungleGrass>(), ModContent.TileType<ContagionSavannaGrass>()];
+	public override short MushroomFrameX => 18 * 8;
+	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 396)
+	{
+		base.ConversionTileFrameXAdjust(ref tileFrameX, finalFrameX);
+	}
 	public override bool IsTileBiomeSightable(int i, int j, ref Color sightColor)
 	{
 		sightColor = ExxoAvalonOrigins.ContagionBiomeSightColor;
 		return true;
 	}
-
 	public override void SetStaticDefaults()
 	{
-		TileID.Sets.TileCutIgnore.Regrowth[Type] = true;
-		TileID.Sets.ReplaceTileBreakUp[Type] = true;
-		TileID.Sets.SlowlyDiesInWater[Type] = true;
-		TileID.Sets.SwaysInWindBasic[Type] = true;
-		TileID.Sets.IgnoredByGrowingSaplings[Type] = true;
-		Main.tileFrameImportant[Type] = true;
-		Main.tileCut[Type] = true;
-		Main.tileNoFail[Type] = true;
-		Main.tileLavaDeath[Type] = true;
+		base.SetStaticDefaults();
 
-		HitSound = SoundID.Grass;
 		DustType = ModContent.DustType<ContagionDust>();
-
 		AddMapEntry(new Color(133, 150, 39));
-
-		TileID.Sets.DrawFlipMode[Type] = 1; // Example mod is missing this
 	}
-
-	public const int MushroomFrameX = 18 * 8;
-
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
+	public override IEnumerable<Item> GetItemDrops(int i, int j)
 	{
 		if (Main.tile[i, j].TileFrameX == MushroomFrameX)
 		{
-			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<VirulentMushroom>());
+			yield return new Item(ModContent.ItemType<VirulentMushroom>());
 		}
-	}
-	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
-	{
-		WorldGen.PlantCheck(i, j);
-		return false;
-	}
-	public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
-	{
-		height = 20;
-		offsetY = -2;
-		tileFrameY = 0;
-	}
-	public override void SetSpriteEffects(int i, int j, ref SpriteEffects spriteEffects)
-	{
-		//Flips the sprite if x coord is odd. Makes the tile more interesting
-		if (i % 2 == 0)
-			spriteEffects = SpriteEffects.FlipHorizontally;
 	}
 }

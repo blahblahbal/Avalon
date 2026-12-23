@@ -2,6 +2,7 @@ using Avalon.Items.Material.OreChunks;
 using Avalon.Tiles;
 using Avalon.Tiles.Blastplains;
 using Avalon.Tiles.Contagion;
+using Avalon.Tiles.Hellcastle;
 using Avalon.Tiles.Ores;
 using Avalon.Tiles.Savanna;
 using System.Collections.Generic;
@@ -43,15 +44,29 @@ namespace Avalon.Data.Sets
 		public static readonly bool[] Orb = TileID.Sets.Factory.CreateBoolSet(
 			ModContent.TileType<SnotOrb>()
 		);
+		public static int[] CorruptGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
+			TileID.Dirt, TileID.CorruptGrass,
+			TileID.Mud, TileID.CorruptJungleGrass,
+			ModContent.TileType<Loam>(), ModContent.TileType<CorruptSavannaGrass>()
+		);
+		public static int[] CrimsonGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
+			TileID.Dirt, TileID.CrimsonGrass,
+			TileID.Mud, TileID.CrimsonJungleGrass,
+			ModContent.TileType<Loam>(), ModContent.TileType<CrimsonSavannaGrass>()
+		);
 		public static int[] ContagionGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
 			TileID.Dirt, ModContent.TileType<ContagionGrass>(),
-			TileID.Mud, ModContent.TileType<ContagionJungleGrass>()
+			TileID.Mud, ModContent.TileType<ContagionJungleGrass>(),
+			ModContent.TileType<Loam>(), ModContent.TileType<ContagionSavannaGrass>()
 		);
 		public static int[] SavannaGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			ModContent.TileType<Loam>(), ModContent.TileType<SavannaGrass>(),
-			ModContent.TileType<Loam>(), ModContent.TileType<ContagionSavannaGrass>(),
-			ModContent.TileType<Loam>(), ModContent.TileType<CorruptSavannaGrass>(),
-			ModContent.TileType<Loam>(), ModContent.TileType<CrimsonSavannaGrass>()
+			ModContent.TileType<Loam>(), ModContent.TileType<SavannaGrass>()
+		);
+		public static int[] EctograssSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
+			TileID.Ash, ModContent.TileType<Ectograss>()
+		);
+		public static int[] LaziteGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
+			ModContent.TileType<BlastedStone>(), ModContent.TileType<LaziteGrass>()
 		);
 
 		public static readonly HashSet<int> Stalac = new() { ModContent.TileType<ContagionStalactgmites>() };

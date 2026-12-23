@@ -1,39 +1,30 @@
+using Avalon.Common.Templates;
 using Avalon.Dusts;
 using Avalon.Items.Material;
+using Avalon.Items.Placeable.HerbsAndSeeds;
 using Avalon.Items.Vanity;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 
 namespace Avalon.Tiles.Savanna;
 
-public class SavannaPlants : ModTile
+public class SavannaPlants : PlantsTemplate
 {
+	public override int[] Anchors => [ModContent.TileType<SavannaGrass>()];
+	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 126)
+	{
+		base.ConversionTileFrameXAdjust(ref tileFrameX, finalFrameX);
+	}
 	public override void SetStaticDefaults()
 	{
-		TileID.Sets.ReplaceTileBreakUp[Type] = true;
-		TileID.Sets.SlowlyDiesInWater[Type] = true;
-		TileID.Sets.SwaysInWindBasic[Type] = true;
-		TileID.Sets.DrawFlipMode[Type] = 1;
-		TileID.Sets.IgnoredByGrowingSaplings[Type] = true;
-		Main.tileCut[Type] = true;
-		Main.tileSolid[Type] = false;
-		Main.tileNoAttach[Type] = true;
-		Main.tileNoFail[Type] = true;
-		Main.tileLavaDeath[Type] = true;
-		Main.tileWaterDeath[Type] = false;
-		Main.tileFrameImportant[Type] = true;
-		TileObjectData.newTile.CopyFrom(TileObjectData.Style1x1);
-		TileObjectData.newTile.AnchorValidTiles = new int[1] { ModContent.TileType<SavannaGrass>() };
-		TileObjectData.newTile.WaterPlacement = LiquidPlacement.Allowed;
-		TileObjectData.newTile.LavaDeath = true;
-		TileObjectData.addTile(Type);
+		base.SetStaticDefaults();
+
+		Main.tileLighted[Type] = true;
+
 		DustType = ModContent.DustType<SavannaGrassBladeDust>();
-		HitSound = SoundID.Grass;
 		AddMapEntry(new Color(118, 96, 42));
 		AddMapEntry(new Color(118, 96, 42));
 		AddMapEntry(new Color(118, 96, 42));
@@ -62,28 +53,35 @@ public class SavannaPlants : ModTile
 		if (Main.tile[i, j].TileFrameX / 18 is 6 or 7 && Main.rand.NextBool(25))
 			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<SavannaLily>());
 	}
+	public override IEnumerable<Item> GetItemDrops(int i, int j)
+	{
+		int frameX = Main.tile[i, j].TileFrameX / 18;
+		if (frameX == MushroomFrameX / 18)
+		{
+			yield return new Item(ModContent.ItemType<TropicalShroomCap>());
+		}
+		else if (frameX == 9)
+		{
+			yield return new Item(ItemID.NaturesGift);
+		}
+		else if (frameX is 6 or 7 && Main.rand.NextBool(20))
+		{
+			yield return new Item(ModContent.ItemType<SavannaLily>());
+		}
+		else if (Main.rand.NextBool(100))
+		{
+			yield return new Item(ModContent.ItemType<SavannaSeeds>());
+		}
+	}
 	public override void ModifyLight(int i, int j, ref float r, ref float g, ref float b)
 	{
-		if (Main.tile[i, j].TileFrameX / 18 == 8)
+		if (Main.tile[i, j].TileFrameX == MushroomFrameX)
 		{
-			Main.tileLighted[Type] = true;
-			Color lightColor = new Color(227, 41, 75);
+			//Main.tileLighted[Type] = true;
+			Color lightColor = new(227, 41, 75);
 			r = lightColor.R / 200f;
 			g = lightColor.G / 200f;
 			b = lightColor.B / 200f;
-		}
-	}
-	public override void SetDrawPositions(int i, int j, ref int width, ref int offsetY, ref int height, ref short tileFrameX, ref short tileFrameY)
-	{
-		height = 20;
-		offsetY = -2;
-		tileFrameY = 0;
-	}
-	public override void SetSpriteEffects(int i, int j, ref SpriteEffects effects)
-	{
-		if (i % 2 == 1)
-		{
-			effects = SpriteEffects.FlipHorizontally;
 		}
 	}
 }

@@ -14,6 +14,12 @@ public class VirulentPowder : ModProjectile
 		Projectile.CloneDefaults(ProjectileID.VilePowder);
 		Projectile.aiStyle = 0;
 	}
+	public override bool TileCollideStyle(ref int width, ref int height, ref bool fallThrough, ref Vector2 hitboxCenterFrac)
+	{
+		width = Projectile.width + 32;
+		height = Projectile.height + 32;
+		return true;
+	}
 	public override void AI()
 	{
 		Projectile.velocity *= 0.95f;
@@ -27,7 +33,7 @@ public class VirulentPowder : ModProjectile
 			Projectile.ai[1] = 1f;
 			for (int i = 0; i < 30; i++)
 			{
-				Dust.NewDust(
+				Dust d = Dust.NewDustDirect(
 					Projectile.position,
 					Projectile.width,
 					Projectile.height,
@@ -36,6 +42,7 @@ public class VirulentPowder : ModProjectile
 					Projectile.velocity.Y,
 					50
 				);
+				d.noGravity = true;
 			}
 		}
 		if (Main.netMode != NetmodeID.MultiplayerClient)

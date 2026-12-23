@@ -139,7 +139,7 @@ public class ContagionAltBiome : AltBiome
 
 		AddTileConversion(ModContent.TileType<ContagionGrass>(), TileID.Grass);
 		AddTileConversion(ModContent.TileType<ContagionJungleGrass>(), TileID.JungleGrass);
-		AddTileConversion(ModContent.TileType<ContagionSavannaGrass>(), TileID.JungleGrass);
+		AddTileConversion(ModContent.TileType<ContagionSavannaGrass>(), ModContent.TileType<SavannaGrass>());
 		AddTileConversion(ModContent.TileType<Chunkstone>(), TileID.Stone);
 		AddTileConversion(ModContent.TileType<Snotsand>(), TileID.Sand);
 		AddTileConversion(ModContent.TileType<Snotsandstone>(), TileID.Sandstone);
@@ -382,11 +382,8 @@ public class SavannaAltBiome : AltBiome
 	{
 		BiomeType = BiomeType.Jungle;
 
-		AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass);
-		AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud);
-		AddTileConversion(ModContent.TileType<ContagionSavannaGrass>(), ModContent.TileType<ContagionJungleGrass>());
-		AddTileConversion(ModContent.TileType<CorruptSavannaGrass>(), TileID.CorruptJungleGrass);
-		AddTileConversion(ModContent.TileType<CrimsonSavannaGrass>(), TileID.CrimsonJungleGrass);
+		AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass, false, true);
+		AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud, false, true);
 		//AddTileConversion(ModContent.TileType<SavannaIce>(), ModContent.TileType<GreenIce>());
 
 		//FountainTile = ModContent.TileType<Tiles.Furniture.Functional.WaterFountains>();
@@ -394,7 +391,6 @@ public class SavannaAltBiome : AltBiome
 
 		//SeedType = ModContent.ItemType<SavannaSeeds>();
 		BiomeOre = ModContent.TileType<Tiles.Ores.XanthophyteOre>();
-		BiomeOreItem = ModContent.ItemType<XanthophyteOre>();
 		//BiomeOreBrick = ModContent.TileType<XanthophyteBrick>();
 
 		//BiomeChestItem = ModContent.ItemType<SavannaBiomeChestItem>();
