@@ -7,6 +7,10 @@ namespace Avalon.Data.Sets;
 public static class ProjectileSets
 {
 	public static bool[] CanBeReflected = ProjectileID.Sets.Factory.CreateNamedSet("CanBeReflected").Description("Vanilla's logic for determining if something can be reflected should also count these projectiles").RegisterBoolSet();
+	public static bool[] MeteorCrystalAlternateColor = ProjectileID.Sets.Factory.CreateNamedSet("MeteorCrystalAlternateColor").Description("Meteor Crystal makes blue flames with this flail").RegisterBoolSet(
+		ProjectileID.Sunfury,
+		ProjectileID.FlamingMace
+		);
 	public static readonly bool[] DontReflect = ProjectileID.Sets.Factory.CreateBoolSet(
 		ProjectileID.Stinger,
 		ProjectileID.RainCloudMoving,

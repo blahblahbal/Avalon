@@ -1,4 +1,5 @@
 ﻿using Avalon.Core;
+using Avalon.Data.Sets;
 using Avalon.Items.Accessories.PreHardmode;
 using Avalon.Particles;
 using Microsoft.Xna.Framework;
@@ -31,6 +32,9 @@ public class MeteorCrystalExplosion : ModProjectile
 			return;
 		Projectile.ai[0]++;
 
+		bool MeteorAltColor = ProjectileSets.MeteorCrystalAlternateColor[(int)Projectile.ai[1]];
+		int dustType = MeteorAltColor ? DustID.IceTorch : DustID.Torch;
+
 		Point center = (Projectile.Center + Projectile.velocity).ToTileCoordinates();
 		for (int x = center.X - 3; x < center.X + 3; x++)
 		{
@@ -60,25 +64,39 @@ public class MeteorCrystalExplosion : ModProjectile
 			p.ScaleAcceleration = -p.ScaleVelocity / time;
 			p.FadeInNormalizedTime = 0.1f;
 			p.FadeOutNormalizedTime = 0.5f;
-			switch (i)
-			{
-				case 0:
-					p.ColorTint = Color.OrangeRed with { A = 64 };
-					break;
-				case 1:
-					p.ColorTint = Color.IndianRed with { A = 32 };
-					break;
-				case 2:
-					p.ColorTint = Color.SlateGray with { A = 200 };
-					break;
-			}
+			if (MeteorAltColor)
+				switch (i)
+				{
+					case 0:
+						p.ColorTint = Color.DodgerBlue with { A = 64 };
+						break;
+					case 1:
+						p.ColorTint = Color.MediumTurquoise with { A = 32 };
+						break;
+					case 2:
+						p.ColorTint = Color.SlateGray with { A = 200 };
+						break;
+				}
+			else
+				switch (i)
+				{
+					case 0:
+						p.ColorTint = Color.OrangeRed with { A = 64 };
+						break;
+					case 1:
+						p.ColorTint = Color.IndianRed with { A = 32 };
+						break;
+					case 2:
+						p.ColorTint = Color.SlateGray with { A = 200 };
+						break;
+				}
 			p.Rotation = Main.rand.NextFloatDirection();
 			p.RotationVelocity = Main.rand.NextFloat(-0.1f, 0.1f);
 			p.RotationAcceleration = -p.RotationVelocity / time;
 			Main.ParticleSystem_World_OverPlayers.Add(p);
 		}
 
-		var tex = AssetReferences.Assets.Textures.FlameExplosion.Asset;
+		var tex = !MeteorAltColor ? AssetReferences.Assets.Textures.FlameExplosion.Asset : AssetReferences.Assets.Textures.FrostflameExplosion.Asset;
 		tex.Wait();
 		var p2 = AnimatedParticle.Request();
 		p2.SetBasicInfo(tex, 7, Vector2.Zero, Projectile.Center);
@@ -94,7 +112,7 @@ public class MeteorCrystalExplosion : ModProjectile
 		SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
 		for (int i = 0; i < 15; i++)
 		{
-			Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Torch);
+			Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, dustType);
 			d.velocity *= 5;
 			d.customData = 1;
 			d.scale += Main.rand.NextFloat(1.5f);

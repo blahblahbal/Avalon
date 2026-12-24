@@ -10403,7 +10403,7 @@ Mods: {
 
 			Supercharger: {
 				DisplayName: Supercharger
-				Tooltip: "Charges up flails as they are swung"
+				Tooltip: Charges up flails as they are swung
 			}
 		}
 
@@ -10692,6 +10692,8 @@ Mods: {
 			Toys_MonkeyBarrel.DisplayName: Sack Monkey Barrel
 			MeteorCrystalExplosion.DisplayName: Meteor Crystal Explosion
 			SpikedSlimeSpike.DisplayName: Spiked Slime Spike
+			SuperchargerExplosion.DisplayName: Supercharger Explosion
+			SuperchargerZap.DisplayName: Supercharger Zap
 		}
 
 		NPCs: {
