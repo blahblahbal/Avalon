@@ -33,7 +33,7 @@ public class AvalonStaminaPlayer : ModPlayer
     public int StaminaRegenCount;
     public int StamRegenDelay;
     public int StatStam = 100;
-    public int StatStamMax = 30;
+    public int StatStamMax = 60;
     public int StatStamMax2;
     public byte StaminaSwimCooldown;
     public byte StaminaSprintCooldown;

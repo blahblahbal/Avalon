@@ -35,7 +35,7 @@ internal class GasHook : ModHook
 
 	private void On_Main_DoDraw(On_Main.orig_DoDraw orig, Main self, GameTime gameTime)
 	{
-		float gd = Main.gameMenu ? 0 : Main.LocalPlayer.gravDir;
+		//float gd = Main.gameMenu ? 0 : Main.LocalPlayer.gravDir;
 		if (!Main.gameMenu && Main.LocalPlayer.GetModPlayer<AvalonPlayer>().InCaesiumGas)
 		{
 			Main.LocalPlayer.gravDir = 1;
@@ -47,17 +47,17 @@ internal class GasHook : ModHook
 		}
 	}
 }
-public class GasSystem : ModSystem
-{
-	public override void ModifyTransformMatrix(ref SpriteViewMatrix Transform)
-	{
-		if (!Main.gameMenu && Main.LocalPlayer.GetModPlayer<AvalonPlayer>().InCaesiumGas)
-		{
-			//Main.GameViewMatrix.Effects = SpriteEffects.FlipVertically;
-			//Main.BackgroundViewMatrix.Effects = SpriteEffects.FlipVertically;
-		}
-	}
-}
+//public class GasSystem : ModSystem
+//{
+//	public override void ModifyTransformMatrix(ref SpriteViewMatrix Transform)
+//	{
+//		if (!Main.gameMenu && Main.LocalPlayer.GetModPlayer<AvalonPlayer>().InCaesiumGas)
+//		{
+//			//Main.GameViewMatrix.Effects = SpriteEffects.FlipVertically;
+//			//Main.BackgroundViewMatrix.Effects = SpriteEffects.FlipVertically;
+//		}
+//	}
+//}
 
 //This liquid shows how a liquid's movement can be edited to do something seperate from the default.
 //Here we showcase a liquid with upside down movement. Flowing upwards rather than downwards.
