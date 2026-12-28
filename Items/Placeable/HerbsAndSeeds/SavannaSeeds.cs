@@ -14,7 +14,7 @@ public class SavannaSeeds : ModItem
 		Item.ResearchUnlockCount = 25; // example mod is missing this
 
 		ItemID.Sets.GrassSeeds[Type] = true;
-		ItemID.Sets.GrassSeedDirtTiles[Type] = [ModContent.TileType<Loam>()];
+		ItemID.Sets.GrassSeedDirtTiles[Type] = [ModContent.TileType<Pindan>()];
 
 		ItemID.Sets.DisableAutomaticPlaceableDrop[Type] = true; // Seeds are not recovered when grass tiles are destroyed.
 	}

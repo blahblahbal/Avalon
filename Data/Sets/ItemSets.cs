@@ -1370,7 +1370,7 @@ public static class ItemSets
 		{ 3720, ItemType<HerbologyBench>() },
 		//{ 3721, ItemType<CoolGemsparkBlock>() },
 		//{ 3722, ItemType<TropicStone>() }, // tropic stone
-		{ 3723, ItemType<LoamBlock>() },
+		{ 3723, ItemType<PindanBlock>() },
 		{ 3724, ItemType<BleachedEbony>() },
 		{ 3725, ItemType<TwilightPlumeSeeds>() },
 		{ 3726, ItemType<TwilightPlume>() },

@@ -17,8 +17,8 @@ public class XanthophyteOre : ModTile
 		Main.tileSpelunker[Type] = true;
 		Main.tileBlockLight[Type] = true;
 		Main.tileOreFinderPriority[Type] = 705;
-		Main.tileMerge[Type][ModContent.TileType<Savanna.Loam>()] = true;
-		Main.tileMerge[ModContent.TileType<Savanna.Loam>()][Type] = true;
+		Main.tileMerge[Type][ModContent.TileType<Savanna.Pindan>()] = true;
+		Main.tileMerge[ModContent.TileType<Savanna.Pindan>()][Type] = true;
 
 		TileID.Sets.JungleSpecial[Type] = true;
 		TileID.Sets.ChecksForMerge[Type] = true;

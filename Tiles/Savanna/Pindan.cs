@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Savanna;
 
-public class Loam : ModTile
+public class Pindan : ModTile
 {
 	public override void SetStaticDefaults()
 	{

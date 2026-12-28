@@ -2,7 +2,7 @@ using Terraria.ModLoader;
 
 namespace Avalon.Items.Placeable.Tile;
 
-public class LoamstoneBrick : ModItem
+public class PindanstoneBrick : ModItem
 {
 	public override void SetStaticDefaults()
 	{
@@ -11,6 +11,6 @@ public class LoamstoneBrick : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Savanna.Loamstone>());
+		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Savanna.Pindanstone>());
 	}
 }

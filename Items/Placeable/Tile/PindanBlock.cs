@@ -2,7 +2,7 @@ using Terraria.ModLoader;
 
 namespace Avalon.Items.Placeable.Tile;
 
-public class LoamBlock : ModItem
+public class PindanBlock : ModItem
 {
 	public override void SetStaticDefaults()
 	{
@@ -11,6 +11,6 @@ public class LoamBlock : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Savanna.Loam>());
+		Item.DefaultToPlaceableTile(ModContent.TileType<Tiles.Savanna.Pindan>());
 	}
 }

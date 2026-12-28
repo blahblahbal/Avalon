@@ -17,7 +17,7 @@ namespace Avalon.WorldGeneration.Structures
             else if (t == 1)
                 t = (ushort)ModContent.TileType<BismuthBrick>();
             else if (t == 2)
-                t = (ushort)ModContent.TileType<Loamstone>();
+                t = (ushort)ModContent.TileType<Pindanstone>();
 
 
         }
@@ -74,7 +74,7 @@ namespace Avalon.WorldGeneration.Structures
 			}
             else if (t == 2)
             {
-                t = (ushort)ModContent.TileType<Loamstone>();
+                t = (ushort)ModContent.TileType<Pindanstone>();
                 t2 = (ushort)ModContent.TileType<MoonplateBlock>();
 				wallType = (ushort)ModContent.WallType<Walls.MoonWall>();
 			}

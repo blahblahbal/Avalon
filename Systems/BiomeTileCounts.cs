@@ -62,7 +62,7 @@ public class BiomeTileCounts : ModSystem
 
 		SavannaTiles = tileCounts[ModContent.TileType<SavannaStone>()] +
 					   tileCounts[ModContent.TileType<TuhrtlBrick>()] +
-					   tileCounts[ModContent.TileType<Loam>()] +
+					   tileCounts[ModContent.TileType<Pindan>()] +
 					   tileCounts[ModContent.TileType<SavannaGrass>()];
 		/*
         DarkTiles = tileCounts[ModContent.TileType<DarkMatter>()] +

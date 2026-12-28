@@ -1732,7 +1732,7 @@ public class AvalonWorld : ModSystem
 			{
 				int num6 = x + WorldGen.genRand.Next(-10, 11);
 				int num7 = y + WorldGen.genRand.Next(-10, 11);
-				if (Main.tile[num6, num7].HasTile && (Main.tile[num6, num7].TileType == ModContent.TileType<Loam>()/* || Main.tile[num6, num7].type == ModContent.TileType<Tiles.BrownIce>()*/) && (!Main.tile[num6, num7 - 1].HasTile || (Main.tile[num6, num7 - 1].TileType != 5 && Main.tile[num6, num7 - 1].TileType != 236 && Main.tile[num6, num7 - 1].TileType != 238)) && GrowingOreSpread.GrowingOre(x, y, ModContent.TileType<XanthophyteOre>()))
+				if (Main.tile[num6, num7].HasTile && (Main.tile[num6, num7].TileType == ModContent.TileType<Pindan>()/* || Main.tile[num6, num7].type == ModContent.TileType<Tiles.BrownIce>()*/) && (!Main.tile[num6, num7 - 1].HasTile || (Main.tile[num6, num7 - 1].TileType != 5 && Main.tile[num6, num7 - 1].TileType != 236 && Main.tile[num6, num7 - 1].TileType != 238)) && GrowingOreSpread.GrowingOre(x, y, ModContent.TileType<XanthophyteOre>()))
 				{
 					Main.tile[num6, num7].TileType = (ushort)ModContent.TileType<XanthophyteOre>();
 					WorldGen.SquareTileFrame(num6, num7, true);
@@ -1759,7 +1759,7 @@ public class AvalonWorld : ModSystem
 				{
 					num9--;
 				}
-				if (Main.tile[num8, num9].HasTile && (Main.tile[num8, num9].TileType == ModContent.TileType<Loam>() || Main.tile[num8, num9].TileType == ModContent.TileType<SavannaGrass>()) /*|| Main.tile[num8, num9].type == ModContent.TileType<Tiles.BrownIce>())*/ && GrowingOreSpread.GrowingOre(x, y, ModContent.TileType<XanthophyteOre>()))
+				if (Main.tile[num8, num9].HasTile && (Main.tile[num8, num9].TileType == ModContent.TileType<Pindan>() || Main.tile[num8, num9].TileType == ModContent.TileType<SavannaGrass>()) /*|| Main.tile[num8, num9].type == ModContent.TileType<Tiles.BrownIce>())*/ && GrowingOreSpread.GrowingOre(x, y, ModContent.TileType<XanthophyteOre>()))
 				{
 					Main.tile[num8, num9].TileType = (ushort)ModContent.TileType<XanthophyteOre>();
 					WorldGen.SquareTileFrame(num8, num9, true);

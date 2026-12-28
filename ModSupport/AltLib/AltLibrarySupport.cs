@@ -48,7 +48,10 @@ public class AltLibrarySupport : ModSystem
 {
 	public override void PostSetupContent()
 	{
+		ModContent.GetInstance<CorruptionAltBiome>().AddTileConversion(ModContent.TileType<CorruptSavannaGrass>(), ModContent.TileType<SavannaGrass>());
+
 		ModContent.GetInstance<CrimsonAltBiome>().ArrowType = ModContent.ItemType<Items.Ammo.BloodyArrow>();
+		ModContent.GetInstance<CrimsonAltBiome>().AddTileConversion(ModContent.TileType<CrimsonSavannaGrass>(), ModContent.TileType<SavannaGrass>());
 	}
 	public override void PostUpdateTime()
 	{
@@ -382,8 +385,8 @@ public class SavannaAltBiome : AltBiome
 	{
 		BiomeType = BiomeType.Jungle;
 
-		AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass, false, true);
-		AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud, false, true);
+		//AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass, false, true);
+		//AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud, false, true);
 		//AddTileConversion(ModContent.TileType<SavannaIce>(), ModContent.TileType<GreenIce>());
 
 		//FountainTile = ModContent.TileType<Tiles.Furniture.Functional.WaterFountains>();
@@ -400,7 +403,7 @@ public class SavannaAltBiome : AltBiome
 
 		//MimicType = ModContent.NPCType<SavannaMimic>();
 
-		AddWallConversions<LoamWall>(
+		AddWallConversions<PindanWallUnsafe>(
 			WallID.MudUnsafe,
 			WallID.MudWallEcho
 		);
@@ -440,7 +443,7 @@ public class SavannaAltBiome : AltBiome
 				originalPass.Disable();
 				passes.Add(new PassLegacy("Loam", new WorldGenLegacyMethod(delegate (GenerationProgress progress, GameConfiguration configuration)
 				{
-					int tile = ModContent.TileType<Tiles.Savanna.Loam>();
+					int tile = ModContent.TileType<Tiles.Savanna.Pindan>();
 					for (int i = 0; i < Main.maxTilesX; i++)
 					{
 						for (int j = 0; j < Main.maxTilesY; j++)
@@ -518,7 +521,7 @@ public class SavannaAltBiome : AltBiome
 								(Main.tile[num177, num178].WallType == WallID.DirtUnsafe || Main.tile[num177, num178].WallType == WallID.Cave6Unsafe ||
 								Main.tile[num177, num178].WallType == WallID.MudUnsafe))
 							{
-								Main.tile[num177, num178].WallType = (ushort)ModContent.WallType<Walls.LoamWall>();
+								Main.tile[num177, num178].WallType = (ushort)ModContent.WallType<Walls.PindanWallUnsafe>();
 							}
 						}
 					}
@@ -538,7 +541,7 @@ public class SavannaAltBiome : AltBiome
 									}
 									if (Main.tile[q, z].TileType == TileID.Dirt)
 									{
-										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.Loam>();
+										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.Pindan>();
 									}
 								}
 							}
@@ -553,7 +556,7 @@ public class SavannaAltBiome : AltBiome
 									}
 									if (Main.tile[q, z].TileType == TileID.Dirt)
 									{
-										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.Loam>();
+										Main.tile[q, z].TileType = (ushort)ModContent.TileType<Tiles.Savanna.Pindan>();
 									}
 									if (Main.tile[q, z].TileType == TileID.Plants)
 									{

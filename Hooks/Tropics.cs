@@ -65,7 +65,7 @@ internal class Tropics : ModHook
 
                     if (tile5.TileType == ModContent.TileType<SavannaGrass>())
                     {
-                        tile5.TileType = (ushort)ModContent.TileType<Loam>();
+                        tile5.TileType = (ushort)ModContent.TileType<Pindan>();
                         WorldGen.SquareTileFrame(i, j);
                         if (Main.netMode == NetmodeID.Server)
                             NetMessage.SendTileSquare(-1, num, num2, 3);
@@ -98,7 +98,7 @@ internal class Tropics : ModHook
 
     private void IL_DesertDescription_RowHasInvalidTiles(ILContext il)
     {
-        Utilities.AddAlternativeIdChecks(il, TileID.Mud, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.Loam>())[id]);
+        Utilities.AddAlternativeIdChecks(il, TileID.Mud, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.Pindan>())[id]);
         Utilities.AddAlternativeIdChecks(il, TileID.JungleGrass, id => TileID.Sets.Factory.CreateBoolSet((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>())[id]);
     }
 

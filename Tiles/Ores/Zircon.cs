@@ -23,8 +23,8 @@ public class Zircon : ModTile
         HitSound = SoundID.Tink;
         Main.tileMerge[Type][TileID.Mud] = true;
         Main.tileMerge[TileID.Mud][Type] = true;
-        Main.tileMerge[Type][ModContent.TileType<Savanna.Loam>()] = true;
-        Main.tileMerge[ModContent.TileType<Savanna.Loam>()][Type] = true;
+        Main.tileMerge[Type][ModContent.TileType<Savanna.Pindan>()] = true;
+        Main.tileMerge[ModContent.TileType<Savanna.Pindan>()][Type] = true;
         DustType = DustID.Stone;
     }
 }

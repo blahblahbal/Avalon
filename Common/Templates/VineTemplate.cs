@@ -73,7 +73,7 @@ public abstract class VineTemplate : ModTile
 	/// <see cref="TileID.AshVines"/> = 7 AND 7 (It does it twice)
 	/// </code>
 	/// </summary>
-	public abstract VineGrowthChanceSettings GrowChanceSettings { get; }
+	public abstract VineGrowthChanceSettings GrowthChanceSettings { get; }
 	public override void SetStaticDefaults()
 	{
 		Main.tileCut[Type] = true;
@@ -149,7 +149,7 @@ public class VineTemplateGlobalTile : GlobalTile
 			isVine = true;
 			vineTileID = tile.TileType;
 			anchors = template.Anchors;
-			growChanceClass = template.GrowChanceSettings;
+			growChanceClass = template.GrowthChanceSettings;
 		}
 		else
 		{
@@ -159,7 +159,7 @@ public class VineTemplateGlobalTile : GlobalTile
 				isAnchor = true;
 				vineTileID = vineTypeForAnchor;
 				anchors = template2.Anchors;
-				growChanceClass = template2.GrowChanceSettings;
+				growChanceClass = template2.GrowthChanceSettings;
 			}
 		}
 

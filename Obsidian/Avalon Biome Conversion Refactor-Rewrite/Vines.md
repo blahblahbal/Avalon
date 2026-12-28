@@ -10,6 +10,7 @@ ContagionVines.cs | etc
 
 - [ ] VineGrowthChanceSettings/GrowChanceSettings
 	Not sure if the arrays in this work as I want... though they seem to. Ask somebody else to give me a sanity check on this
+	Asked for sanity check, they work better now. Need to make sure the ID sets get resized during ReinitializeDuringResizeArrays
 
 - [ ] Terraria.WorldGen
 	- [ ] UpdateWorld_UndergroundTile()

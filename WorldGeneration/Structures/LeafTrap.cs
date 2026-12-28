@@ -11,7 +11,7 @@ internal class LeafTrap
 
     public static void CreateLargeLeafTrap(int x, int y)
     {
-        ushort loam = (ushort)ModContent.TileType<Loam>();
+        ushort loam = (ushort)ModContent.TileType<Pindan>();
         ushort grass = (ushort)ModContent.TileType<SavannaGrass>();
         ushort bramble = (ushort)ModContent.TileType<Bramble>();
 
@@ -82,7 +82,7 @@ internal class LeafTrap
     }
     public static void CreateLeafTrap(int x, int y)
     {
-        ushort loam = (ushort)ModContent.TileType<Loam>();
+        ushort loam = (ushort)ModContent.TileType<Pindan>();
         ushort grass = (ushort)ModContent.TileType<SavannaGrass>();
         ushort bramble = (ushort)ModContent.TileType<Bramble>();
         for (int i = x - 2; i <= x + 2; i++)

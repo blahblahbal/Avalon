@@ -10271,6 +10271,16 @@ Mods: {
 				DisplayName: Savanna Seeds
 				Tooltip: ""
 			}
+
+			PindanBlock: {
+				DisplayName: Pindan Block
+				Tooltip: ""
+			}
+
+			PindanstoneBrick: {
+				DisplayName: Pindanstone Brick
+				Tooltip: ""
+			}
 		}
 
 		InfoDisplays: {

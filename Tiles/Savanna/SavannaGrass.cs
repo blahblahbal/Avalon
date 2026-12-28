@@ -21,7 +21,7 @@ public class SavannaGrass : GrassTemplate
 
 		// Indicates that this tile is a grass tile that uses Loam as its "dirt" tile.
 		TileID.Sets.NeedsGrassFraming[Type] = true;
-		TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<Loam>();
+		TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<Pindan>();
 		TileID.Sets.Infectable[Type] = true;
 
 		AddMapEntry(new Color(159, 121, 57));

@@ -1,4 +1,5 @@
 - [x] Renamed to Pindan
 	- [ ] Rename class
 
-- [x] Merges with dirt
+- [ ] Merges with dirt
+	Mud has weird merging behaviour

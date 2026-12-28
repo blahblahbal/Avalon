@@ -37,7 +37,7 @@ public class SavannaHouseBuilder : HouseBuilder
 
     protected override void AgeRoom(Rectangle room)
     {
-        WorldUtils.Gen(new Point(room.X, room.Y), new Shapes.Rectangle(room.Width, room.Height), Actions.Chain(new Modifiers.Dither(0.6), new Modifiers.Blotches(2, 0.6), new Modifiers.OnlyTiles(TileType), new Actions.SetTileKeepWall((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>(), setSelfFrames: true), new Modifiers.Dither(0.8), new Actions.SetTileKeepWall((ushort)ModContent.TileType<Tiles.Savanna.Loam>(), setSelfFrames: true)));
+        WorldUtils.Gen(new Point(room.X, room.Y), new Shapes.Rectangle(room.Width, room.Height), Actions.Chain(new Modifiers.Dither(0.6), new Modifiers.Blotches(2, 0.6), new Modifiers.OnlyTiles(TileType), new Actions.SetTileKeepWall((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>(), setSelfFrames: true), new Modifiers.Dither(0.8), new Actions.SetTileKeepWall((ushort)ModContent.TileType<Tiles.Savanna.Pindan>(), setSelfFrames: true)));
         WorldUtils.Gen(new Point(room.X + 1, room.Y), new Shapes.Rectangle(room.Width - 2, 1), Actions.Chain(new Modifiers.Dither(), new Modifiers.OnlyTiles((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>()), new Modifiers.Offset(0, 1), new Modifiers.IsEmpty(), new ActionVines(3, room.Height, ModContent.TileType<Tiles.Savanna.SavannaVines>())));
         WorldUtils.Gen(new Point(room.X + 1, room.Y + room.Height - 1), new Shapes.Rectangle(room.Width - 2, 1), Actions.Chain(new Modifiers.Dither(), new Modifiers.OnlyTiles((ushort)ModContent.TileType<Tiles.Savanna.SavannaGrass>()), new Modifiers.Offset(0, 1), new Modifiers.IsEmpty(), new ActionVines(3, room.Height, ModContent.TileType<Tiles.Savanna.SavannaVines>())));
         WorldUtils.Gen(new Point(room.X, room.Y), new Shapes.Rectangle(room.Width, room.Height), Actions.Chain(new Modifiers.Dither(0.85), new Modifiers.Blotches(), new Actions.PlaceWall((ushort)ModContent.WallType<Walls.SavannaGrassWall>())));
@@ -103,14 +103,14 @@ public class SavannaCaveHouseHook : ModHook
         Dictionary<ushort, int> dictionary = new Dictionary<ushort, int>();
         foreach (Rectangle room in rooms)
         {
-            WorldUtils.Gen(new Point(room.X - 10, room.Y - 10), new Shapes.Rectangle(room.Width + 20, room.Height + 20), new Actions.TileScanner(0, 59, 147, 1, 161, 53, 396, 397, 368, 367, 60, 70, (ushort)ModContent.TileType<Loam>(), (ushort)ModContent.TileType<SavannaGrass>()).Output(dictionary));
+            WorldUtils.Gen(new Point(room.X - 10, room.Y - 10), new Shapes.Rectangle(room.Width + 20, room.Height + 20), new Actions.TileScanner(0, 59, 147, 1, 161, 53, 396, 397, 368, 367, 60, 70, (ushort)ModContent.TileType<Pindan>(), (ushort)ModContent.TileType<SavannaGrass>()).Output(dictionary));
         }
 
         List<Tuple<HouseType, int>> list = new List<Tuple<HouseType, int>>();
         list.Add(Tuple.Create(HouseType.Wood, dictionary[0] + dictionary[1]));
         if (ModContent.GetInstance<AvalonWorld>().WorldJungle == Enums.WorldJungle.Savanna)
         {
-            list.Add(Tuple.Create(HouseType.Jungle, dictionary[(ushort)ModContent.TileType<Loam>()] + dictionary[(ushort)ModContent.TileType<SavannaGrass>()] * 10));
+            list.Add(Tuple.Create(HouseType.Jungle, dictionary[(ushort)ModContent.TileType<Pindan>()] + dictionary[(ushort)ModContent.TileType<SavannaGrass>()] * 10));
         }
         else
         {

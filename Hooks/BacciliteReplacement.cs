@@ -27,7 +27,7 @@ namespace Avalon.Hooks
 				type = (ushort)ModContent.TileType<ContagionPot>();
 			}
 			if (Main.tile[x, y + 1].TileType == ModContent.TileType<Tiles.Savanna.SavannaGrass>() ||
-				Main.tile[x, y + 1].TileType == ModContent.TileType<Tiles.Savanna.Loam>())
+				Main.tile[x, y + 1].TileType == ModContent.TileType<Tiles.Savanna.Pindan>())
 			{
 				style = 0;
 				type = (ushort)ModContent.TileType<Tiles.Savanna.SavannaPot>();

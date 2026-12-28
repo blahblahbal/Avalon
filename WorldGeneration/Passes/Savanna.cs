@@ -126,7 +126,7 @@ internal class Savanna
 				}
 
 				num653++;
-				if (Main.tile[num654, num653].HasTile && (Main.tile[num654, num653].TileType == ModContent.TileType<Tiles.Savanna.SavannaGrass>() || Main.tile[num654, num653].TileType == ModContent.TileType<Tiles.Savanna.Loam>()))
+				if (Main.tile[num654, num653].HasTile && (Main.tile[num654, num653].TileType == ModContent.TileType<Tiles.Savanna.SavannaGrass>() || Main.tile[num654, num653].TileType == ModContent.TileType<Tiles.Savanna.Pindan>()))
 				{
 					int num655 = 10;
 					bool flag39 = false;
@@ -366,7 +366,7 @@ internal class Savanna
 				if (Main.tile[i, j].HasUnactuatedTile)
 				{
 					WorldGen.grassSpread = 0;
-					WorldGen.SpreadGrass(i, j, ModContent.TileType<Tiles.Savanna.Loam>(), ModContent.TileType<Tiles.Savanna.SavannaGrass>(), repeat: true, default);
+					WorldGen.SpreadGrass(i, j, ModContent.TileType<Tiles.Savanna.Pindan>(), ModContent.TileType<Tiles.Savanna.SavannaGrass>(), repeat: true, default);
 				}
 				progress.Set(0.2f * ((i * Main.maxTilesY + j) / (float)(Main.maxTilesX * Main.maxTilesY)));
 			}
@@ -428,7 +428,7 @@ internal class Savanna
 
 internal class SavannaPassHookAL : ModHook
 {
-	private readonly List<ushort> replaceableTiles = [(ushort)ModContent.TileType<Loam>()];
+	private readonly List<ushort> replaceableTiles = [(ushort)ModContent.TileType<Pindan>()];
 
 	FieldInfo? worldScale = typeof(JunglePass).GetField("_worldScale", BindingFlags.Instance | BindingFlags.NonPublic);
 	public override void Load()
@@ -483,7 +483,7 @@ internal class SavannaPassHookAL : ModHook
 			int num2 = (int)(25.0 * (double)worldScale?.GetValue(self));
 			x = Terraria.Utils.Clamp(x, GenVars.leftBeachEnd + num / 2 + num2, GenVars.rightBeachStart - num / 2 - num2);
 			GenVars.mudWall = true;
-			WorldGen.TileRunner(x, y, num, 75, ModContent.TileType<Loam>(), addTile: false, 0.0, -20.0, noYChange: true);
+			WorldGen.TileRunner(x, y, num, 75, ModContent.TileType<Pindan>(), addTile: false, 0.0, -20.0, noYChange: true);
 			GenerateTunnelToSurface(x, y);
 			GenVars.mudWall = false;
 			CreateCaves();
@@ -609,7 +609,7 @@ internal class SavannaPassHookAL : ModHook
 	private void PlaceFirstPassMud(int x, int y, int xSpeedScale, JunglePass self)
 	{
 		GenVars.mudWall = true;
-		WorldGen.TileRunner(x, y, WorldGen.genRand.Next((int)(250.0 * (double)worldScale?.GetValue(self)), (int)(500.0 * (double)worldScale?.GetValue(self))), WorldGen.genRand.Next(50, 150), ModContent.TileType<Loam>(), addTile: true, GenVars.dungeonSide * xSpeedScale);
+		WorldGen.TileRunner(x, y, WorldGen.genRand.Next((int)(250.0 * (double)worldScale?.GetValue(self)), (int)(500.0 * (double)worldScale?.GetValue(self))), WorldGen.genRand.Next(50, 150), ModContent.TileType<Pindan>(), addTile: true, GenVars.dungeonSide * xSpeedScale);
 		GenVars.mudWall = false;
 	}
 	private void PlaceGemsAt(int x, int y, ushort baseGem, int gemVariants, JunglePass self)
@@ -631,7 +631,7 @@ internal class SavannaPassHookAL : ModHook
 				}
 				if (Main.tile[x, y].WallType == WallID.MudUnsafe)
 				{
-					Main.tile[x, y].WallType = (ushort)ModContent.WallType<Walls.LoamWall>();
+					Main.tile[x, y].WallType = (ushort)ModContent.WallType<Walls.PindanWallUnsafe>();
 				}
 			}
 		}
