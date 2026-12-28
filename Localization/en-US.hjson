@@ -7960,7 +7960,7 @@ Mods: {
 			}
 
 			GiantGravestone: {
-				DisplayName: Giant Gravestone
+				DisplayName: Giant Tombstone
 				Tooltip: Creates a graveyard biome when placed
 			}
 
@@ -8377,7 +8377,7 @@ Mods: {
 			}
 
 			LoamBlock: {
-				DisplayName: Loam Block
+				DisplayName: Pindan Block
 				Tooltip: ""
 			}
 
@@ -8488,7 +8488,7 @@ Mods: {
 			}
 
 			LoamstoneBrick: {
-				DisplayName: Loamstone Brick
+				DisplayName: Pindanstone Brick
 				Tooltip: ""
 			}
 
@@ -12196,7 +12196,7 @@ Mods: {
 			NastySpike.MapEntry: Nasty Spike
 			XanthophyteOre.MapEntry: Xanthophyte
 			SpiritPoppy.MapEntry: Spirit Poppy
-			GiantGravestone.MapEntry: Giant Gravestone
+			GiantGravestone.MapEntry: Giant Tombstone
 			BasaltObelisk.MapEntry: Basalt Obelisk
 			SavannaPlants.MapEntry1: Mods.Avalon.Tiles.SavannaPlants.MapEntry1
 		}

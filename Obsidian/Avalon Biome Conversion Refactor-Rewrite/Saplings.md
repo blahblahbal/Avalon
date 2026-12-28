@@ -1,3 +1,5 @@
-ContagionSaping.cs | etc
+ContagionSapling.cs | etc
 
-These are probably perfect, but do a quick passover of them
+- [x] Make template, make sure logic is correct and matches vanilla/example mod
+
+- [ ] Needs fertiliser support for both normal and gem saplings

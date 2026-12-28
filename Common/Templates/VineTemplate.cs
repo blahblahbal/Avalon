@@ -122,16 +122,6 @@ public abstract class VineTemplate : ModTile
 // This class also handle transforming vines to ExampleVine if the anchor tile changes (TileFrame).
 public class VineTemplateGlobalTile : GlobalTile
 {
-	//private int ExampleVine;
-	//private int ExampleBlock; // TODO: Replace with ExampleGrass eventually.
-
-	public override void SetStaticDefaults()
-	{
-		// Caching these tile type values to make the code more readable
-		//ExampleVine = ModContent.TileType<ExampleVine>();
-		//ExampleBlock = ModContent.TileType<ExampleBlock>();
-	}
-
 	// Random growth behavior:
 	public override void RandomUpdate(int i, int j, int type)
 	{

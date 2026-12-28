@@ -13,6 +13,15 @@ namespace Avalon.Data.Sets
 {
 	public static class TileSets
 	{
+		public static class Conversion
+		{
+			public static bool[] SavannaGrass = TileID.Sets.Factory.CreateBoolSet(
+				ModContent.TileType<SavannaGrass>(),
+				ModContent.TileType<CorruptSavannaGrass>(),
+				ModContent.TileType<CrimsonSavannaGrass>(),
+				ModContent.TileType<ContagionSavannaGrass>()
+			);
+		}
 		public static List<int> ThreeOrePerBar = new() { TileID.Copper, TileID.Tin, TileID.Meteorite,
 			TileID.Demonite, TileID.Crimtane, TileID.Hellstone, TileID.Cobalt, TileID.Palladium, TileID.Iron, TileID.Lead
 		};

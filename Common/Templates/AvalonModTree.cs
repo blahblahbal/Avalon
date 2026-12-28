@@ -1,20 +1,20 @@
+using Avalon.Tiles.GemTrees;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using System.Collections.Generic;
+using System.Reflection;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework.Graphics;
-using Terraria.GameContent;
-using System.Reflection;
-using System.Collections.Generic;
-using static Terraria.WorldGen;
-using ReLogic.Content;
 using static Terraria.GameContent.TilePaintSystemV2;
-using Avalon.Tiles.GemTrees;
+using static Terraria.WorldGen;
 
 namespace Avalon.Common.Templates
 {
-    public abstract class AvalonModTree : ModTile
-    {
+	public abstract class AvalonModTree : ModTile
+	{
 		public virtual string TexturePath => "Avalon/Tiles/GemTrees/TourmalineTree";
 
 		public static void SetGemTreeDrops(int gemType, int seedType, Tile tileCache, ref int dropItem, ref int secondaryItem)
@@ -587,17 +587,9 @@ namespace Avalon.Common.Templates
 		//Paint Content
 		public static TreePaintingSettings GetTreeFoliageSettings(int tileType)
 		{
-			if (tileType == ModContent.TileType<TourmalineTree>())
+			if (ModContent.GetModTile(tileType) is GemTreeTemplate)
 			{
-				return TourmalineTree.GemTreeTourmaline;
-			}
-			else if (tileType == ModContent.TileType<PeridotTree>())
-			{
-				return PeridotTree.GemTreePeridot;
-			}
-			else if (tileType == ModContent.TileType<ZirconTree>())
-			{
-				return ZirconTree.GemTreeZircon;
+				return GemTreeTemplate.GemTreePaintSettings;
 			}
 			else
 			{

@@ -1,3 +1,4 @@
+using Avalon.Common.Interfaces;
 using Avalon.Dusts;
 using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework;
@@ -5,17 +6,21 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Ores;
 
-public class BacciliteOre : ModTile
+public class BacciliteOre : ModTile, IPickaxeMiningConditions
 {
+	public void ModifyPickaxeDamage(Player self, int x, int y, int pickPower, ref int damage)
+	{
+		if (y > Main.worldSurface && pickPower < 55)
+		{
+			damage = 0;
+		}
+	}
 	public override void SetStaticDefaults()
 	{
-		AddMapEntry(Color.Olive, this.GetLocalization("MapEntry"));
-		Data.Sets.TileSets.RiftOres[Type] = true;
 		Main.tileSolid[Type] = true;
 		Main.tileMergeDirt[Type] = true;
 		Main.tileShine2[Type] = true;
@@ -28,10 +33,14 @@ public class BacciliteOre : ModTile
 		Main.tileMerge[TileID.Mud][Type] = true;
 		Main.tileMerge[Type][ModContent.TileType<Loam>()] = true;
 		Main.tileMerge[ModContent.TileType<Loam>()][Type] = true;
+
 		HitSound = SoundID.Tink;
 		DustType = ModContent.DustType<ContagionWeapons>();
-		MinPick = 55;
+
 		TileID.Sets.Ore[Type] = true;
+		Data.Sets.TileSets.RiftOres[Type] = true;
+
+		AddMapEntry(Color.Olive, this.GetLocalization("MapEntry"));
 	}
 	public override void DrawEffects(int i, int j, SpriteBatch spriteBatch, ref TileDrawInfo drawData)
 	{
@@ -41,7 +50,7 @@ public class BacciliteOre : ModTile
 			d.noGravity = true;
 			d.scale *= 0.1f;
 			d.velocity *= 0.1f;
-			d.fadeIn = Main.rand.NextFloat(0.5f,1.3f);
+			d.fadeIn = Main.rand.NextFloat(0.5f, 1.3f);
 			d.velocity.Y += 0.4f;
 		}
 		else if (Main.rand.NextBool(15))
@@ -51,11 +60,12 @@ public class BacciliteOre : ModTile
 			float distance = -1f;
 			foreach (Player p in Main.ActivePlayers)
 			{
-				if (p.MountedCenter.Distance(tilePos) < 64f)
+				float curDistSquared = p.MountedCenter.DistanceSQ(tilePos);
+				if (curDistSquared < 4096f)
 				{
-					if (distance == -1f || p.MountedCenter.Distance(tilePos) < distance)
+					if (distance == -1f || curDistSquared < distance)
 					{
-						distance = p.MountedCenter.Distance(tilePos);
+						distance = curDistSquared;
 						vel = tilePos.DirectionTo(p.MountedCenter);
 					}
 				}
@@ -64,11 +74,12 @@ public class BacciliteOre : ModTile
 			{
 				foreach (NPC n in Main.ActiveNPCs)
 				{
-					if (n.Center.Distance(tilePos) < 64f)
+					float curDistSquared = n.Center.DistanceSQ(tilePos);
+					if (curDistSquared < 4096f)
 					{
-						if (distance < 0f || n.Center.Distance(tilePos) < distance)
+						if (distance < 0f || curDistSquared < distance)
 						{
-							distance = n.Center.Distance(tilePos);
+							distance = curDistSquared;
 							vel = tilePos.DirectionTo(n.Center);
 						}
 					}

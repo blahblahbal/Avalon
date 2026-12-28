@@ -15,19 +15,23 @@ public class Chunkstone : ModTile
 	}
 	public override void SetStaticDefaults()
 	{
-		AddMapEntry(new Color(69, 82, 61));
 		//Main.tileShine2[Type] = true;
 		Main.tileSolid[Type] = true;
 		Main.tileBrick[Type] = true;
 		Main.tileMergeDirt[Type] = true;
 		Main.tileBlockLight[Type] = true;
+
 		TileID.Sets.Conversion.Stone[Type] = true;
 		TileID.Sets.GeneralPlacementTiles[Type] = false;
 		TileID.Sets.Stone[Type] = true;
 		TileID.Sets.CanBeClearedDuringOreRunner[Type] = true;
+
 		HitSound = SoundID.Tink;
+		MineResist = 2f;
 		MinPick = 60;
 		DustType = ModContent.DustType<ContagionDust>();
+
+		AddMapEntry(new Color(69, 82, 61));
 	}
 	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{

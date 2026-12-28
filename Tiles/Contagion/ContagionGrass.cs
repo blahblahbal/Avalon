@@ -21,6 +21,7 @@ public class ContagionGrass : GrassTemplate
 	{
 		base.SetStaticDefaults();
 
+		TileID.Sets.Conversion.Grass[Type] = true; // Indicates that this tile converts with other grass tiles. Also affects tile frameing and merging.
 		TileID.Sets.Grass[Type] = true; // Indicates that this tile is a grass tile that uses TileID.Dirt as its "dirt" tile.
 		TileID.Sets.Conversion.MergesWithDirtInASpecialWay[Type] = true; // Facilitates tile framing and merging with dirt.
 

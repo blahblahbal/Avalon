@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using MonoMod.Cil;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -37,7 +38,7 @@ public abstract class GrassTemplate : ModTile
 		Main.tileSolid[Type] = true;
 		Main.tileBlockLight[Type] = true;
 
-		TileID.Sets.Conversion.Grass[Type] = true; // Indicates that this tile converts with other grass tiles. Also affects tile frameing and merging.
+		//TileID.Sets.Conversion.Grass[Type] = true; // Indicates that this tile converts with other grass tiles. Also affects tile frameing and merging.
 		TileID.Sets.CanBeDugByShovel[Type] = true; // Allows the shovel item to mine this tile.
 		TileID.Sets.ResetsHalfBrickPlacementAttempt[Type] = false; // Prevents the existing tile from losing its half-brick status when this grass is placed over it.
 		TileID.Sets.DoesntPlaceWithTileReplacement[Type] = true;
@@ -133,4 +134,67 @@ public abstract class GrassTemplate : ModTile
 			NetMessage.SendTileSquare(-1, i, j - 1);
 		}
 	}
+}
+
+public class GrassTemplateHooks : ModHook
+{
+	public override void Load()
+	{
+
+		IL_Player.DamageTileWithShovel += IL_Player_DamageTileWithShovel; // Would need to not call orig at all if it were a detour to behave properly
+
+		// Works as a simple detour
+		On_WorldGen.WouldTileReplacementWork += On_WorldGen_WouldTileReplacementWork;
+
+		// Not needed currently, may add later, not necessarily tied to grass tiles
+		//IL_WorldGen.HasValidGroundForAbigailsFlowerBelowSpot += IL_WorldGen_HasValidGroundForAbigailsFlowerBelowSpot;
+		//IL_WorldGen.HasValidGroundForGlowTulipBelowSpot += IL_WorldGen_HasValidGroundForGlowTulipBelowSpot;
+	}
+
+	private void IL_Player_DamageTileWithShovel(ILContext il)
+	{
+		ILCursor c = new(il);
+		ILLabel IL_0060 = c.DefineLabel();
+
+		c.GotoNext(MoveType.AfterLabel,
+		x => x.MatchLdsfld(typeof(TileID.Sets.Conversion), nameof(TileID.Sets.Conversion.Grass))
+		);
+		c.EmitLdloc(0); // Tile tileSafely = Framing.GetTileSafely(x, y);
+		c.EmitDelegate((Tile tileSafely) =>
+		{
+			if (ModContent.GetModTile(tileSafely.TileType) is GrassTemplate)
+			{
+				return true;
+			}
+			return false;
+		});
+		c.EmitBrtrue(IL_0060);
+		c.GotoNext(MoveType.Before,
+			x => x.MatchLdarg(0),
+			x => x.MatchLdarg(3),
+			x => x.MatchLdarg(4),
+			x => x.MatchLdcI4(100),
+			x => x.MatchCall<Player>("PickTile")
+		);
+		c.MarkLabel(IL_0060); // mark the label so that the branch instruction inserted above can actually locate the instruction to branch to
+	}
+
+	private bool On_WorldGen_WouldTileReplacementWork(On_WorldGen.orig_WouldTileReplacementWork orig, ushort attemptingToReplaceWith, int x, int y)
+	{
+		if (ModContent.GetModTile(attemptingToReplaceWith) is GrassTemplate)
+		{
+			return false; // Prevents seeds being able to replace any tile
+		}
+		return orig.Invoke(attemptingToReplaceWith, x, y);
+	}
+
+	//private void IL_WorldGen_HasValidGroundForAbigailsFlowerBelowSpot(MonoMod.Cil.ILContext il)
+	//{
+	//	throw new System.NotImplementedException();
+	//}
+
+	//private void IL_WorldGen_HasValidGroundForGlowTulipBelowSpot(MonoMod.Cil.ILContext il)
+	//{
+	//	throw new System.NotImplementedException();
+	//}
 }

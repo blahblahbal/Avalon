@@ -1,7 +1,9 @@
 Grass/Herb seeds write the .cs names here later
 
-These probably all need to be updated
+- [x] These probably all need to be updated
 
-Grass seeds are dropped by poo in the extractinator
+- [ ] GrassSeedDirtTiles arrays need to be defined in a central location, need to verify that vanilla seeds can be placed on Pindan
 
-Add Savanna Seeds
+- [ ] Grass seeds are dropped by poo in the extractinator
+
+- [x] Add Savanna Seeds

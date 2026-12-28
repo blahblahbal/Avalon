@@ -1,8 +1,6 @@
 using Avalon.Buffs.Debuffs;
 using Avalon.Common.Extensions;
 using Avalon.Common.Players;
-using Avalon.Tiles.Contagion;
-using Avalon.Tiles.GemTrees;
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
@@ -339,87 +337,6 @@ internal class AvalonGlobalProjectile : GlobalProjectile
 	}
 	public override void AI(Projectile projectile)
 	{
-		#region fertilizer fix
-		if (projectile.aiStyle == ProjAIStyleID.Powder)
-		{
-			bool flag23 = projectile.type == ProjectileID.Fertilizer;
-			bool flag34 = Main.myPlayer == projectile.owner;
-			if (flag23)
-			{
-				flag34 = Main.netMode != NetmodeID.MultiplayerClient;
-			}
-			if (flag34 && flag23)
-			{
-				int num988 = (int)(projectile.position.X / 16f) - 1;
-				int num999 = (int)((projectile.position.X + projectile.width) / 16f) + 2;
-				int num1010 = (int)(projectile.position.Y / 16f) - 1;
-				int num1021 = (int)((projectile.position.Y + projectile.height) / 16f) + 2;
-				if (num988 < 0)
-				{
-					num988 = 0;
-				}
-				if (num999 > Main.maxTilesX)
-				{
-					num999 = Main.maxTilesX;
-				}
-				if (num1010 < 0)
-				{
-					num1010 = 0;
-				}
-				if (num1021 > Main.maxTilesY)
-				{
-					num1021 = Main.maxTilesY;
-				}
-				Vector2 vector57 = default;
-				for (int num1032 = num988; num1032 < num999; num1032++)
-				{
-					for (int num1043 = num1010; num1043 < num1021; num1043++)
-					{
-						vector57.X = num1032 * 16;
-						vector57.Y = num1043 * 16;
-						if (!(projectile.position.X + projectile.width > vector57.X) || !(projectile.position.X < vector57.X + 16f) || !(projectile.position.Y + projectile.height > vector57.Y) || !(projectile.position.Y < vector57.Y + 16f) || !Main.tile[num1032, num1043].HasTile)
-						{
-							continue;
-						}
-						Tile tile = Main.tile[num1032, num1043];
-						if (tile.TileType == ModContent.TileType<ContagionSapling>())
-						{
-							//if (Main.remixWorld && num1043 >= (int)Main.worldSurface - 1 && num1043 < Main.maxTilesY - 20)
-							//{
-							//    ContagionSapling.AttemptToGrowContagionTreeFromSapling(num1032, num1043);
-							//}
-							ContagionSapling.AttemptToGrowContagionTreeFromSapling(num1032, num1043);
-						}
-
-						if (tile.TileType == ModContent.TileType<TourmalineSapling>())
-						{
-							if (Main.remixWorld && num1043 >= (int)Main.worldSurface - 1 && num1043 < Main.maxTilesY - 20)
-							{
-								TourmalineSapling.AttemptToGrowTourmalineFromSapling(num1032, num1043, underground: false);
-							}
-							TourmalineSapling.AttemptToGrowTourmalineFromSapling(num1032, num1043, num1043 > (int)Main.worldSurface - 1);
-						}
-						if (tile.TileType == ModContent.TileType<PeridotSapling>())
-						{
-							if (Main.remixWorld && num1043 >= (int)Main.worldSurface - 1 && num1043 < Main.maxTilesY - 20)
-							{
-								PeridotSapling.AttemptToGrowPeridotFromSapling(num1032, num1043, underground: false);
-							}
-							PeridotSapling.AttemptToGrowPeridotFromSapling(num1032, num1043, num1043 > (int)Main.worldSurface - 1);
-						}
-						if (tile.TileType == ModContent.TileType<ZirconSapling>())
-						{
-							if (Main.remixWorld && num1043 >= (int)Main.worldSurface - 1 && num1043 < Main.maxTilesY - 20)
-							{
-								ZirconSapling.AttemptToGrowZirconFromSapling(num1032, num1043, underground: false);
-							}
-							ZirconSapling.AttemptToGrowZirconFromSapling(num1032, num1043, num1043 > (int)Main.worldSurface - 1);
-						}
-					}
-				}
-			}
-		}
-		#endregion
 		#region terra blade sound change
 		if (projectile.type == ProjectileID.TerraBlade2)
 		{
