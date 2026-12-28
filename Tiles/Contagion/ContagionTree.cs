@@ -19,7 +19,7 @@ public class ContagionTree : ModTree
 	public override Asset<Texture2D> GetBranchTextures() => AssetReferences.Tiles.Contagion.ContagionTreeBranches.Asset;
 	public override Asset<Texture2D> GetTopTextures() => AssetReferences.Tiles.Contagion.ContagionTreeTop.Asset;
 
-	public override TreePaintingSettings TreeShaderSettings => new TreePaintingSettings
+	public override TreePaintingSettings TreeShaderSettings => new()
 	{
 		UseSpecialGroups = true,
 		SpecialGroupMinimalHueValue = 11f / 72f,

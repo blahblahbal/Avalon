@@ -7,7 +7,7 @@ namespace Avalon.Tiles.Contagion;
 
 public class ContagionJungleGrass : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.ContagionGrassSoilTypes;
+	public override int[] SoilToGrassTypes => TileSets.Grass.Contagion_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override bool IsTileBiomeSightable(int i, int j, ref Color sightColor)
 	{

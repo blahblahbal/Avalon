@@ -1,7 +1,7 @@
 using Avalon.Common.Templates;
+using Avalon.Data.Sets;
 using Avalon.Dusts;
 using Avalon.Items.Material;
-using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
 using Terraria;
@@ -12,7 +12,7 @@ namespace Avalon.Tiles.Contagion;
 [LegacyName("ContagionShortGrass")]
 public class ContagionPlants : PlantsTemplate
 {
-	public override int[] Anchors => [ModContent.TileType<ContagionGrass>(), ModContent.TileType<ContagionJungleGrass>(), ModContent.TileType<ContagionSavannaGrass>()];
+	public override int[] Anchors => TileSets.PlantsAndVines.Contagion_ValidAnchors;
 	public override short MushroomFrameX => 18 * 8;
 	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 396)
 	{

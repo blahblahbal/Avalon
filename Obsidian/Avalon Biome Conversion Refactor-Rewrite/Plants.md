@@ -5,7 +5,8 @@
 - [ ] Do tall plants need to convert to other tall plants? Or any other unique behaviour? Make sure they don't get turned into mushrooms? (Or rather, that the mushroom frame never gets created)
 
 - [x] Implement MushroomFrameX in the template instead of as consts for each plant tile
-Example mod does not properly convert the crimson's mushroom frame, make PR
+
+- [ ] Example mod does not properly convert the crimson's mushroom frame, make PR
 
 - [ ] Terraria.WorldGen.KillTile_GetItemDrops()
 	Jungle grass seeds line 59261

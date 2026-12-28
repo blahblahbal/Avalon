@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Plants.md",
+                "file": "Vines.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Plants"
+              "title": "Vines"
             }
           }
         ],
@@ -205,6 +205,12 @@
   },
   "active": "80986c03fbc521cc",
   "lastOpenFiles": [
+    "Hooks.CattailHooks.cs.md",
+    "Hooks.BacciliteReplacement.cs.md",
+    "Herbs.md",
+    "Grasses.md",
+    "Data.Sets.TileSets.md",
+    "Plants.md",
     "Ores.md",
     "Loam.md",
     "Hooks.Tropics.cs.md",
@@ -213,11 +219,6 @@
     "Common.AvalonGlobalTile.md",
     "Common.AvalonWorld.cs.md",
     "Common.SpawnHelper.cs.md",
-    "Data.Sets.TileSets.md",
-    "Grasses.md",
-    "Herbs.md",
-    "Hooks.BacciliteReplacement.cs.md",
-    "Hooks.CattailHooks.cs.md",
     "Hooks.ContagionConversionHook.cs.md",
     "Hooks.ContagionSpread.cs.md",
     "ModSupport.AltLib.AltLibrarySupport.cs.md",
@@ -230,7 +231,6 @@
     "WorldGeneration.Passes.AvalonReset.md",
     "WorldGeneration.GenSystem.md",
     "WorldGeneration.Enums.md",
-    "Terraria.WorldGen.md",
     "Untitled.canvas",
     "Untitled.base"
   ]

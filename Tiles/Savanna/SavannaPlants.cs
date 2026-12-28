@@ -1,4 +1,5 @@
 using Avalon.Common.Templates;
+using Avalon.Data.Sets;
 using Avalon.Dusts;
 using Avalon.Items.Material;
 using Avalon.Items.Placeable.HerbsAndSeeds;
@@ -13,7 +14,7 @@ namespace Avalon.Tiles.Savanna;
 
 public class SavannaPlants : PlantsTemplate
 {
-	public override int[] Anchors => [ModContent.TileType<SavannaGrass>()];
+	public override int[] Anchors => TileSets.PlantsAndVines.Savanna_ValidAnchors;
 	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 126)
 	{
 		base.ConversionTileFrameXAdjust(ref tileFrameX, finalFrameX);

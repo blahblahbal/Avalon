@@ -8,7 +8,7 @@ namespace Avalon.Tiles.Savanna;
 
 public class CorruptSavannaGrass : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.CorruptGrassSoilTypes;
+	public override int[] SoilToGrassTypes => TileSets.Grass.Corrupt_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override int ShortPlants => TileID.CorruptPlants;
 	public override void SetStaticDefaults()

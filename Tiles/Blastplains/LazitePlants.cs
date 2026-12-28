@@ -1,13 +1,13 @@
 using Avalon.Common.Templates;
+using Avalon.Data.Sets;
 using Microsoft.Xna.Framework;
 using Terraria.ID;
-using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Blastplains;
 
 public class LazitePlants : PlantsTemplate
 {
-	public override int[] Anchors => [ModContent.TileType<LaziteGrass>()];
+	public override int[] Anchors => TileSets.PlantsAndVines.Lazite_ValidAnchors;
 	public override bool DropsHay => false;
 	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 162)
 	{

@@ -8,6 +8,8 @@ ContagionVines.cs | etc
 
 - [ ] il edit for GrowMoreVines to handle cases where we might want to change the max amount of vines in proximity before they stop growing (this is ONLY different for the hanging mushrooms, so not strictly necessary)
 
+- [ ] VineGrowthChanceSettings/GrowChanceSettings
+	Not sure if the arrays in this work as I want... though they seem to. Ask somebody else to give me a sanity check on this
 
 - [ ] Terraria.WorldGen
 	- [ ] UpdateWorld_UndergroundTile()

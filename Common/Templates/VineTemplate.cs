@@ -9,6 +9,14 @@ using Terraria.ModLoader;
 
 namespace Avalon.Common.Templates;
 
+public class VineGrowthChanceSettings(int[] overgroundFromAnchor, int[] undergroundFromAnchor, int overgroundFromSelf, int undergroundFromSelf)
+{
+	public int[] OvergroundFromAnchor = overgroundFromAnchor;
+	public int[] UndergroundFromAnchor = undergroundFromAnchor;
+	public int OvergroundFromSelf = overgroundFromSelf;
+	public int UndergroundFromSelf = undergroundFromSelf;
+}
+
 public abstract class VineTemplate : ModTile
 {
 	/// <summary>
@@ -65,7 +73,7 @@ public abstract class VineTemplate : ModTile
 	/// <see cref="TileID.AshVines"/> = 7 AND 7 (It does it twice)
 	/// </code>
 	/// </summary>
-	public virtual (int[] OvergroundFromAnchor, int[] UndergroundFromAnchor, int OvergroundFromSelf, int UndergroundFromSelf) GrowChanceDenominators => ([], [], 0, 0);
+	public abstract VineGrowthChanceSettings GrowChanceSettings { get; }
 	public override void SetStaticDefaults()
 	{
 		Main.tileCut[Type] = true;
@@ -135,13 +143,13 @@ public class VineTemplateGlobalTile : GlobalTile
 		bool isAnchor = false;
 		int vineTileID = -1;
 		int[] anchors = [];
-		(int[] OvergroundFromAnchor, int[] UndergroundFromAnchor, int OvergroundFromSelf, int UndergroundFromSelf) growChanceTuple = ([], [], 0, 0);
+		VineGrowthChanceSettings growChanceClass = null;
 		if (ModContent.GetModTile(tile.TileType) is VineTemplate template)
 		{
 			isVine = true;
 			vineTileID = tile.TileType;
 			anchors = template.Anchors;
-			growChanceTuple = template.GrowChanceDenominators;
+			growChanceClass = template.GrowChanceSettings;
 		}
 		else
 		{
@@ -151,7 +159,7 @@ public class VineTemplateGlobalTile : GlobalTile
 				isAnchor = true;
 				vineTileID = vineTypeForAnchor;
 				anchors = template2.Anchors;
-				growChanceTuple = template2.GrowChanceDenominators;
+				growChanceClass = template2.GrowChanceSettings;
 			}
 		}
 
@@ -161,15 +169,14 @@ public class VineTemplateGlobalTile : GlobalTile
 			int growChance = 0;
 			if (isVine)
 			{
-				growChance = (j >= Main.worldSurface - 1) ? growChanceTuple.UndergroundFromSelf : growChanceTuple.OvergroundFromSelf;
+				growChance = (j >= Main.worldSurface - 1) ? growChanceClass!.UndergroundFromSelf : growChanceClass!.OvergroundFromSelf;
 			}
 			else if (isAnchor)
 			{
-				int index = anchors.IndexOf(tile.TileType);
-				growChance = (j >= Main.worldSurface - 1) ? growChanceTuple.UndergroundFromAnchor[index] : growChanceTuple.OvergroundFromAnchor[index];
+				growChance = (j >= Main.worldSurface - 1) ? growChanceClass!.UndergroundFromAnchor[tile.TileType] : growChanceClass!.OvergroundFromAnchor[tile.TileType];
 			}
 
-			if (growChance == 0) // return if the chance to grow is zero
+			if (growChance <= 0) // return if the chance to grow is zero
 			{
 				return;
 			}

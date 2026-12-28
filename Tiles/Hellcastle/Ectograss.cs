@@ -11,7 +11,7 @@ namespace Avalon.Tiles.Hellcastle;
 
 public class Ectograss : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.EctograssSoilTypes;
+	public override int[] SoilToGrassTypes => TileSets.Grass.Ectograss_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override void SetStaticDefaults()
 	{

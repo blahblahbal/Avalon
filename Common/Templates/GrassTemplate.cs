@@ -11,9 +11,9 @@ public abstract class GrassTemplate : ModTile
 	/// Override this and make it a reference to your array.<br></br>
 	/// Make sure your array contains the soil and grass pairs for the biome this grass is part of, not the one it's infecting. Eg. Crimson Savanna Grass uses TileSets.CrimsonGrassSoilTypes instead of TileSets.SavannaGrassSoilTypes.
 	/// </summary>
-	public virtual int[] SoilTypes => [];
+	public virtual int[] SoilToGrassTypes => [];
 	/// <summary>
-	/// Controls whether it spreads to the tiles assigned in <see cref="SoilTypes"/>.<br></br>
+	/// Controls whether it spreads to the tiles assigned in <see cref="SoilToGrassTypes"/>.<br></br>
 	/// Handled automatically by alternatives library for registered grasses, so set to false for those. (todo: say here how alt library actually does it)
 	/// </summary>
 	/// <remarks>
@@ -52,9 +52,9 @@ public abstract class GrassTemplate : ModTile
 		Tile tile = Main.tile[i, j];
 		if (tile.HasTile)
 		{
-			if (SoilTypes[tile.TileType] != -1)
+			if (SoilToGrassTypes[tile.TileType] != -1)
 			{
-				tileToCreate = SoilTypes[tile.TileType];
+				tileToCreate = SoilToGrassTypes[tile.TileType];
 			}
 		}
 		return;
@@ -100,7 +100,7 @@ public abstract class GrassTemplate : ModTile
 					{
 						continue;
 					}
-					if (SoilTypes[neighbor.TileType] != -1)
+					if (SoilToGrassTypes[neighbor.TileType] != -1)
 					{
 						WorldGen.SpreadGrass(i2, j2, neighbor.TileType, grassType, repeat: false, tileColor);
 						if (neighbor.TileType == grassType)

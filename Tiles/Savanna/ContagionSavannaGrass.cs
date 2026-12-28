@@ -9,7 +9,7 @@ namespace Avalon.Tiles.Savanna;
 
 public class ContagionSavannaGrass : GrassTemplate
 {
-	public override int[] SoilTypes => TileSets.ContagionGrassSoilTypes;
+	public override int[] SoilToGrassTypes => TileSets.Grass.Contagion_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override int ShortPlants => ModContent.TileType<ContagionPlants>();
 	public override void SetStaticDefaults()

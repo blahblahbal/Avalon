@@ -22,8 +22,58 @@ namespace Avalon.Data.Sets
 				ModContent.TileType<ContagionSavannaGrass>()
 			);
 		}
+
+		public static class Grass
+		{
+			#region soil to grass
+			public static int[] Corrupt_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				TileID.Dirt, TileID.CorruptGrass,
+				TileID.Mud, TileID.CorruptJungleGrass,
+				ModContent.TileType<Loam>(), ModContent.TileType<CorruptSavannaGrass>()
+			);
+			public static int[] Crimson_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				TileID.Dirt, TileID.CrimsonGrass,
+				TileID.Mud, TileID.CrimsonJungleGrass,
+				ModContent.TileType<Loam>(), ModContent.TileType<CrimsonSavannaGrass>()
+			);
+			public static int[] Contagion_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				TileID.Dirt, ModContent.TileType<ContagionGrass>(),
+				TileID.Mud, ModContent.TileType<ContagionJungleGrass>(),
+				ModContent.TileType<Loam>(), ModContent.TileType<ContagionSavannaGrass>()
+			);
+			public static int[] Savanna_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				ModContent.TileType<Loam>(), ModContent.TileType<SavannaGrass>()
+			);
+			public static int[] Ectograss_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				TileID.Ash, ModContent.TileType<Ectograss>()
+			);
+			public static int[] Lazite_SoilToGrass = TileID.Sets.Factory.CreateIntSet(-1,
+				ModContent.TileType<BlastedStone>(), ModContent.TileType<LaziteGrass>()
+			);
+			#endregion soil to grass
+		}
+		public static class PlantsAndVines
+		{
+			#region valid plant anchors
+			public static int[] Contagion_ValidAnchors = [
+				ModContent.TileType<ContagionGrass>(),
+				ModContent.TileType<ContagionJungleGrass>(),
+				ModContent.TileType<ContagionSavannaGrass>()
+			];
+			public static int[] Savanna_ValidAnchors = [
+				ModContent.TileType<SavannaGrass>()
+			];
+			public static int[] Ectograss_ValidAnchors = [
+				ModContent.TileType<Ectograss>()
+			];
+			public static int[] Lazite_ValidAnchors = [
+				ModContent.TileType<LaziteGrass>()
+			];
+			#endregion valid plant anchors
+		}
+
 		public static List<int> ThreeOrePerBar = new() { TileID.Copper, TileID.Tin, TileID.Meteorite,
-			TileID.Demonite, TileID.Crimtane, TileID.Hellstone, TileID.Cobalt, TileID.Palladium, TileID.Iron, TileID.Lead
+		TileID.Demonite, TileID.Crimtane, TileID.Hellstone, TileID.Cobalt, TileID.Palladium, TileID.Iron, TileID.Lead
 		};
 
 		public static List<int> FourOrePerBar = new() { TileID.Silver, TileID.Tungsten, TileID.Gold,
@@ -52,30 +102,6 @@ namespace Avalon.Data.Sets
 
 		public static readonly bool[] Orb = TileID.Sets.Factory.CreateBoolSet(
 			ModContent.TileType<SnotOrb>()
-		);
-		public static int[] CorruptGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			TileID.Dirt, TileID.CorruptGrass,
-			TileID.Mud, TileID.CorruptJungleGrass,
-			ModContent.TileType<Loam>(), ModContent.TileType<CorruptSavannaGrass>()
-		);
-		public static int[] CrimsonGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			TileID.Dirt, TileID.CrimsonGrass,
-			TileID.Mud, TileID.CrimsonJungleGrass,
-			ModContent.TileType<Loam>(), ModContent.TileType<CrimsonSavannaGrass>()
-		);
-		public static int[] ContagionGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			TileID.Dirt, ModContent.TileType<ContagionGrass>(),
-			TileID.Mud, ModContent.TileType<ContagionJungleGrass>(),
-			ModContent.TileType<Loam>(), ModContent.TileType<ContagionSavannaGrass>()
-		);
-		public static int[] SavannaGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			ModContent.TileType<Loam>(), ModContent.TileType<SavannaGrass>()
-		);
-		public static int[] EctograssSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			TileID.Ash, ModContent.TileType<Ectograss>()
-		);
-		public static int[] LaziteGrassSoilTypes = TileID.Sets.Factory.CreateIntSet(-1,
-			ModContent.TileType<BlastedStone>(), ModContent.TileType<LaziteGrass>()
 		);
 
 		public static readonly HashSet<int> Stalac = new() { ModContent.TileType<ContagionStalactgmites>() };
