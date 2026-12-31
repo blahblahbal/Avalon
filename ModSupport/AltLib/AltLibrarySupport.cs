@@ -20,7 +20,6 @@ using Avalon.NPCs.Contagion;
 using Avalon.NPCs.Critters;
 using Avalon.Tiles.Contagion;
 using Avalon.Tiles.Savanna;
-using Avalon.Walls;
 using Avalon.Walls.Contagion.ContagionBoilWall;
 using Avalon.Walls.Contagion.ContagionCystWall;
 using Avalon.Walls.Contagion.ContagionGrassWall;
@@ -385,8 +384,8 @@ public class SavannaAltBiome : AltBiome
 	{
 		BiomeType = BiomeType.Jungle;
 
-		//AddTileConversion(ModContent.TileType<SavannaGrass>(), TileID.JungleGrass, false, true);
-		//AddTileConversion(ModContent.TileType<Loam>(), TileID.Mud, false, true);
+		CreateGrassType(new AltLibrary.Core.Grasses.GrassGrowthSettings(false, true), (ModContent.TileType<Pindan>(), ModContent.TileType<SavannaGrass>()));
+
 		//AddTileConversion(ModContent.TileType<SavannaIce>(), ModContent.TileType<GreenIce>());
 
 		//FountainTile = ModContent.TileType<Tiles.Furniture.Functional.WaterFountains>();
@@ -403,16 +402,16 @@ public class SavannaAltBiome : AltBiome
 
 		//MimicType = ModContent.NPCType<SavannaMimic>();
 
-		AddWallConversions<PindanWallUnsafe>(
-			WallID.MudUnsafe,
-			WallID.MudWallEcho
-		);
-		AddWallConversions<SavannaGrassWall>(
-			WallID.GrassUnsafe,
-			WallID.Grass,
-			WallID.FlowerUnsafe,
-			WallID.Flower
-		);
+		//AddWallConversions<PindanWallUnsafe>(
+		//	WallID.MudUnsafe,
+		//	WallID.MudWallEcho
+		//);
+		//AddWallConversions<SavannaGrassWall>(
+		//	WallID.GrassUnsafe,
+		//	WallID.Grass,
+		//	WallID.FlowerUnsafe,
+		//	WallID.Flower
+		//);
 
 		// idk the equivalent for a jungle alt
 		//EvilBiomeGenerationPass = new ContagionGenerationPass();

@@ -2,6 +2,7 @@ using Avalon.Common.Templates;
 using Avalon.Data.Sets;
 using Microsoft.Xna.Framework;
 using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Contagion;
 
@@ -9,6 +10,7 @@ public class ContagionJungleGrass : GrassTemplate
 {
 	public override int[] SoilToGrassTypes => TileSets.Grass.Contagion_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
+	public override int ShortPlants => ModContent.TileType<ContagionPlants>();
 	public override bool IsTileBiomeSightable(int i, int j, ref Color sightColor)
 	{
 		sightColor = ExxoAvalonOrigins.ContagionBiomeSightColor;

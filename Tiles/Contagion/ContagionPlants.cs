@@ -4,7 +4,9 @@ using Avalon.Dusts;
 using Avalon.Items.Material;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Tiles.Contagion;
@@ -14,9 +16,37 @@ public class ContagionPlants : PlantsTemplate
 {
 	public override int[] Anchors => TileSets.PlantsAndVines.Contagion_ValidAnchors;
 	public override short MushroomFrameX => 18 * 8;
-	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 396)
+	public override bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
 	{
-		base.ConversionTileFrameXAdjust(ref tileFrameX, finalFrameX);
+		tileFrameX = 0;
+		if (!WorldGen.genRand.NextBool(10)) // 1/10 chance to grow anything at all
+		{
+			return false;
+		}
+
+		if (WorldGen.genRand.NextBool(13))
+		{
+			type = ModContent.TileType<ContagionThornyBushes>(); // Replace with thorns
+			return true;
+		}
+		else if (WallID.Sets.AllowsPlantsToGrow[tile.WallType] && WallID.Sets.AllowsPlantsToGrow[below.WallType]) // Functionally the same as what vanilla does, just cut the extraneous checks that will always return true
+		{
+			if (WorldGen.genRand.NextBool(50) || WorldGen.genRand.NextBool(40)) // Has extra 1/40 check for corrupt and crimson plants in vanilla, I don't want to calculate the combined odds so we just do both
+			{
+				tileFrameX = MushroomFrameX;
+			}
+			else if (WorldGen.genRand.NextBool(35) && WallID.Sets.Conversion.Grass[tile.WallType]) // Not exactly the same as the vanilla check, but the vanilla check is wrong and dumb anyway
+			{
+				tileFrameX = (short)WorldGen.genRand.NextFromList([6, 7, .. Enumerable.Range(9, Variants)]); // Flowers
+			}
+			else
+			{
+				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(0, 5)]);
+			}
+			tileFrameX *= 18;
+			return true;
+		}
+		return false;
 	}
 	public override bool IsTileBiomeSightable(int i, int j, ref Color sightColor)
 	{

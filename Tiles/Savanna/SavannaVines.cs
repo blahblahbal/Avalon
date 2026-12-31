@@ -9,6 +9,7 @@ namespace Avalon.Tiles.Savanna;
 public class SavannaVines : VineTemplate
 {
 	public override VineGrowthChanceSettings GrowthChanceSettings { get => TileSets.PlantsAndVines.Savanna_VineGrowthChanceSettings; }
+	public override bool DropsVineRope => true;
 	public override int[] Anchors => TileSets.PlantsAndVines.Savanna_ValidAnchors;
 	public override void SetStaticDefaults()
 	{

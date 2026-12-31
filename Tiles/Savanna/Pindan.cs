@@ -22,7 +22,7 @@ public class Pindan : ModTile
 		TileID.Sets.ChecksForMerge[Type] = true;
 
 		MineResist = 0.5f;
-		DustType = ModContent.DustType<TropicalMudDust>();
+		DustType = ModContent.DustType<PindanDust>();
 
 		AddMapEntry(new Color(113, 58, 29));
 	}

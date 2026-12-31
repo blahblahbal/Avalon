@@ -1,4 +1,6 @@
 using Avalon.Core;
+using Avalon.Data.Sets;
+using Avalon.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -18,7 +20,7 @@ public class SavannaTree : ModTree
 
 	public override void SetStaticDefaults()
 	{
-		GrowsOnTileId = [ModContent.TileType<SavannaGrass>()];
+		GrowsOnTileId = TileSets.PlantsAndVines.Savanna_ValidAnchors;
 	}
 	public override void SetTreeFoliageSettings(int i, int j, Tile tile, int xoffset, ref int treeFrame, int floorY, ref int topTextureFrameWidth, ref int topTextureFrameHeight)
 	{
@@ -28,7 +30,7 @@ public class SavannaTree : ModTree
 
 	public override int DropWood() => ModContent.ItemType<Items.Placeable.Tile.BleachedEbony>();
 
-	public override int CreateDust() => 51;
+	public override int CreateDust() => ModContent.DustType<BleachedEbonyDust>();
 
 	public override int TreeLeaf() => ModContent.GoreType<SavannaTreeLeaf>();
 

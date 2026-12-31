@@ -8376,11 +8376,6 @@ Mods: {
 				Tooltip: ""
 			}
 
-			LoamBlock: {
-				DisplayName: Pindan Block
-				Tooltip: ""
-			}
-
 			TuhrtlBrick: {
 				DisplayName: Tuhrtl Brick
 				Tooltip: ""
@@ -8484,11 +8479,6 @@ Mods: {
 
 			KingStingMask: {
 				DisplayName: King Sting Mask
-				Tooltip: ""
-			}
-
-			LoamstoneBrick: {
-				DisplayName: Pindanstone Brick
 				Tooltip: ""
 			}
 

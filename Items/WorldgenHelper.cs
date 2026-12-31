@@ -1,7 +1,7 @@
 using Avalon.Tiles.Blastplains;
 using Avalon.Tiles.CrystalMines;
 using Avalon.Tiles.Ores;
-using Avalon.WorldGeneration.Passes;
+using Avalon.WorldGeneration.Biomes;
 using Avalon.WorldGeneration.Structures;
 using Microsoft.Xna.Framework;
 using System;
@@ -46,7 +46,9 @@ public class WorldgenHelper : ModItem
 
 		if (player.ItemAnimationJustStarted)
 		{
-			MakeSkyFortress(x, y);
+
+			ContagionGen.ContagionRunner(x, y);
+			//MakeSkyFortress(x, y);
 			//WorldGeneration.Structures.IceShrine.Generate(x, y);
 			//JonasHellcastle.Generate(x, y);
 			//bool top = WorldGen.genRand.NextBool();
@@ -168,7 +170,7 @@ public class WorldgenHelper : ModItem
 	}
 
 
-	
+
 	public static void MakeSkyFortress(int x, int y)
 	{
 		// with these parameters, the top floor will always have space for two of the hidden rooms (technically more, but at least 2)

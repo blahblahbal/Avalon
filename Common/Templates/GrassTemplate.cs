@@ -65,23 +65,37 @@ public abstract class GrassTemplate : ModTile
 	{
 		Tile tile = Main.tile[i, j];
 		int grassType = tile.TileType;
-		if (ShortPlants != -1)
+		if (ShortPlants != -1 && tile.BlockType == BlockType.Solid)
 		{
 			Tile above = Main.tile[i, j - 1];
-			if (!above.HasTile && WorldGen.genRand.NextBool(10))
+			if (!above.HasTile)
 			{
-				WorldGen.PlaceTile(i, j - 1, ShortPlants, mute: true);
-				if (above.HasTile)
+				// todo: custom logic for other liquids
+				bool liquid = above.LiquidAmount > 0 && above.CheckingLiquid;
+				bool waterGrowth = !TileID.Sets.SlowlyDiesInWater[Type] && above.LiquidType == LiquidID.Water;
+				bool lavaGrowth = !Main.tileLavaDeath[Type] && above.LiquidType == LiquidID.Lava;
+				if (!liquid || waterGrowth || lavaGrowth)
 				{
-					above.CopyPaintAndCoating(tile); // Plants that grow on grass inherit the paint of the grass.
+					if (ModContent.GetModTile(ShortPlants) is PlantsTemplate template)
+					{
+						int type = ShortPlants;
+						if (template.ModifyGrow(i, j, ref type, above, tile, out short tileFrameX))
+						{
+							WorldGen.PlaceTile(i, j - 1, type, mute: true);
+							if (above.HasTile)
+							{
+								above.CopyPaintAndCoating(tile); // Plants that grow on grass inherit the paint of the grass.
 
-					// Manually assign a random placement style. Since this tile doesn't use a TileObjectData, we need to do this here.
-					above.TileFrameX = (short)(WorldGen.genRand.Next(11) * 18);
-				}
+								// Manually assign a random placement style. Since this tile doesn't use a TileObjectData, we need to do this here.
+								above.TileFrameX = tileFrameX;
+							}
 
-				if (Main.netMode == NetmodeID.Server && above.HasTile)
-				{
-					NetMessage.SendTileSquare(-1, i, j - 1);
+							if (Main.netMode == NetmodeID.Server && above.HasTile)
+							{
+								NetMessage.SendTileSquare(-1, i, j - 1);
+							}
+						}
+					}
 				}
 			}
 		}
@@ -157,7 +171,7 @@ public class GrassTemplateHooks : ModHook
 		ILLabel IL_0060 = c.DefineLabel();
 
 		c.GotoNext(MoveType.AfterLabel,
-		x => x.MatchLdsfld(typeof(TileID.Sets.Conversion), nameof(TileID.Sets.Conversion.Grass))
+			x => x.MatchLdsfld(typeof(TileID.Sets.Conversion), nameof(TileID.Sets.Conversion.Grass))
 		);
 		c.EmitLdloc(0); // Tile tileSafely = Framing.GetTileSafely(x, y);
 		c.EmitDelegate((Tile tileSafely) =>

@@ -1,4 +1,4 @@
-Grass/Herb seeds write the .cs names here later
+Grass seeds write the .cs names here later
 
 - [x] These probably all need to be updated
 

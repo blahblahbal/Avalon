@@ -61,6 +61,16 @@ public static class TileSets
 	public static class PlantsAndVines
 	{
 		#region valid plant anchors
+		public static int[] Corrupt_ValidAnchors = [
+			TileID.CorruptGrass,
+			TileID.CorruptJungleGrass,
+			ModContent.TileType<CorruptSavannaGrass>()
+		];
+		public static int[] Crimson_ValidAnchors = [
+			TileID.CrimsonGrass,
+			TileID.CrimsonJungleGrass,
+			ModContent.TileType<CrimsonSavannaGrass>()
+		];
 		public static int[] Contagion_ValidAnchors = [
 			ModContent.TileType<ContagionGrass>(),
 			ModContent.TileType<ContagionJungleGrass>(),
@@ -159,7 +169,7 @@ public static class TileSets
 
 	public static bool[] SuitableForPlantingHerbs = TileID.Sets.Factory.CreateBoolSet(TileID.ClayPot, TileID.PlanterBox);
 
-	public static bool[] AvalonPlanterBoxes = TileID.Sets.Factory.CreateBoolSet(
+	public static bool[] PlanterBoxes = TileID.Sets.Factory.CreateBoolSet(
 		ModContent.TileType<Tiles.Herbs.BarfbushPlanterBox>(),
 		ModContent.TileType<Tiles.Herbs.SweetstemPlanterBox>(),
 		ModContent.TileType<Tiles.Herbs.TwilightPlumePlanterBox>(),

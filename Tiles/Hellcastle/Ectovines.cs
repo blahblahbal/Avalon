@@ -9,7 +9,6 @@ namespace Avalon.Tiles.Hellcastle;
 public class Ectovines : VineTemplate
 {
 	public override VineGrowthChanceSettings GrowthChanceSettings { get => TileSets.PlantsAndVines.Ectograss_VineGrowthChanceSettings; }
-	public override bool DropsVineRope => true;
 	public override int[] Anchors => TileSets.PlantsAndVines.Ectograss_ValidAnchors;
 	public override void SetStaticDefaults()
 	{

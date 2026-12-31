@@ -6,6 +6,7 @@ using Avalon.Items.Placeable.HerbsAndSeeds;
 using Avalon.Items.Vanity;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,9 +16,47 @@ namespace Avalon.Tiles.Savanna;
 public class SavannaPlants : PlantsTemplate
 {
 	public override int[] Anchors => TileSets.PlantsAndVines.Savanna_ValidAnchors;
-	public override void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 126)
+	public override short MushroomFrameX => 18 * 8;
+	public override bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
 	{
-		base.ConversionTileFrameXAdjust(ref tileFrameX, finalFrameX);
+		tileFrameX = 0;
+		if (!WorldGen.genRand.NextBool(10)) // 1/10 chance to grow anything at all
+		{
+			return false;
+		}
+
+		bool flag = j > Main.rockLayer || Main.remixWorld || WorldGen.remixWorldGen;
+		if (WorldGen.genRand.NextBool(16) && j > Main.worldSurface)
+		{
+			return false; // Savanna thorns do not exist yet
+
+			//type = ModContent.TileType<SavannaThornyBushes>(); // Replace with thorns
+		}
+		else if (WorldGen.genRand.NextBool(60) && flag)
+		{
+			tileFrameX = 8; // Jungle Spores alt
+		}
+		else if (WorldGen.genRand.NextBool(230) && flag)
+		{
+			tileFrameX = 9; // Nature's Gift (alt?)
+		}
+		else if (WorldGen.genRand.NextBool(15))
+		{
+			if (WorldGen.genRand.NextBool(3))
+			{
+				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(10, Variants)]); // Flowers
+			}
+			else
+			{
+				tileFrameX = (short)WorldGen.genRand.NextFromList([6, 7]); // Jungle Rose alt
+			}
+		}
+		else
+		{
+			tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(0, 5)]);
+		}
+		tileFrameX *= 18;
+		return true;
 	}
 	public override void SetStaticDefaults()
 	{
@@ -45,15 +84,6 @@ public class SavannaPlants : PlantsTemplate
 	//{
 	//    return (ushort)(Main.tile[i, j].TileFrameX / 18);
 	//}
-	public override void KillTile(int i, int j, ref bool fail, ref bool effectOnly, ref bool noItem)
-	{
-		if (Main.tile[i, j].TileFrameX / 18 == 8)
-			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<TropicalShroomCap>());
-		if (Main.tile[i, j].TileFrameX / 18 == 9)
-			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ItemID.NaturesGift);
-		if (Main.tile[i, j].TileFrameX / 18 is 6 or 7 && Main.rand.NextBool(25))
-			Item.NewItem(WorldGen.GetItemSource_FromTileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<SavannaLily>());
-	}
 	public override IEnumerable<Item> GetItemDrops(int i, int j)
 	{
 		int frameX = Main.tile[i, j].TileFrameX / 18;

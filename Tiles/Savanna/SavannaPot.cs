@@ -24,7 +24,7 @@ public class SavannaPot : ModTile
 		TileObjectData.addTile(Type);
 		LocalizedText name = CreateMapEntryName();
 		AddMapEntry(new Color(168, 134, 113), name);
-		DustType = ModContent.DustType<Dusts.TropicalMudDust>();
+		DustType = ModContent.DustType<Dusts.PindanDust>();
 		HitSound = SoundID.Grass;
 	}
 

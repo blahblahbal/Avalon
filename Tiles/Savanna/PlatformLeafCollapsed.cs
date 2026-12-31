@@ -32,7 +32,7 @@ public class PlatformLeafCollapsed : ModTile
         TileObjectData.newTile.AnchorTop = AnchorData.Empty;
         TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidSide, 1, 1);
         TileObjectData.addTile(Type);
-        DustType = ModContent.DustType<Dusts.TropicalDust>();
+        DustType = ModContent.DustType<Dusts.SavannaDust>();
         AddMapEntry(new Color(82, 123, 35));
         RegisterItemDrop(ModContent.ItemType<Items.Placeable.Tile.PlatformLeaf>());
     }

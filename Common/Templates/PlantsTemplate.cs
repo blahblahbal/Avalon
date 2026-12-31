@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework.Graphics;
+﻿using Avalon.Hooks;
+using Avalon.Tiles.Savanna;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Linq;
 using Terraria;
@@ -32,19 +34,38 @@ public abstract class PlantsTemplate : ModTile
 	/// Ideally you just put the mushroom at frameX 144 (18 * 8) on the sheet and set this to the same number.
 	/// </summary>
 	public virtual short MushroomFrameX => -1;
+
 	/// <summary>
-	/// Override this to alter grass frames.<br></br>
-	/// Mushroom framing is handled automatically if the value of <see cref="MushroomFrameX"/> is not -1.
+	/// Can be used for <see cref="ConversionTileFrameXAdjust(ref short)"/> and <see cref="ModifyGrow(out short)"/> (multiplied by 18) for simplified readability.<br></br>
+	/// Defaults to 22.
+	/// </summary>
+	public virtual short Variants => 22;
+
+	/// <summary>
+	/// Override this to alter the plant's frames upon conversion to this plant type from another.<br></br>
+	/// Mushroom framing is handled automatically if the value of <see cref="MushroomFrameX"/> is not -1, and should not be done in this method.
 	/// </summary>
 	/// <param name="tileFrameX"></param>
-	/// <param name="finalFrameX"></param>
-	public virtual void ConversionTileFrameXAdjust(ref short tileFrameX, short finalFrameX = 396)
+	public virtual void ConversionTileFrameXAdjust(ref short tileFrameX)
 	{
-		while (tileFrameX > finalFrameX)
+		while (tileFrameX > Variants * 18)
 		{
-			tileFrameX -= finalFrameX;
+			tileFrameX -= (short)(Variants * 18);
 		}
 	}
+
+	/// <summary>
+	/// Do growth logic here. Called inside <see cref="GrassTemplate.RandomUpdate(int, int)"/>.<br></br>
+	/// Return true to allow growth. Returns false by default.
+	/// </summary>
+	/// <param name="tileFrameX"></param>
+	/// <returns></returns>
+	public virtual bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
+	{
+		tileFrameX = 0;
+		return false;
+	}
+
 	public override void SetStaticDefaults()
 	{
 		TileID.Sets.TileCutIgnore.Regrowth[Type] = true;
@@ -112,11 +133,7 @@ public abstract class PlantsTemplate : ModTile
 	// ExampleSolutionConversion.ConvertGrass handles the opposite conversion, converting vanilla plants to ExamplePlants.
 	public override bool TileFrame(int i, int j, ref bool resetFrame, ref bool noBreak)
 	{
-
 		Tile tile = Main.tile[i, j];
-
-		if (!WorldGen.InWorld(i, j, 1)) return base.TileFrame(i, j, ref resetFrame, ref noBreak); // Make sure we're in the world because we check tiles below
-
 		Tile below = Main.tile[i, j + 1];
 
 		// Verify that the tile below is a valid placement for this tile
@@ -183,8 +200,31 @@ public abstract class PlantsTemplate : ModTile
 		}
 		else
 		{
-			// The tile is killed if a suitable conversion is not found
-			WorldGen.KillTile(i, j);
+			if (ModContent.GetModTile(belowTileType) is GrassTemplate template)
+			{
+				tile.TileType = (ushort)template.ShortPlants;
+				if (isMushroom)
+				{
+					if (ModContent.GetModTile(template.ShortPlants) is PlantsTemplate template2)
+					{
+						tile.TileFrameX = template2.MushroomFrameX;
+					}
+					else
+					{
+						tile.TileFrameX = 144;
+						if (plantTileType == TileID.CrimsonPlants)
+						{
+							tile.TileFrameX = 270;
+						}
+					}
+				}
+			}
+			else
+			{
+				// todo: this fucking sucks and will just kill the plants if there's another mod's grass below it. idk if there's a good way to fix this without alt lib or tmod updating.
+				// The tile is killed if a suitable conversion is not found
+				WorldGen.KillTile(i, j);
+			}
 		}
 
 		return true;
@@ -227,11 +267,9 @@ public class PlantsTemplateGlobalTile : GlobalTile
 	];
 	public override bool TileFrame(int i, int j, int type, ref bool resetFrame, ref bool noBreak)
 	{
-		if (!WorldGen.InWorld(i, j, 1)) return base.TileFrame(i, j, type, ref resetFrame, ref noBreak); // Make sure we're in the world because we check tiles above and below
-
 		bool isPlant = false;
 		GrassTemplate? template = null;
-		if (PlantsList.Contains(type))
+		if (PlantsList.Contains(type)/* || ModContent.GetModTile(type) is PlantsTemplate pt*/)
 		{
 			if (ModContent.GetModTile(Main.tile[i, j + 1].TileType) is GrassTemplate t)
 			{
@@ -245,15 +283,24 @@ public class PlantsTemplateGlobalTile : GlobalTile
 			{
 				template = t;
 			}
+			//else if (ModContent.GetModTile(Main.tile[i, j - 1].TileType) is PlantsTemplate pt2)
+			//{
+			//	template = t;
+			//}
 		}
 
 		if (template != null && template.ShortPlants != -1)
 		{
 			int plantTileType = -1;
 			Tile plantTile = Main.tile[i, isPlant ? j : j - 1];
-			if (j > 1 && plantTile.HasTile)
+			if (plantTile.HasTile)
 			{
 				plantTileType = plantTile.TileType;
+			}
+
+			if (template.ShortPlants < TileID.Count)
+			{
+				return base.TileFrame(i, j, type, ref resetFrame, ref noBreak);
 			}
 
 			// Adjust framing accounting for mushrooms
@@ -282,5 +329,18 @@ public class PlantsTemplateGlobalTile : GlobalTile
 			}
 		}
 		return base.TileFrame(i, j, type, ref resetFrame, ref noBreak);
+	}
+}
+public class PlantsTemplateHooks : ModHook
+{
+	public override void Load()
+	{
+		IL_WorldGen.PlantCheck += IL_WorldGen_PlantCheck; // Fixes plant conversion to vanilla evil biomes for savanna grass
+	}
+
+	private void IL_WorldGen_PlantCheck(MonoMod.Cil.ILContext il)
+	{
+		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => id == ModContent.TileType<CorruptSavannaGrass>());
+		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => id == ModContent.TileType<CrimsonSavannaGrass>());
 	}
 }

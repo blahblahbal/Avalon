@@ -1,4 +1,5 @@
 using Avalon.Core;
+using Avalon.Data.Sets;
 using Avalon.Dusts;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -27,7 +28,7 @@ namespace Avalon.Tiles.Hellcastle
 		public override void SetStaticDefaults()
 		{
 			// Makes Example Tree grow on ExampleBlock
-			GrowsOnTileId = [ModContent.TileType<Ectograss>()];
+			GrowsOnTileId = TileSets.PlantsAndVines.Ectograss_ValidAnchors;
 		}
 
 		public override int DropWood() => ModContent.ItemType<Items.Placeable.Tile.ResistantWood>();

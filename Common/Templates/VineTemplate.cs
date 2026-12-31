@@ -298,3 +298,62 @@ public class TestVinesSystem : ModSystem
 	}
 }
 */
+
+public class VineTemplateHook : ModHook
+{
+	//public override void Load()
+	//{
+	//	IL_WorldGen.TileFrame += IL_WorldGen_TileFrame;
+	//}
+	//private static void IL_WorldGen_TileFrame(ILContext il)
+	//{
+	//	MatchVines(il, TileID.CorruptVines, ModContent.TileType<CorruptSavannaGrass>());
+	//	MatchVines(il, TileID.CrimsonVines, ModContent.TileType<CrimsonSavannaGrass>());
+	//}
+	//private static void MatchVines(ILContext il, int vineTileToMatch, int newAnchorTile)
+	//{
+	//	ILCursor c = new(il);
+	//	ILLabel IL_8058 = c.DefineLabel();
+
+	//	// Add vine condition for conversion
+	//	c.GotoNext(MoveType.AfterLabel,
+	//		x => x.MatchLdsfld(typeof(TileID.Sets), nameof(TileID.Sets.IsVine))
+	//	);
+	//	c.GotoNext(MoveType.AfterLabel,
+	//		x => x.MatchLdloc(84),
+	//		x => x.MatchLdcI4(vineTileToMatch)
+	//	);
+	//	c.EmitLdloc(84); // up
+	//	c.EmitDelegate((int up) =>
+	//	{
+	//		return up == newAnchorTile;
+	//	});
+	//	c.EmitBrtrue(IL_8058);
+	//	c.GotoNext(MoveType.Before,
+	//		x => x.MatchLdcI4(1),
+	//		x => x.MatchStloc(out _)
+	//	);
+	//	c.MarkLabel(IL_8058); // mark the label so that the branch instruction inserted above can actually locate the instruction to branch to
+
+
+	//	ILLabel IL_81b8 = c.DefineLabel();
+
+	//	c.GotoNext(MoveType.AfterLabel,
+	//		x => x.MatchLdloc(3),
+	//		x => x.MatchLdcI4(vineTileToMatch)
+	//	);
+	//	c.GotoNext(MoveType.AfterLabel,
+	//		x => x.MatchLdloc(84)
+	//	);
+	//	c.EmitLdloc(84); // up
+	//	c.EmitDelegate((int up) =>
+	//	{
+	//		return up == newAnchorTile;
+	//	});
+	//	c.EmitBrtrue(IL_81b8);
+	//	c.GotoNext(MoveType.Before,
+	//		x => x.MatchLdloc(3)
+	//	);
+	//	c.MarkLabel(IL_81b8); // mark the label so that the branch instruction inserted above can actually locate the instruction to branch to
+	//}
+}

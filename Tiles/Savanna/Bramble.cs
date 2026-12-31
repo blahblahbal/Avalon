@@ -16,7 +16,7 @@ public class Bramble : ModTile
         TileID.Sets.TouchDamageImmediate[Type] = 20;
         Main.tileBlockLight[Type] = true;
         HitSound = SoundID.Grass;
-        DustType = ModContent.DustType<Dusts.TropicalDust>();
+        DustType = ModContent.DustType<Dusts.SavannaDust>();
         TileID.Sets.CanPlaceNextToNonSolidTile[Type] = true;
     }
     public override bool Slope(int i, int j)

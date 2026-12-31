@@ -1,7 +1,7 @@
 using Avalon;
 using Avalon.Core;
+using Avalon.Data.Sets;
 using Avalon.Dusts;
-using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -30,7 +30,7 @@ public class ContagionTree : ModTree
 
 	public override void SetStaticDefaults()
 	{
-		GrowsOnTileId = [ModContent.TileType<ContagionGrass>(), ModContent.TileType<ContagionJungleGrass>(), ModContent.TileType<ContagionSavannaGrass>()];
+		GrowsOnTileId = TileSets.PlantsAndVines.Contagion_ValidAnchors;
 	}
 
 	public override int DropWood() => ModContent.ItemType<Items.Placeable.Tile.Coughwood>();

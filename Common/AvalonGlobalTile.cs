@@ -478,18 +478,6 @@ public class AvalonGlobalTile : GlobalTile
 			}
 		}
 	}
-	public override bool CanPlace(int i, int j, int type)
-	{
-		if (Data.Sets.TileSets.AvalonPlanterBoxes[Main.tile[i, j + 1].TileType] &&
-			(Main.tile[i, j].TileType == TileID.ImmatureHerbs || Main.tile[i, j].TileType == TileID.MatureHerbs ||
-			Main.tile[i, j].TileType == TileID.BloomingHerbs || Main.tile[i, j].TileType == ModContent.TileType<Tiles.Herbs.Barfbush>() ||
-			Main.tile[i, j].TileType == ModContent.TileType<Tiles.Herbs.Bloodberry>() || Main.tile[i, j].TileType == ModContent.TileType<Tiles.Herbs.Holybird>() ||
-			Main.tile[i, j].TileType == ModContent.TileType<Tiles.Herbs.Sweetstem>() || Main.tile[i, j].TileType == ModContent.TileType<Tiles.Herbs.TwilightPlume>()))
-		{
-			return false;
-		}
-		return base.CanPlace(i, j, type);
-	}
 	public override void KillTile(int i, int j, int type, ref bool fail, ref bool effectOnly, ref bool noItem)
 	{
 		if (!fail && !effectOnly)

@@ -2,7 +2,7 @@ using Terraria.ModLoader;
 
 namespace Avalon.Dusts;
 
-public class TropicalMudDust : ModDust
+public class SavannaDust : ModDust
 {
 
 }
