@@ -88,6 +88,32 @@ public static class TileSets
 		#endregion valid plant anchors
 
 		#region vine growth chances
+		public static VineGrowthChanceSettings Corrupt_VineGrowthChanceSettings = new(
+			overgroundFromAnchor:
+			TileID.Sets.Factory.CreateIntSet(0,
+				ModContent.TileType<CorruptSavannaGrass>(), 90),
+
+			undergroundFromAnchor:
+			TileID.Sets.Factory.CreateIntSet(0,
+				ModContent.TileType<CorruptSavannaGrass>(), 0),
+
+			// this is handled by vanilla
+			overgroundFromSelf: 0,
+			undergroundFromSelf: 0
+		);
+		public static VineGrowthChanceSettings Crimson_VineGrowthChanceSettings = new(
+			overgroundFromAnchor:
+			TileID.Sets.Factory.CreateIntSet(0,
+				ModContent.TileType<CrimsonSavannaGrass>(), 90),
+
+			undergroundFromAnchor:
+			TileID.Sets.Factory.CreateIntSet(0,
+				ModContent.TileType<CrimsonSavannaGrass>(), 0),
+
+			// this is handled by vanilla
+			overgroundFromSelf: 0,
+			undergroundFromSelf: 0
+		);
 		public static VineGrowthChanceSettings Contagion_VineGrowthChanceSettings = new(
 			overgroundFromAnchor:
 			TileID.Sets.Factory.CreateIntSet(0,

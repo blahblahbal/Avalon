@@ -1,5 +1,9 @@
 ﻿using AltLibrary.Common.Hooks;
+using Avalon.Data.Sets;
+using Avalon.Hooks;
+using Avalon.Tiles.Savanna;
 using Microsoft.Xna.Framework.Graphics;
+using MonoMod.Cil;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,6 +19,15 @@ public class VineGrowthChanceSettings(int[] overgroundFromAnchor, int[] undergro
 	public int[] UndergroundFromAnchor = undergroundFromAnchor;
 	public int OvergroundFromSelf = overgroundFromSelf;
 	public int UndergroundFromSelf = undergroundFromSelf;
+}
+
+public class SetVanillaVineAnchors : ModSystem
+{
+	public override void SetStaticDefaults()
+	{
+		AltVines.VineTypeForAnchor[ModContent.TileType<CorruptSavannaGrass>()] = TileID.CorruptVines;
+		AltVines.VineTypeForAnchor[ModContent.TileType<CrimsonSavannaGrass>()] = TileID.CrimsonVines;
+	}
 }
 
 public abstract class VineTemplate : ModTile
@@ -161,6 +174,23 @@ public class VineTemplateGlobalTile : GlobalTile
 				anchors = template2.Anchors;
 				growChanceClass = template2.GrowthChanceSettings;
 			}
+			else if (TileSets.Conversion.SavannaGrass[tile.TileType])
+			{
+				if (vineTypeForAnchor == TileID.CorruptVines)
+				{
+					isAnchor = true;
+					vineTileID = vineTypeForAnchor;
+					anchors = TileSets.PlantsAndVines.Corrupt_ValidAnchors;
+					growChanceClass = TileSets.PlantsAndVines.Corrupt_VineGrowthChanceSettings;
+				}
+				else if (vineTypeForAnchor == TileID.CorruptVines)
+				{
+					isAnchor = true;
+					vineTileID = vineTypeForAnchor;
+					anchors = TileSets.PlantsAndVines.Crimson_ValidAnchors;
+					growChanceClass = TileSets.PlantsAndVines.Crimson_VineGrowthChanceSettings;
+				}
+			}
 		}
 
 		// Vine tiles usually grow on themselves (from the tip) or on any tile they spawn from (grass tiles usually). GrowMoreVines checks that the nearby area isn't already full of vines.
@@ -219,70 +249,88 @@ public class VineTemplateGlobalTile : GlobalTile
 	}
 
 	// Transforming vines to ExampleVine if necessary behavior
-	public override bool TileFrame(int i, int j, int type, ref bool resetFrame, ref bool noBreak)
-	{
-		// This code handles transforming any vine to ExampleVine if the anchored tile happens to change to ExampleBlock. This can happen with spreading grass tiles or Clentaminator solutions. Without this code the vine would just break in those situations.
-		if (!TileID.Sets.IsVine[type])
-		{
-			return true;
-		}
+	//public override bool TileFrame(int i, int j, int type, ref bool resetFrame, ref bool noBreak)
+	//{
+	//	// This code handles transforming any vine to ExampleVine if the anchored tile happens to change to ExampleBlock. This can happen with spreading grass tiles or Clentaminator solutions. Without this code the vine would just break in those situations.
+	//	if (!TileID.Sets.IsVine[type])
+	//	{
+	//		return true;
+	//	}
 
-		Tile tile = Main.tile[i, j];
-		Tile tileAbove = Main.tile[i, j - 1];
+	//	Tile tile = Main.tile[i, j];
+	//	Tile tileAbove = Main.tile[i, j - 1];
 
-		// We determine the tile type of the tile above this tile. If the tile doesn't exist, is actuated, or has a slopped bottom, the vine will be destroyed (-1).
-		int aboveTileType = tileAbove.HasUnactuatedTile && !tileAbove.BottomSlope ? tileAbove.TileType : -1;
+	//	// We determine the tile type of the tile above this tile. If the tile doesn't exist, is actuated, or has a slopped bottom, the vine will be destroyed (-1).
+	//	int aboveTileType = tileAbove.HasUnactuatedTile && !tileAbove.BottomSlope ? tileAbove.TileType : -1;
 
-		// If this tile isn't the same as the one above, we need to verify that the above tile is valid.
-		if (type != aboveTileType)
-		{
-			if (aboveTileType != -1) // since we use aboveTileType to access array indices, do this to avoid errors
-			{
-				bool aboveIsDifferentVine = false;
-				bool aboveIsDifferentAnchor = false;
-				int differentVineTileID = -1;
-				if (ModContent.GetModTile(aboveTileType) is VineTemplate)
-				{
-					aboveIsDifferentVine = true;
-					differentVineTileID = aboveTileType;
-				}
-				else
-				{
-					int vineTypeForAnchor = AltVines.VineTypeForAnchor[aboveTileType];
-					if (ModContent.GetModTile(vineTypeForAnchor) is VineTemplate)
-					{
-						aboveIsDifferentAnchor = true;
-						differentVineTileID = vineTypeForAnchor;
-					}
-				}
+	//	// If this tile isn't the same as the one above, we need to verify that the above tile is valid.
+	//	if (type != aboveTileType)
+	//	{
+	//		if (aboveTileType != -1) // since we use aboveTileType to access array indices, do this to avoid errors
+	//		{
+	//			bool aboveIsDifferentVine = false;
+	//			bool aboveIsDifferentAnchor = false;
+	//			int differentVineTileID = -1;
+	//			if (ModContent.GetModTile(aboveTileType) is VineTemplate)
+	//			{
+	//				aboveIsDifferentVine = true;
+	//				differentVineTileID = aboveTileType;
+	//			}
+	//			else
+	//			{
+	//				int vineTypeForAnchor = AltVines.VineTypeForAnchor[aboveTileType];
+	//				if (ModContent.GetModTile(vineTypeForAnchor) is VineTemplate)
+	//				{
+	//					aboveIsDifferentAnchor = true;
+	//					differentVineTileID = vineTypeForAnchor;
+	//				}
+	//			}
 
-				// If the above tile is a valid ExampleVine anchor, but this tile isn't ExampleVine, we change this tile into ExampleVine.
-				if ((aboveIsDifferentAnchor || aboveIsDifferentVine) && type != differentVineTileID)
-				{
-					tile.TileType = (ushort)differentVineTileID;
-					WorldGen.SquareTileFrame(i, j);
-					return true;
-				}
-			}
+	//			// If the above tile is a valid ExampleVine anchor, but this tile isn't ExampleVine, we change this tile into ExampleVine.
+	//			if ((aboveIsDifferentAnchor || aboveIsDifferentVine) && type != differentVineTileID)
+	//			{
+	//				tile.TileType = (ushort)differentVineTileID;
+	//				WorldGen.SquareTileFrame(i, j);
+	//				return true;
+	//			}
+	//		}
 
-			// Finally, we need to handle the case where there is not longer a valid placement for ExampleVine.
-			// Due to the ordering of hooks with respect to vanilla code, it is not easy to do this in a mod-compatible manner directly. Vanilla vine code or vine code from other mods might convert the vine to a new tile type, but we can't know that here.
-			// If the anchor tile is invalid, we kill the tile, otherwise we change the vine tile to TileID.Vines and let the vanilla code that will run after this handle the remaining logic.
-			if (ModContent.GetModTile(type) is VineTemplate template && !template.Anchors.Contains(aboveTileType))
-			{
-				if (aboveTileType == -1)
-				{
-					WorldGen.KillTile(i, j);
-				}
-				else
-				{
-					tile.TileType = TileID.Vines;
-				}
-			}
-		}
+	//		// Finally, we need to handle the case where there is not longer a valid placement for ExampleVine.
+	//		// Due to the ordering of hooks with respect to vanilla code, it is not easy to do this in a mod-compatible manner directly. Vanilla vine code or vine code from other mods might convert the vine to a new tile type, but we can't know that here.
+	//		// If the anchor tile is invalid, we kill the tile, otherwise we change the vine tile to TileID.Vines and let the vanilla code that will run after this handle the remaining logic.
+	//		if (ModContent.GetModTile(type) is VineTemplate template && !template.Anchors.Contains(aboveTileType))
+	//		{
+	//			if (aboveTileType == -1)
+	//			{
+	//				//WorldGen.KillTile(i, j);
+	//			}
+	//			else
+	//			{
+	//				if (TileSets.Conversion.SavannaGrass[aboveTileType])
+	//				{
+	//					if (aboveTileType == ModContent.TileType<CorruptSavannaGrass>())
+	//					{
+	//						tile.TileType = TileID.CorruptVines;
+	//					}
+	//					else if (aboveTileType == ModContent.TileType<CrimsonSavannaGrass>())
+	//					{
+	//						tile.TileType = TileID.CrimsonVines;
+	//					}
+	//					else if (aboveTileType == ModContent.TileType<SavannaGrass>())
+	//					{
+	//						tile.TileType = (ushort)ModContent.TileType<SavannaVines>();
+	//					}
+	//				}
+	//				else
+	//				{
+	//					//tile.TileType = TileID.Vines;
+	//				}
+	//			}
+	//		}
+	//	}
 
-		return true;
-	}
+	//	return true;
+	//}
 }
 
 /* With growing or spreading tiles, it can be time consuming to wait for tiles to grow naturally to test their behavior. Debug code like this can help with testing, just be sure to remove it when publishing your mod.
@@ -301,59 +349,14 @@ public class TestVinesSystem : ModSystem
 
 public class VineTemplateHook : ModHook
 {
-	//public override void Load()
-	//{
-	//	IL_WorldGen.TileFrame += IL_WorldGen_TileFrame;
-	//}
-	//private static void IL_WorldGen_TileFrame(ILContext il)
-	//{
-	//	MatchVines(il, TileID.CorruptVines, ModContent.TileType<CorruptSavannaGrass>());
-	//	MatchVines(il, TileID.CrimsonVines, ModContent.TileType<CrimsonSavannaGrass>());
-	//}
-	//private static void MatchVines(ILContext il, int vineTileToMatch, int newAnchorTile)
-	//{
-	//	ILCursor c = new(il);
-	//	ILLabel IL_8058 = c.DefineLabel();
+	public override void Load()
+	{
+		IL_WorldGen.TileFrame += IL_WorldGen_TileFrame;
+	}
 
-	//	// Add vine condition for conversion
-	//	c.GotoNext(MoveType.AfterLabel,
-	//		x => x.MatchLdsfld(typeof(TileID.Sets), nameof(TileID.Sets.IsVine))
-	//	);
-	//	c.GotoNext(MoveType.AfterLabel,
-	//		x => x.MatchLdloc(84),
-	//		x => x.MatchLdcI4(vineTileToMatch)
-	//	);
-	//	c.EmitLdloc(84); // up
-	//	c.EmitDelegate((int up) =>
-	//	{
-	//		return up == newAnchorTile;
-	//	});
-	//	c.EmitBrtrue(IL_8058);
-	//	c.GotoNext(MoveType.Before,
-	//		x => x.MatchLdcI4(1),
-	//		x => x.MatchStloc(out _)
-	//	);
-	//	c.MarkLabel(IL_8058); // mark the label so that the branch instruction inserted above can actually locate the instruction to branch to
-
-
-	//	ILLabel IL_81b8 = c.DefineLabel();
-
-	//	c.GotoNext(MoveType.AfterLabel,
-	//		x => x.MatchLdloc(3),
-	//		x => x.MatchLdcI4(vineTileToMatch)
-	//	);
-	//	c.GotoNext(MoveType.AfterLabel,
-	//		x => x.MatchLdloc(84)
-	//	);
-	//	c.EmitLdloc(84); // up
-	//	c.EmitDelegate((int up) =>
-	//	{
-	//		return up == newAnchorTile;
-	//	});
-	//	c.EmitBrtrue(IL_81b8);
-	//	c.GotoNext(MoveType.Before,
-	//		x => x.MatchLdloc(3)
-	//	);
-	//	c.MarkLabel(IL_81b8); // mark the label so that the branch instruction inserted above can actually locate the instruction to branch to
-	//}
+	private void IL_WorldGen_TileFrame(ILContext il)
+	{
+		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => id == ModContent.TileType<CorruptSavannaGrass>());
+		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => id == ModContent.TileType<CrimsonSavannaGrass>());
+	}
 }
