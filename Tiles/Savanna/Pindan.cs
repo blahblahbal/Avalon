@@ -1,3 +1,4 @@
+using Avalon.Common;
 using Avalon.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -14,8 +15,7 @@ public class Pindan : ModTile
 		Main.tileSolid[Type] = true;
 		Main.tileBlockLight[Type] = true;
 
-		Main.tileMerge[TileID.Dirt][Type] = true;
-		Main.tileMerge[Type][TileID.Dirt] = true;
+		TileID.Sets.ForcedDirtMerging[Type] = true;
 
 		TileID.Sets.CanBeDugByShovel[Type] = true;
 		TileID.Sets.CanBeClearedDuringOreRunner[Type] = true;
@@ -25,5 +25,15 @@ public class Pindan : ModTile
 		DustType = ModContent.DustType<PindanDust>();
 
 		AddMapEntry(new Color(113, 58, 29));
+	}
+	public override void PostSetupTileMerge()
+	{
+		for (int i = 0; i < TileLoader.TileCount; i++)
+		{
+			if (TileID.Sets.OreMergesWithMud[i])
+			{
+				TileMerge.MainTileMerge_BothWays(Type, i);
+			}
+		}
 	}
 }

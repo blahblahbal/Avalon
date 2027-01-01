@@ -12,3 +12,5 @@
 	It's currently set to false for all grasses, for testing
 
 - [ ] Flower Boots support (currently only savanna grass needs this)
+
+- [ ] Grasses aren't dropping anything when blockswapped

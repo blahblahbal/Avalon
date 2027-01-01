@@ -23,12 +23,9 @@ public class XanthophyteOre : ModTile
 
 		Main.tileMerge[ModContent.TileType<SavannaGrass>()][Type] = true;
 
-		//TileID.Sets.JungleSpecial[Type] = true;
 		TileID.Sets.ChecksForMerge[Type] = true;
 		TileID.Sets.Ore[Type] = true;
 		TileID.Sets.FriendlyFairyCanLureTo[Type] = true;
-		// Unlike chlorophyte
-		TileID.Sets.OreMergesWithMud[Type] = true;
 
 		HitSound = SoundID.Tink;
 		DustType = ModContent.DustType<XanthophyteDust>();
