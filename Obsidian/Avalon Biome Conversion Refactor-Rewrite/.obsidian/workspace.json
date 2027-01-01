@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Loam-Pindan.md",
+                "file": "Ores.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Loam-Pindan"
+              "title": "Ores"
             }
           }
         ],
@@ -247,6 +247,7 @@
   },
   "active": "790b4b26ec17cac5",
   "lastOpenFiles": [
+    "Loam-Pindan.md",
     "Plants.md",
     "Grasses.md",
     "Vines.md",
@@ -260,7 +261,6 @@
     "Spreading.md",
     "Systems.BiomeTileCounts.cs.md",
     "Terraria.WorldGen.md",
-    "Loam-Pindan.md",
     "Hooks.CattailHooks.cs.md",
     "Hooks.BacciliteReplacement.cs.md",
     "Data.Sets.TileSets.md",

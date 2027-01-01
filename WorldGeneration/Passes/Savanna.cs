@@ -441,7 +441,7 @@ internal class SavannaPassHookAL : ModHook
 
 	private void IL_WorldGen_TileRunner(MonoMod.Cil.ILContext il)
 	{
-		Utilities.AddAlternativeIdChecks(il, (int)TileID.Mud, id => id >= 0 && Data.Sets.TileSets.Loam[id]);
+		Utilities.AddAlternativeIdChecks(il, (int)TileID.Mud, id => id >= 0 && Data.Sets.TileSets.Pindan[id]);
 	}
 
 	private void On_JunglePass_ApplyPass(On_JunglePass.orig_ApplyPass orig, JunglePass self, GenerationProgress progress, GameConfiguration configuration)

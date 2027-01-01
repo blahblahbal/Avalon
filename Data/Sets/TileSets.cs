@@ -165,7 +165,7 @@ public static class TileSets
 
 	public static List<int> FiveOrePerBar = new() { TileID.Chlorophyte };
 
-	public static readonly bool[] Loam = TileID.Sets.Factory.CreateBoolSet(
+	public static readonly bool[] Pindan = TileID.Sets.Factory.CreateBoolSet(
 		ModContent.TileType<Pindan>()
 	);
 
