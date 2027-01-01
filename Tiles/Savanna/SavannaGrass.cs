@@ -15,6 +15,7 @@ public class SavannaGrass : GrassTemplate
 	public override int[] SoilToGrassTypes => TileSets.Grass.Savanna_SoilToGrass;
 	public override bool SpreadsToSoil => false; // this is just for testing purposes
 	public override int ShortPlants => ModContent.TileType<SavannaPlants>();
+	public override int[] ShortPlantsFlowerFrames => SavannaPlants.Flowers;
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();

@@ -356,7 +356,7 @@ public class VineTemplateHook : ModHook
 
 	private void IL_WorldGen_TileFrame(ILContext il)
 	{
-		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => id == ModContent.TileType<CorruptSavannaGrass>());
-		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => id == ModContent.TileType<CrimsonSavannaGrass>());
+		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => TileSets.PlantsAndVines.Corrupt_ValidAnchors.Contains(id));
+		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => TileSets.PlantsAndVines.Crimson_ValidAnchors.Contains(id));
 	}
 }

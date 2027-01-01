@@ -7,6 +7,8 @@
 - [x] Implement MushroomFrameX in the template instead of as consts for each plant tile
 	- [x] Should savanna's jungle spore alt count? Yes it should, jungle spores convert to and from evil mushrooms
 
+- [ ] Savanna Plants growing into tall plants (should savanna even have tall plants?)
+
 - [ ] Example mod does not properly convert the crimson's mushroom frame, make PR
 
 - [ ] Terraria.WorldGen.KillTile_GetItemDrops()

@@ -10,7 +10,7 @@ public class SavannaPlantsTall : PlantsTemplate
 {
 	public override int[] Anchors => TileSets.PlantsAndVines.Savanna_ValidAnchors;
 	public override bool IsTallPlant => true;
-	public override short Variants => 16;
+	public override short Variants => 17;
 	public override void ConversionTileFrameXAdjust(ref short tileFrameX)
 	{
 		if (tileFrameX >= 9 * 18)

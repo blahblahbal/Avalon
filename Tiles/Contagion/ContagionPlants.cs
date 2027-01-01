@@ -1,10 +1,10 @@
+using Avalon.Common;
 using Avalon.Common.Templates;
 using Avalon.Data.Sets;
 using Avalon.Dusts;
 using Avalon.Items.Material;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -18,7 +18,7 @@ public class ContagionPlants : PlantsTemplate
 	public override short MushroomFrameX => 18 * 8;
 	public override bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
 	{
-		tileFrameX = 0;
+		tileFrameX = -1;
 		if (!WorldGen.genRand.NextBool(10)) // 1/10 chance to grow anything at all
 		{
 			return false;
@@ -37,11 +37,11 @@ public class ContagionPlants : PlantsTemplate
 			}
 			else if (WorldGen.genRand.NextBool(35) && WallID.Sets.Conversion.Grass[tile.WallType]) // Not exactly the same as the vanilla check, but the vanilla check is wrong and dumb anyway
 			{
-				tileFrameX = (short)WorldGen.genRand.NextFromList([6, 7, .. Enumerable.Range(9, Variants)]); // Flowers
+				tileFrameX = (short)WorldGen.genRand.NextFromList([6, 7, .. AvalonUtils.Range(9, Variants - 1)]); // Flowers
 			}
 			else
 			{
-				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(0, 5)]);
+				tileFrameX = (short)WorldGen.genRand.NextFromList([.. AvalonUtils.Range(0, 5)]);
 			}
 			tileFrameX *= 18;
 			return true;

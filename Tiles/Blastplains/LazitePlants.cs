@@ -1,7 +1,7 @@
+using Avalon.Common;
 using Avalon.Common.Templates;
 using Avalon.Data.Sets;
 using Microsoft.Xna.Framework;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 
@@ -11,10 +11,10 @@ public class LazitePlants : PlantsTemplate
 {
 	public override int[] Anchors => TileSets.PlantsAndVines.Lazite_ValidAnchors;
 	public override bool DropsHay => false;
-	public override short Variants => 9;
+	public override short Variants => 10;
 	public override bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
 	{
-		tileFrameX = 0;
+		tileFrameX = -1;
 		if (!WorldGen.genRand.NextBool(10)) // 1/10 chance to grow anything at all
 		{
 			return false;
@@ -24,11 +24,11 @@ public class LazitePlants : PlantsTemplate
 		{
 			if (WorldGen.genRand.NextBool(35) && WallID.Sets.Conversion.Grass[tile.WallType]) // Not exactly the same as the vanilla check, but the vanilla check is wrong and dumb anyway
 			{
-				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(6, Variants)]); // Flowers
+				tileFrameX = (short)WorldGen.genRand.NextFromList([.. AvalonUtils.Range(6, Variants - 1)]); // Flowers
 			}
 			else
 			{
-				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(0, 5)]);
+				tileFrameX = (short)WorldGen.genRand.NextFromList([.. AvalonUtils.Range(0, 5)]);
 			}
 			tileFrameX *= 18;
 			return true;

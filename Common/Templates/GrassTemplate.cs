@@ -31,7 +31,7 @@ public abstract class GrassTemplate : ModTile
 	/// Used solely for spreading flowers with the flower boots. Do not assign anything unless the biome <i>should</i> allow flower growth (evil biomes do not).<br></br>
 	/// Is automatically multiplied by 18 for calculations.
 	/// </summary>
-	public virtual int[] ShortGrassFlowerFrames => [];
+	public virtual int[] ShortPlantsFlowerFrames => [];
 	public override void SetStaticDefaults()
 	{
 		Main.tileBrick[Type] = true;
@@ -87,7 +87,10 @@ public abstract class GrassTemplate : ModTile
 								above.CopyPaintAndCoating(tile); // Plants that grow on grass inherit the paint of the grass.
 
 								// Manually assign a random placement style. Since this tile doesn't use a TileObjectData, we need to do this here.
-								above.TileFrameX = tileFrameX;
+								if (tileFrameX >= 0)
+								{
+									above.TileFrameX = tileFrameX;
+								}
 							}
 
 							if (Main.netMode == NetmodeID.Server && above.HasTile)
@@ -136,12 +139,12 @@ public abstract class GrassTemplate : ModTile
 	// Support Flower Boots. Unlike in RandomUpdate, only the "flower" styles of ExamplePlants will be placed.
 	public override void FlowerBootsPlaceFlowers(int i, int j)
 	{
-		if (ShortPlants == -1 || ShortGrassFlowerFrames.Length == 0) return; // return if there is no short grass tile or no flower frames
+		if (ShortPlants == -1 || ShortPlantsFlowerFrames.Length == 0) return; // return if there is no short grass tile or no flower frames
 
 		Tile above = Main.tile[i, j - 1];
 		above.HasTile = true;
 		above.TileType = (ushort)ShortPlants;
-		above.TileFrameX = (short)(Main.rand.Next(ShortGrassFlowerFrames) * 18);
+		above.TileFrameX = (short)(Main.rand.Next(ShortPlantsFlowerFrames) * 18);
 		above.CopyPaintAndCoating(Main.tile[i, j]);
 		if (Main.netMode == NetmodeID.MultiplayerClient)
 		{

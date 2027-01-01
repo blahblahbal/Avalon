@@ -1,5 +1,5 @@
-﻿using Avalon.Hooks;
-using Avalon.Tiles.Savanna;
+﻿using Avalon.Data.Sets;
+using Avalon.Hooks;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Linq;
@@ -36,10 +36,10 @@ public abstract class PlantsTemplate : ModTile
 	public virtual short MushroomFrameX => -1;
 
 	/// <summary>
-	/// Can be used for <see cref="ConversionTileFrameXAdjust(ref short)"/> and <see cref="ModifyGrow(out short)"/> (multiplied by 18) for simplified readability.<br></br>
-	/// Defaults to 22.
+	/// Can be used for <see cref="ConversionTileFrameXAdjust(ref short)"/> and <see cref="ModifyGrow(int, int, ref int, Tile, Tile, out short)"/> (multiplied by 18) for simplified readability.<br></br>
+	/// Defaults to 23.
 	/// </summary>
-	public virtual short Variants => 22;
+	public virtual short Variants => 23;
 
 	/// <summary>
 	/// Override this to alter the plant's frames upon conversion to this plant type from another.<br></br>
@@ -48,9 +48,9 @@ public abstract class PlantsTemplate : ModTile
 	/// <param name="tileFrameX"></param>
 	public virtual void ConversionTileFrameXAdjust(ref short tileFrameX)
 	{
-		while (tileFrameX > Variants * 18)
+		while (tileFrameX > (Variants - 1) * 18)
 		{
-			tileFrameX -= (short)(Variants * 18);
+			tileFrameX -= (short)((Variants - 1) * 18);
 		}
 	}
 
@@ -340,7 +340,7 @@ public class PlantsTemplateHooks : ModHook
 
 	private void IL_WorldGen_PlantCheck(MonoMod.Cil.ILContext il)
 	{
-		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => id == ModContent.TileType<CorruptSavannaGrass>());
-		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => id == ModContent.TileType<CrimsonSavannaGrass>());
+		Utilities.AddAlternativeIdChecks(il, TileID.CorruptJungleGrass, id => TileSets.PlantsAndVines.Corrupt_ValidAnchors.Contains(id));
+		Utilities.AddAlternativeIdChecks(il, TileID.CrimsonJungleGrass, id => TileSets.PlantsAndVines.Crimson_ValidAnchors.Contains(id));
 	}
 }

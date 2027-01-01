@@ -1,3 +1,4 @@
+using Avalon.Common;
 using Avalon.Common.Templates;
 using Avalon.Data.Sets;
 using Avalon.Dusts;
@@ -6,7 +7,6 @@ using Avalon.Items.Placeable.HerbsAndSeeds;
 using Avalon.Items.Vanity;
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -17,9 +17,10 @@ public class SavannaPlants : PlantsTemplate
 {
 	public override int[] Anchors => TileSets.PlantsAndVines.Savanna_ValidAnchors;
 	public override short MushroomFrameX => 18 * 8;
+	public static int[] Flowers = [];
 	public override bool ModifyGrow(int i, int j, ref int type, Tile tile, Tile below, out short tileFrameX)
 	{
-		tileFrameX = 0;
+		tileFrameX = -1;
 		if (!WorldGen.genRand.NextBool(10)) // 1/10 chance to grow anything at all
 		{
 			return false;
@@ -44,7 +45,7 @@ public class SavannaPlants : PlantsTemplate
 		{
 			if (WorldGen.genRand.NextBool(3))
 			{
-				tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(10, Variants)]); // Flowers
+				tileFrameX = (short)WorldGen.genRand.NextFromList(Flowers); // Flowers
 			}
 			else
 			{
@@ -53,7 +54,7 @@ public class SavannaPlants : PlantsTemplate
 		}
 		else
 		{
-			tileFrameX = (short)WorldGen.genRand.NextFromList([.. Enumerable.Range(0, 5)]);
+			tileFrameX = (short)WorldGen.genRand.NextFromList([.. AvalonUtils.Range(0, 5)]);
 		}
 		tileFrameX *= 18;
 		return true;
@@ -61,6 +62,8 @@ public class SavannaPlants : PlantsTemplate
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();
+
+		Flowers = [.. AvalonUtils.Range(10, Variants - 1)];
 
 		Main.tileLighted[Type] = true;
 

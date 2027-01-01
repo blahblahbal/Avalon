@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Terraria;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ObjectData;
 
 namespace Avalon.Common;
+
 public static class AvalonUtils
 {
 	public static bool SolidCollisionWithFunctionalTopSurfaceDetection(Vector2 Position, int Width, int Height, bool acceptTopSurfaces)
@@ -158,5 +158,18 @@ public static class AvalonUtils
 	public static void NewTextRainbow(object o)
 	{
 		Main.NewText(o, Main.DiscoColor);
+	}
+	/// <summary>
+	/// Generates a sequence of integral numbers with a starting value of <paramref name="start"/> and a final value of <paramref name="end"/>.
+	/// </summary>
+	/// <param name="start"></param>
+	/// <param name="end"></param>
+	/// <returns>
+	/// <inheritdoc cref="Enumerable.Range(int, int)"/>
+	/// </returns>
+	/// <exception cref="ArgumentOutOfRangeException"></exception>
+	public static IEnumerable<int> Range(int start, int end)
+	{
+		return Enumerable.Range(start, end - start + 1);
 	}
 }

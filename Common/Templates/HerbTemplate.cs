@@ -150,7 +150,7 @@ public abstract class HerbTemplate : ModTile
 
 		Player playerForTile = WorldGen.GetPlayerForTile(i, j); // It really shouldn't be guessing which player broke the tile, but it matches vanilla behaviour so whatever
 
-		int herbItemStack = 0;
+		int herbItemStack = 1;
 		int seedItemStack = 0;
 
 		if (playerForTile.active && (playerForTile.HeldItem.type == ItemID.StaffofRegrowth || playerForTile.HeldItem.type == ItemID.AcornAxe))
@@ -162,14 +162,10 @@ public abstract class HerbTemplate : ModTile
 		else if (stage == PlantStage.Blooming)
 		{
 			// Default yields, only when fully grown
-			herbItemStack = 1;
 			seedItemStack = Main.rand.Next(1, 4);
 		}
 
-		if (herbItemStack > 0)
-		{
-			yield return new Item(HerbDrop, herbItemStack);
-		}
+		yield return new Item(HerbDrop, herbItemStack);
 
 		if (seedItemStack > 0)
 		{
