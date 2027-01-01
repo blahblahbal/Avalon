@@ -1,39 +1,27 @@
 using Avalon.Common;
-using Avalon.Systems;
 using Avalon.Tiles;
 using Avalon.Tiles.Furniture;
 using Avalon.Tiles.Ores;
 using Microsoft.Xna.Framework;
 using MonoMod.Cil;
-using System;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Drawing;
+using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Hooks
 {
 	public class TileDrawingHooks : ModHook
 	{
-		private static int ShroomiteOre;
-		private static int XanthophyteOre;
-		private static int CoolGemspark;
-		private static int PeridotGemspark;
-		private static int TourmalineGemspark;
-		private static int WarmGemspark;
-		private static int ZirconGemspark;
-		private static int PlacedGems;
-		public override void SetStaticDefaults()
-		{
-			ShroomiteOre = ModContent.TileType<ShroomiteOre>();
-			XanthophyteOre = ModContent.TileType<XanthophyteOre>();
-			CoolGemspark = ModContent.TileType<CoolGemsparkBlock>();
-			PeridotGemspark = ModContent.TileType<PeridotGemspark>();
-			TourmalineGemspark = ModContent.TileType<TourmalineGemspark>();
-			WarmGemspark = ModContent.TileType<WarmGemsparkBlock>();
-			ZirconGemspark = ModContent.TileType<ZirconGemspark>();
-			PlacedGems = ModContent.TileType<PlacedGems>();
-		}
+		private static readonly int ShroomiteOre = ModContent.TileType<ShroomiteOre>();
+		private static readonly int XanthophyteOre = ModContent.TileType<XanthophyteOre>();
+		private static readonly int CoolGemspark = ModContent.TileType<CoolGemsparkBlock>();
+		private static readonly int PeridotGemspark = ModContent.TileType<PeridotGemspark>();
+		private static readonly int TourmalineGemspark = ModContent.TileType<TourmalineGemspark>();
+		private static readonly int WarmGemspark = ModContent.TileType<WarmGemsparkBlock>();
+		private static readonly int ZirconGemspark = ModContent.TileType<ZirconGemspark>();
+		private static readonly int PlacedGems = ModContent.TileType<PlacedGems>();
 		public override void Load()
 		{
 			On_Main.shine_Color_int += On_Main_shine_Color_int;
@@ -44,13 +32,19 @@ namespace Avalon.Hooks
 		}
 		private Color On_Main_shine_Color_int(On_Main.orig_shine_Color_int orig, Color newColor, int type)
 		{
-			newColor = new Color(GetShineColor(newColor.ToVector3(), type));
+			if (type >= TileID.Count) // todo: test if this improves performance
+			{
+				newColor = new Color(GetShineColor(newColor.ToVector3(), type));
+			}
 			return orig.Invoke(newColor, type);
 		}
 
 		private void On_Main_shine_refVector3_int(On_Main.orig_shine_refVector3_int orig, ref Vector3 newColor, int type)
 		{
-			newColor = GetShineColor(newColor, type);
+			if (type >= TileID.Count) // todo: test if this improves performance
+			{
+				newColor = GetShineColor(newColor, type);
+			}
 			orig.Invoke(ref newColor, type);
 		}
 

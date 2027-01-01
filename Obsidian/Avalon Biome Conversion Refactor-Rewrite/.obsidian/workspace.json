@@ -83,7 +83,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Rubble.md",
+                "file": "Herbs.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -91,11 +91,79 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Rubble"
+              "title": "Herbs"
+            }
+          },
+          {
+            "id": "1bbd3dd7bfc9eba4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Ice.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Ice"
+            }
+          },
+          {
+            "id": "50b809c49435b132",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Stalactites.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Stalactites"
+            }
+          },
+          {
+            "id": "1558fc3bbc62e47a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Chests.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Chests"
+            }
+          },
+          {
+            "id": "709536f45e8f1686",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Hooks.TileDrawingHooks.md",
+                "mode": "source",
+                "source": false,
+                "backlinks": null,
+                "propertiesDisplay": null,
+                "inlineTitle": null
+              },
+              "icon": "lucide-file",
+              "title": "Hooks.TileDrawingHooks"
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 9
       }
     ],
     "direction": "vertical"
@@ -262,23 +330,27 @@
       "bases:Create new base": false
     }
   },
-  "active": "95ae4b735110a403",
+  "active": "709536f45e8f1686",
   "lastOpenFiles": [
+    "Ice.md",
+    "Hooks.TileDrawingHooks.md",
+    "Chests.md",
+    "Stalactites.md",
+    "Terraria.ID.TileID + Terraria.ID.TileID.Sets.md",
     "Rubble.md",
+    "Herbs.md",
+    "Systems.BiomeTileCounts.cs.md",
     "Grasses.md",
-    "Pindan.md",
-    "Thorns.md",
+    "Grass Seeds.md",
     "Ores.md",
     "Plants.md",
+    "Pindan.md",
+    "Thorns.md",
     "Vines.md",
-    "Herbs.md",
-    "Grass Seeds.md",
     "WorldGeneration.Passes.Contagion.cs.md",
-    "Terraria.ID.TileID + Terraria.ID.TileID.Sets.md",
     "Trees.md",
     "Terraria.GameContent.Events.Sandstorm.md",
     "Spreading.md",
-    "Systems.BiomeTileCounts.cs.md",
     "Terraria.WorldGen.md",
     "Hooks.CattailHooks.cs.md",
     "Hooks.BacciliteReplacement.cs.md",
@@ -286,10 +358,6 @@
     "Hooks.Tropics.cs.md",
     "Biomes.Contagion.cs.md",
     "Common.AvalonGlobalTile.md",
-    "Common.AvalonWorld.cs.md",
-    "Common.SpawnHelper.cs.md",
-    "Hooks.ContagionConversionHook.cs.md",
-    "Hooks.ContagionSpread.cs.md",
     "Untitled.canvas",
     "Untitled.base"
   ]

@@ -1,0 +1,1 @@
+- [ ] Some vanilla chests return true in Terraria.GameContent.Drawing.TileDrawing.ShouldTileShine()

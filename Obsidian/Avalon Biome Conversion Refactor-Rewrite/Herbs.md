@@ -1,6 +1,6 @@
 Barfbush.cs | Bloodberry.cs | Holybird.cs | vanilla herbs
 
-- [ ] Does not work whatsoever with the staff of regrowth thanks to a dumb check with the alchemy tile id set that converts anything that isn't the vanilla herb tile id into blinkroot
+- [x] Does not work whatsoever with the staff of regrowth thanks to a dumb check with the alchemy tile id set that converts anything that isn't the vanilla herb tile id into blinkroot
 
 - [ ] Potential placement issues
 
@@ -30,8 +30,13 @@ Barfbush.cs | Bloodberry.cs | Holybird.cs | vanilla herbs
 	Is this needed? Example mod does not have it
 
 - [ ] Vanilla Herbs
-	- [ ] Make sure blinkroot can grow and be placed on pindan
+	- [x] Make sure blinkroot can grow and be placed on pindan
 	- [ ] Make sure deathweed can grow on corrupt savanna grass
 	- [ ] Make sure deathweed can't grow or be placed on crimson tiles
 	- [ ] Figure out if fireblossom should grow on ectograss, blasted stone, and lazite (I say it shouldn't)
 	- [ ] Make sure shiverthorn can grow and be placed on avalon ice tiles
+
+- [ ] Herb Bag
+	Terraria.Player.DropFromItem() is called by herb bag, make sure avalon uses this
+
+- [ ] Deathweed seeds can't be placed on crimson tiles, check where we do this, improve if needed

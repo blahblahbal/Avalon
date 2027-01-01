@@ -11,17 +11,17 @@
 
 - [ ] Example mod does not properly convert the crimson's mushroom frame, make PR
 
-- [ ] Terraria.WorldGen.KillTile_GetItemDrops()
+- [x] Terraria.WorldGen.KillTile_GetItemDrops()
 	Jungle grass seeds line 59261
 
-- [ ] GetItemDrops()
+- [x] GetItemDrops()
 	Only purity grass and tall grass drop blowpipe seeds
 
 - [ ] DropCritterChance()
 	This is inadequate for making tiles drop critters, as it does not allow customisation of the critter's npc id
 
-- [ ] Terraria.WorldGen.PlaceTile()
+- [x] Terraria.WorldGen.PlaceTile()
 	There's some bullshit in here with placing plants idk make sure our plants have parity
 
-- [ ] Terraria.WorldGen.IsFitToPlaceFlowerIn()
+- [x] Terraria.WorldGen.IsFitToPlaceFlowerIn()
 	Not needed for plant growth, and Flower Seeds only work for purity grasses

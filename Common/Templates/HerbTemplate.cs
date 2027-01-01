@@ -1,6 +1,10 @@
 using Avalon.Data.Sets;
+using Avalon.Hooks;
+using Avalon.Tiles;
+using Avalon.Tiles.Contagion;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.GameContent.Metadata;
 using Terraria.ID;
@@ -220,4 +224,47 @@ public abstract class HerbTemplate : ModTile
 
 	//	return true;
 	//}
+}
+
+//public class HerbTemplateGlobal : GlobalTile
+//{
+//	public override void PostSetupTileMerge()
+//	{
+//		static void SwitchHerbStyles(TileObjectData x)
+//		{
+//			if (x != null)
+//			{
+//				switch (x.Style)
+//				{
+//					case 2: // Blinkroot
+//						x.AnchorValidTiles = [.. x.AnchorValidTiles, .. TileSets.Pindan.GetTrueIndexes()];
+//						break;
+//					case 6: // Shiverthorn
+//						x.AnchorValidTiles = [.. x.AnchorValidTiles, ModContent.TileType<YellowIce>(), ModContent.TileType<GreenIce>()/*, ModContent.TileType<SavannaIce>()*/];
+//						break;
+//				}
+//			}
+//		}
+
+//		TileObjectData._data[TileID.ImmatureHerbs].SubTiles.ForEach(x => SwitchHerbStyles(x));
+//		TileObjectData._data[TileID.MatureHerbs].SubTiles.ForEach(x => SwitchHerbStyles(x));
+//		TileObjectData._data[TileID.BloomingHerbs].SubTiles.ForEach(x => SwitchHerbStyles(x));
+//	}
+//}
+
+public class HerbTemplateHook : ModHook
+{
+	public override void Load()
+	{
+		IL_WorldGen.PlantAlch += IL_AlchIDCheck;
+		IL_WorldGen.PlaceAlch += IL_AlchIDCheck;
+		IL_WorldGen.CheckAlch += IL_AlchIDCheck;
+	}
+
+	private void IL_AlchIDCheck(MonoMod.Cil.ILContext il)
+	{
+		Utilities.AddAlternativeIdChecks(il, TileID.Mud, id => TileSets.Pindan[id]); // Blinkroot
+		Utilities.AddAlternativeIdChecks(il, TileID.AshGrass, id => TileSets.PlantsAndVines.Ectograss_ValidAnchors.Contains(id)); // Fireblossom
+		Utilities.AddAlternativeIdChecks(il, TileID.IceBlock, id => id == ModContent.TileType<YellowIce>() || id == ModContent.TileType<GreenIce>() /* || id == ModContent.TileType<SavannaIce>()*/); // Shiverthorn, hardcoded for now idk
+	}
 }
