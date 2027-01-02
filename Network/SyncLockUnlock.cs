@@ -15,7 +15,7 @@ public class SyncLockUnlock
 	public const byte Unlock = 1;
 	public static void SendPacket(byte lockAction, int x, int y, int toClient = -1, int ignoreClient = -1)
 	{
-		ModPacket packet = MessageHandler.GetPacket(MessageID.SyncLockUnlock);
+		ModPacket packet = MessageHandler.GetPacket(NetMessageID.SyncLockUnlock);
 		packet.Write(lockAction);
 		packet.Write((short)x);
 		packet.Write((short)y);

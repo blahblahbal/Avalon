@@ -352,7 +352,11 @@ Mods: {
 		Librarian.Bestiary: The Librarian fled his homeland when mysterious otherwordly beings invaded. He seems to be much happier here.
 
 		DeathText: {
-			BloodBarrage_1: "{0} forgot their blood is necessary."
+			BloodBarrage_0: "{0} forgot their blood is necessary."
+			BloodBarrage_1: "{0} has suffered a minor paper cut."
+			SanguineKatana_0: "{0}'s soul has been entombed within their sword."
+			SanguineKatana_1: "{0}'s blade awaits its next weilder."
+			SanguineKatana_2: "{0} has accidentally performed sepuku."
 			BloodCasting_1: "{0} had their heart in the wrong place."
 			CaesiumPoison_1: "{0} was poisoned by the caesium."
 			Drowned_1: "{0} blub blub blub..."
@@ -440,7 +444,6 @@ Mods: {
 			Poisoned_1: "{0} ate too many apple seeds."
 			Poisoned_2: "{0} thought it was a good idea to eat that mushroom."
 			Poisoned_3: "{0} was digested from the inside."
-			SanguineKatana_1: "{0}'s soul has been entombed within a sword."
 			Space_1: "{0} broke the Warp 10 threshold."
 			Space_2: "{0} got too close a black hole."
 			Space_3: "{0}'s body was found by martians."

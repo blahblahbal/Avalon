@@ -1,4 +1,4 @@
-﻿using Avalon.Common.Interfaces;
+﻿using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Items.Weapons.Melee.Swords;
 using Avalon.Particles;
@@ -7,13 +7,14 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using Terraria;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class SanguineKatanaSlash : EnergySlashTemplate, ISyncedOnHitEffect
+public class SanguineKatanaSlash : EnergySlashTemplate
 {
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TheHorsemansBlade}";
 	public override LocalizedText DisplayName => ModContent.GetInstance<SanguineKatana>().DisplayName;
@@ -54,13 +55,14 @@ public class SanguineKatanaSlash : EnergySlashTemplate, ISyncedOnHitEffect
 				Projectile.penetrate = 100;
 			}
 		}
+		SyncableParticleSpawner.Spawn<SanguineSlashParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox) - new Vector2(0, 24), new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1));
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class SanguineSlashParticle : SyncableParticleSpawner
 	{
-		Vector2 vector = Main.rand.NextVector2FromRectangle(target.Hitbox) - new Vector2(0, 24);
-		Vector2 vel = new Vector2(Main.rand.NextFloat(-0.5f, 0.5f), 1);
-		Main.ParticleSystem_World_OverPlayers.Add(new SanguineCuts(vector, vel));
-		return true;
+		public override void Spawn(ParticleOrchestraSettings settings)
+		{
+			Main.ParticleSystem_World_OverPlayers.Add(new SanguineCuts(settings.PositionInWorld, settings.MovementVector));
+		}
 	}
 	public override void DrawPrettyStarSparkle(float opacity, SpriteEffects dir, Vector2 drawpos, Color drawColor, Color shineColor, float flareCounter, float fadeInStart, float fadeInEnd, float fadeOutStart, float fadeOutEnd, float rotation, Vector2 scale, Vector2 fatness)
 	{

@@ -1,4 +1,4 @@
-﻿using Avalon.Common.Interfaces;
+﻿using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Dusts;
 using Avalon.Items.Weapons.Melee.Swords;
@@ -7,14 +7,14 @@ using Microsoft.Xna.Framework;
 using System;
 using System.IO;
 using Terraria;
-using Terraria.Audio;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class RhodiumGreatswordSlash : EnergySlashTemplate, ISyncedOnHitEffect
+public class RhodiumGreatswordSlash : EnergySlashTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<RhodiumGreatsword>().DisplayName;
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TheHorsemansBlade}";
@@ -77,23 +77,25 @@ public class RhodiumGreatswordSlash : EnergySlashTemplate, ISyncedOnHitEffect
 			rgp.Power = RhodiumGreatswordPlayer.maxPower;
 		}
 		Projectile.netUpdate = true;
+		SyncableParticleSpawner.Spawn<RhodiumSwordParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox));
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class RhodiumSwordParticle : SyncableParticleSpawner
 	{
-		Vector2 point = Main.rand.NextVector2FromRectangle(target.Hitbox);
-		for (int i = 0; i < 3; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			var p = VanillaParticles.RequestPrettySparkleParticle();
-			p.ColorTint = new Color(1f, 0.3f, Main.rand.NextFloat(0.3f, 0.6f), 0f);
-			p.FadeInEnd = Main.rand.NextFloat(4, 7);
-			p.FadeOutStart = p.FadeInEnd + 5;
-			p.FadeOutEnd = Main.rand.NextFloat(17, 21);
-			p.Scale = new Vector2(4, 2);
-			p.Rotation = Main.rand.NextFloat(-0.1f, 0.1f) + (i * MathHelper.TwoPi / 3f);
-			p.DrawHorizontalAxis = false;
-			p.LocalPosition = point;
-			Main.ParticleSystem_World_OverPlayers.Add(p);
+			for (int i = 0; i < 3; i++)
+			{
+				var p = VanillaParticles.RequestPrettySparkleParticle();
+				p.ColorTint = new Color(1f, 0.3f, Main.rand.NextFloat(0.3f, 0.6f), 0f);
+				p.FadeInEnd = Main.rand.NextFloat(4, 7);
+				p.FadeOutStart = p.FadeInEnd + 5;
+				p.FadeOutEnd = Main.rand.NextFloat(17, 21);
+				p.Scale = new Vector2(4, 2);
+				p.Rotation = Main.rand.NextFloat(-0.1f, 0.1f) + (i * MathHelper.TwoPi / 3f);
+				p.DrawHorizontalAxis = false;
+				p.LocalPosition = settings.PositionInWorld;
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+			}
 		}
-		return true;
 	}
 }

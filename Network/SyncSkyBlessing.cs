@@ -11,7 +11,7 @@ internal class SyncSkyBlessing
 {
     public static void SendPacket(byte PID, Vector2 position, int toClient = -1, int ignoreClient = -1)
     {
-        ModPacket packet = MessageHandler.GetPacket(MessageID.SyncSkyBlessing);
+        ModPacket packet = MessageHandler.GetPacket(NetMessageID.SyncSkyBlessing);
         packet.Write(PID);
         packet.WriteVector2(position);
         packet.Send(toClient, ignoreClient);

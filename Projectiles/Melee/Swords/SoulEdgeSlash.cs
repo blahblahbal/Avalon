@@ -1,4 +1,5 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Dusts;
 using Avalon.Items.Weapons.Melee.Swords;
@@ -8,13 +9,14 @@ using System;
 using System.IO;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class SoulEdgeSlash : EnergySlashTemplate, ISyncedOnHitEffect
+public class SoulEdgeSlash : EnergySlashTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<SoulEdge>().DisplayName;
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TheHorsemansBlade}";
@@ -86,49 +88,52 @@ public class SoulEdgeSlash : EnergySlashTemplate, ISyncedOnHitEffect
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
+		var mp = Main.player[Projectile.owner].GetModPlayer<SoulEdgePlayer>();
+		SyncableParticleSpawner.Spawn<SoulEdgeParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox), uniqueInfoPiece: mp.SoulEdgeDamage);
 		if (!target.CanBeChasedBy())
 			return;
-		Main.player[Projectile.owner].GetModPlayer<SoulEdgePlayer>().SoulEdgeDamage += damageDone;
+		mp.SoulEdgeDamage += damageDone;
 		Projectile.netUpdate = true;
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class SoulEdgeParticle : SyncableParticleSpawner
 	{
-		Vector2 point = Main.rand.NextVector2FromRectangle(target.Hitbox);
-		float percent = Main.player[Projectile.owner].GetModPlayer<SoulEdgePlayer>().SoulEdgeDamage / (float)SoulEdgePlayer.maxSoulEdge;
-		if (percent >= 1f)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			for (int i = 0; i < 3; i++)
+			float percent = settings.UniqueInfoPiece / (float)SoulEdgePlayer.maxSoulEdge;
+			if (percent >= 1f)
 			{
-				var p = VanillaParticles.RequestPrettySparkleParticle();
-				p.ColorTint = new Color(1f, 0.2f, 0.2f);
-				p.FadeInEnd = Main.rand.NextFloat(8, 10);
-				p.FadeOutStart = p.FadeInEnd;
-				p.FadeOutEnd = Main.rand.NextFloat(18, 23);
-				p.Scale = new Vector2(7, 4);
-				p.Rotation = (i * MathHelper.TwoPi / 3f) + Main.rand.NextFloat(-0.3f, 0.3f);
-				//p.Velocity = Vector2.UnitY.RotatedBy(p.Rotation) * Main.rand.NextFloat(2,4);
-				p.DrawHorizontalAxis = false;
-				p.LocalPosition = point;
-				Main.ParticleSystem_World_OverPlayers.Add(p);
+				for (int i = 0; i < 3; i++)
+				{
+					var p = VanillaParticles.RequestPrettySparkleParticle();
+					p.ColorTint = new Color(1f, 0.2f, 0.2f);
+					p.FadeInEnd = Main.rand.NextFloat(8, 10);
+					p.FadeOutStart = p.FadeInEnd;
+					p.FadeOutEnd = Main.rand.NextFloat(18, 23);
+					p.Scale = new Vector2(7, 4);
+					p.Rotation = (i * MathHelper.TwoPi / 3f) + Main.rand.NextFloat(-0.3f, 0.3f);
+					//p.Velocity = Vector2.UnitY.RotatedBy(p.Rotation) * Main.rand.NextFloat(2,4);
+					p.DrawHorizontalAxis = false;
+					p.LocalPosition = settings.PositionInWorld;
+					Main.ParticleSystem_World_OverPlayers.Add(p);
+				}
+			}
+			else
+			{
+				for (int i = 0; i < 3; i++)
+				{
+					var p = VanillaParticles.RequestPrettySparkleParticle();
+					p.ColorTint = Color.Lerp(new Color(0f, 0.4f, 1f), new Color(1f, 0.2f, 0.2f), percent);
+					p.FadeInEnd = Main.rand.NextFloat(4, 7);
+					p.FadeOutStart = p.FadeInEnd;
+					p.FadeOutEnd = Main.rand.NextFloat(13, 18);
+					p.Scale = new Vector2(4, 2);
+					p.Rotation = (i * MathHelper.TwoPi / 3f) + Main.rand.NextFloat(-0.3f, 0.3f);
+					//p.Velocity = Vector2.UnitY.RotatedBy(p.Rotation) * Main.rand.NextFloat(2,4);
+					p.DrawHorizontalAxis = false;
+					p.LocalPosition = settings.PositionInWorld;
+					Main.ParticleSystem_World_OverPlayers.Add(p);
+				}
 			}
 		}
-		else
-		{
-			for (int i = 0; i < 3; i++)
-			{
-				var p = VanillaParticles.RequestPrettySparkleParticle();
-				p.ColorTint = Color.Lerp(new Color(0f, 0.4f, 1f), new Color(1f, 0.2f, 0.2f), percent);
-				p.FadeInEnd = Main.rand.NextFloat(4, 7);
-				p.FadeOutStart = p.FadeInEnd;
-				p.FadeOutEnd = Main.rand.NextFloat(13, 18);
-				p.Scale = new Vector2(4, 2);
-				p.Rotation = (i * MathHelper.TwoPi / 3f) + Main.rand.NextFloat(-0.3f, 0.3f);
-				//p.Velocity = Vector2.UnitY.RotatedBy(p.Rotation) * Main.rand.NextFloat(2,4);
-				p.DrawHorizontalAxis = false;
-				p.LocalPosition = point;
-				Main.ParticleSystem_World_OverPlayers.Add(p);
-			}
-		}
-		return true;
 	}
 }

@@ -1,6 +1,7 @@
 ﻿using Avalon.Buffs.Debuffs;
 using Avalon.Common;
 using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Core;
 using Avalon.Dusts;
@@ -10,13 +11,14 @@ using Microsoft.Xna.Framework;
 using System;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Maces;
 
-public class TwistedClaymoreProj : MaceTemplate, ISyncedOnHitEffect
+public class TwistedClaymoreProj : MaceTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<TwistedClaymore>().DisplayName;
 	public override float MaxRotation => 4.5f;
@@ -67,45 +69,46 @@ public class TwistedClaymoreProj : MaceTemplate, ISyncedOnHitEffect
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		target.AddBuff(ModContent.BuffType<TwistedClaymoreDebuff>(), 60 * 5);
+		SyncableParticleSpawner.Spawn<TwistedClaymoreParticle>(target.Hitbox.ClosestPointInRect(Projectile.Center), ((Projectile.rotation + MathHelper.PiOver4) * Owner.direction * SwingDirection * Owner.gravDir).ToRotationVector2());
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class TwistedClaymoreParticle : SyncableParticleSpawner
 	{
-		Vector2 closestPoint = target.Hitbox.ClosestPointInRect(attackHitbox.Center.ToVector2());
-		float VelocityDirection = (Projectile.rotation + MathHelper.PiOver4) * Owner.direction * SwingDirection * Owner.gravDir;
-		var sparkle = AssetReferences.Assets.Textures.SparklyDarkOutside.Asset;
-		sparkle.Wait();
-		var dot = AssetReferences.Assets.Textures.TriangleThing.Asset;
-		dot.Wait();
-
-		for (int i = 0; i < 5; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			int time2 = Main.rand.Next(10, 40);
-			var p = VanillaParticles.RequestFadingParticle();
-			p.SetBasicInfo(dot, null, Vector2.Zero, closestPoint + Main.rand.NextVector2Circular(8, 8));
-			p.ColorTint = Color.Black;
-			p.SetTypeInfo(time2);
-			p.FadeInNormalizedTime = 0.1f;
-			p.FadeOutNormalizedTime = 0.5f;
-			p.Scale = Vector2.One.RotatedByRandom(0.6f) * Main.rand.NextFloat(0.7f, 1);
-			p.Rotation = Main.rand.NextFloatDirection();
-			Main.ParticleSystem_World_OverPlayers.Add(p);
-		}
-		for (int i = 0; i < 10; i++)
-		{
-			int time = Main.rand.Next(10, 20);
-			var p = VanillaParticles.RequestFadingParticle();
-			p.SetBasicInfo(sparkle, null, Vector2.One.RotatedBy(VelocityDirection + Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(1,10), closestPoint);
-			p.ColorTint = new Color(1, 0, Main.rand.NextFloat(), 0.25f);
-			p.SetTypeInfo(time);
-			p.FadeInNormalizedTime = 0.1f;
-			p.FadeOutNormalizedTime = 0.5f;
-			p.Scale = new Vector2(1.5f, 2);
-			p.ScaleVelocity = -p.Scale / time;
-			p.Rotation = p.Velocity.ToRotation() + MathHelper.PiOver2;
-			p.AccelerationPerFrame = Main.rand.NextVector2Circular(0.1f,0.1f);
-			Main.ParticleSystem_World_OverPlayers.Add(p);
+			var sparkle = AssetReferences.Assets.Textures.SparklyDarkOutside.Asset;
+			sparkle.Wait();
+			var dot = AssetReferences.Assets.Textures.TriangleThing.Asset;
+			dot.Wait();
 
+			for (int i = 0; i < 5; i++)
+			{
+				int time2 = Main.rand.Next(10, 40);
+				var p = VanillaParticles.RequestFadingParticle();
+				p.SetBasicInfo(dot, null, Vector2.Zero, settings.PositionInWorld + Main.rand.NextVector2Circular(8, 8));
+				p.ColorTint = Color.Black;
+				p.SetTypeInfo(time2);
+				p.FadeInNormalizedTime = 0.1f;
+				p.FadeOutNormalizedTime = 0.5f;
+				p.Scale = Vector2.One.RotatedByRandom(0.6f) * Main.rand.NextFloat(0.7f, 1);
+				p.Rotation = Main.rand.NextFloatDirection();
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+			}
+			for (int i = 0; i < 10; i++)
+			{
+				int time = Main.rand.Next(10, 20);
+				var p = VanillaParticles.RequestFadingParticle();
+				p.SetBasicInfo(sparkle, null, settings.MovementVector.RotatedBy(Main.rand.NextFloat(-0.4f, 0.4f)) * Main.rand.NextFloat(1, 10), settings.PositionInWorld);
+				p.ColorTint = new Color(1, 0, Main.rand.NextFloat(), 0.25f);
+				p.SetTypeInfo(time);
+				p.FadeInNormalizedTime = 0.1f;
+				p.FadeOutNormalizedTime = 0.5f;
+				p.Scale = new Vector2(1.5f, 2);
+				p.ScaleVelocity = -p.Scale / time;
+				p.Rotation = p.Velocity.ToRotation() + MathHelper.PiOver2;
+				p.AccelerationPerFrame = Main.rand.NextVector2Circular(0.1f, 0.1f);
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+
+			}
 		}
-		return true;
 	}
 }

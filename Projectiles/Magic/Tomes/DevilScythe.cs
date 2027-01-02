@@ -1,5 +1,5 @@
 ﻿using Avalon.Buffs.Debuffs;
-using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Data.Sets;
 using Avalon.Dusts;
 using Avalon.Particles;
@@ -9,12 +9,13 @@ using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Magic.Tomes;
 
-public class DevilScythe : ModProjectile, ISyncedOnHitEffect
+public class DevilScythe : ModProjectile
 {
 	public override void SetStaticDefaults()
 	{
@@ -45,7 +46,7 @@ public class DevilScythe : ModProjectile, ISyncedOnHitEffect
 		{
 			float percent = i / (float)Projectile.oldPos.Length;
 			Dust d = Dust.NewDustDirect(Projectile.oldPos[i], Projectile.width, Projectile.height, type);
-			d.color = Color.Lerp(Color.Red, Color.Purple, percent * 2) with { A = 0 } * Projectile.Opacity * MathF.Pow(1f - percent,2);
+			d.color = Color.Lerp(Color.Red, Color.Purple, percent * 2) with { A = 0 } * Projectile.Opacity * MathF.Pow(1f - percent, 2);
 			d.velocity = Projectile.oldPos[i].DirectionTo(Projectile.oldPos[i - 1]) * Projectile.oldPos[i].Distance(Projectile.oldPos[i - 1]) * 0.5f;
 			d.scale *= 1.3f;
 			d.fadeIn = Main.rand.NextFloat(2);
@@ -53,9 +54,9 @@ public class DevilScythe : ModProjectile, ISyncedOnHitEffect
 			d.noGravity = true;
 		}
 		Projectile.oldVelocity *= 0.5f;
-		var sound = new SoundStyle("Terraria/Sounds/Custom/meteor_shower_", [1, 2, 3]) with{ MaxInstances = 30 };
+		var sound = new SoundStyle("Terraria/Sounds/Custom/meteor_shower_", [1, 2, 3]) with { MaxInstances = 30 };
 		SoundEngine.PlaySound(sound, Projectile.position);
-		SoundEngine.PlaySound(sound with { Pitch = -2.3f, Volume = 0.8f}, Projectile.position);
+		SoundEngine.PlaySound(sound with { Pitch = -2.3f, Volume = 0.8f }, Projectile.position);
 		for (int dustAmount = 0; dustAmount < 15; dustAmount++)
 		{
 			Dust d = Dust.NewDustDirect(new Vector2(Projectile.position.X, Projectile.position.Y), Projectile.width, Projectile.height, DustID.DesertTorch, 0f, 0f, 0, default(Color), 1f);
@@ -75,28 +76,30 @@ public class DevilScythe : ModProjectile, ISyncedOnHitEffect
 	}
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		target.AddBuff(ModContent.BuffType<InfernalJudgement>(), 60 * Main.rand.Next(3,15));
+		target.AddBuff(ModContent.BuffType<InfernalJudgement>(), 60 * Main.rand.Next(3, 15));
+		SyncableParticleSpawner.Spawn<DevilScytheParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox), Projectile.velocity);
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class DevilScytheParticle : SyncableParticleSpawner
 	{
-		Vector2 pos = Main.rand.NextVector2FromRectangle(target.Hitbox);
-		for(int i = 0; i < 5; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			var p = VanillaParticles.RequestPrettySparkleParticle();
+			for (int i = 0; i < 5; i++)
+			{
+				var p = VanillaParticles.RequestPrettySparkleParticle();
 
-			p.Velocity = new Vector2(Main.rand.NextFloat(2,3) * (Main.rand.NextBool() ? -1 : 1),Main.rand.NextFloat(-0.3f,0.3f)).RotatedBy(Projectile.velocity.ToRotation()) * Main.rand.NextFloat(1f,1.2f);
-			p.Rotation = p.Velocity.ToRotation() + MathHelper.PiOver2;
+				p.Velocity = new Vector2(Main.rand.NextFloat(2, 3) * (Main.rand.NextBool() ? -1 : 1), Main.rand.NextFloat(-0.3f, 0.3f)).RotatedBy(settings.MovementVector.ToRotation()) * Main.rand.NextFloat(1f, 1.2f);
+				p.Rotation = p.Velocity.ToRotation() + MathHelper.PiOver2;
 
-			p.ColorTint = Color.Lerp(new Color(1f, 0.3f, 0f, 0f), new Color(0.4f, 0.5f, 1f, 0f),MathF.Pow(Main.rand.NextFloat(),5));
-			p.Scale = new Vector2(3, 1f);
-			p.DrawHorizontalAxis = false;
-			p.FadeInEnd = 3;
-			p.FadeOutStart = p.FadeInEnd;
-			p.FadeOutEnd = 20;
-			p.LocalPosition = pos;
-			Main.ParticleSystem_World_OverPlayers.Add(p);
+				p.ColorTint = Color.Lerp(new Color(1f, 0.3f, 0f, 0f), new Color(0.4f, 0.5f, 1f, 0f), MathF.Pow(Main.rand.NextFloat(), 5));
+				p.Scale = new Vector2(3, 1f);
+				p.DrawHorizontalAxis = false;
+				p.FadeInEnd = 3;
+				p.FadeOutStart = p.FadeInEnd;
+				p.FadeOutEnd = 20;
+				p.LocalPosition = settings.PositionInWorld;
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+			}
 		}
-		return true;
 	}
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
@@ -177,10 +180,10 @@ public class DevilScythe : ModProjectile, ISyncedOnHitEffect
 		for (int i = Projectile.oldPos.Length - 1; i >= 0; i--)
 		{
 			float percent = i / (float)Projectile.oldPos.Length;
-			Main.EntitySpriteDraw(tex, Projectile.oldPos[i] - Main.screenPosition + Projectile.Size / 2, frame, Color.Lerp(Color.Red,Color.Purple,percent * 2) with { A = 64 } * Projectile.Opacity * 0.2f * (1f - percent), Projectile.oldRot[i], origin, (Projectile.scale + (0.5f - percent)) * Projectile.Opacity, effect);
+			Main.EntitySpriteDraw(tex, Projectile.oldPos[i] - Main.screenPosition + Projectile.Size / 2, frame, Color.Lerp(Color.Red, Color.Purple, percent * 2) with { A = 64 } * Projectile.Opacity * 0.2f * (1f - percent), Projectile.oldRot[i], origin, (Projectile.scale + (0.5f - percent)) * Projectile.Opacity, effect);
 		}
 		frame.Y -= frame.Height;
-		Main.EntitySpriteDraw(tex,Projectile.Center - Main.screenPosition, frame, Color.White * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale * Projectile.Opacity, effect);
+		Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, frame, Color.White * Projectile.Opacity, Projectile.rotation, origin, Projectile.scale * Projectile.Opacity, effect);
 
 		Main.EntitySpriteDraw(tex, Projectile.Center - Main.screenPosition, frame, Color.White with { A = 0 } * Projectile.Opacity * Main.masterColor, Projectile.rotation, origin, Projectile.scale * Projectile.Opacity, effect);
 

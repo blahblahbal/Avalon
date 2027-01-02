@@ -1,4 +1,5 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Dusts;
 using Avalon.Items.Weapons.Melee.Swords;
 using Avalon.Particles;
@@ -11,10 +12,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static Avalon.Projectiles.Melee.Swords.RhodiumGreatswordSlash;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class RhodiumGreatswordBeam : ModProjectile, ISyncedOnHitEffect
+public class RhodiumGreatswordBeam : ModProjectile
 {
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TheHorsemansBlade}";
 	public override LocalizedText DisplayName => ModContent.GetInstance<RhodiumGreatsword>().DisplayName;
@@ -182,5 +184,9 @@ public class RhodiumGreatswordBeam : ModProjectile, ISyncedOnHitEffect
 		Main.EntitySpriteDraw(value, drawpos, null, color, 0f + rotation, origin, vector2, dir);
 		Main.EntitySpriteDraw(value, drawpos, null, color2, (float)Math.PI / 2f + rotation, origin, vector * 0.6f, dir);
 		Main.EntitySpriteDraw(value, drawpos, null, color2, 0f + rotation, origin, vector2 * 0.6f, dir);
+	}
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+	{
+		SyncableParticleSpawner.Spawn<RhodiumSwordParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox));
 	}
 }

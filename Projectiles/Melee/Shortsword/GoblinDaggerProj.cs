@@ -1,15 +1,18 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Items.Weapons.Melee.Swords;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Shortsword;
 
-public class GoblinDaggerProj : ModProjectile, ISyncedOnHitEffect
+public class GoblinDaggerProj : ModProjectile
 {
 	public override string Texture => ModContent.GetInstance<GoblinDagger>().Texture;
 	public override LocalizedText DisplayName => ModContent.GetInstance<GoblinDagger>().DisplayName;
@@ -43,33 +46,46 @@ public class GoblinDaggerProj : ModProjectile, ISyncedOnHitEffect
 		DrawOriginOffsetY = -(TextureAssets.Projectile[Type].Value.Width / 6);
 		DrawOffsetX -= Projectile.spriteDirection * 4;
 	}
-
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		if (crit)
-		{
-			Gore.NewGore(Projectile.GetSource_FromThis(), target.Hitbox.ClosestPointInRect(Projectile.Center), Projectile.velocity, GoreID.ShadowMimicCoins, 1);
-		}
-		if (Main.rand.NextBool(5))
-		{
-			Gore.NewGore(Projectile.GetSource_FromThis(), target.Hitbox.ClosestPointInRect(Projectile.Center), Projectile.velocity, GoreID.ShadowMimicCoins, 1);
-		}
 		if (target.life <= 0)
 		{
 			target.value *= Main.rand.NextFloat(1.5f, 3f);
-			if (crit)
+			if (hit.Crit)
 			{
 				target.value *= 2;
 			}
-			for (int i = 0; i < 15; i++)
+			SyncableParticleSpawner.Spawn<GoblinDaggerParticle>(target.Hitbox.ClosestPointInRect(Projectile.Center), Projectile.velocity, hit.Crit ? 3 : 2);
+		}
+		else
+			SyncableParticleSpawner.Spawn<GoblinDaggerParticle>(target.Hitbox.ClosestPointInRect(Projectile.Center), Projectile.velocity, hit.Crit ? 1 : 0);
+	}
+	public class GoblinDaggerParticle : SyncableParticleSpawner
+	{
+		public override void Spawn(ParticleOrchestraSettings settings)
+		{
+			bool crit = settings.UniqueInfoPiece is 1 or 3;
+			bool dead = settings.UniqueInfoPiece > 1;
+
+			if (crit)
 			{
-				Dust d = Dust.NewDustDirect(target.position, target.width, target.height, DustID.GoldCoin);
-				d.noGravity = true;
-				d.scale = 2;
-				d.fadeIn = Main.rand.NextFloat(1, 1.5f);
+				Gore.NewGore(new EntitySource_Misc("GoblinDagger"), settings.PositionInWorld, settings.MovementVector, GoreID.ShadowMimicCoins, 1);
+			}
+			if (Main.rand.NextBool(5))
+			{
+				Gore.NewGore(new EntitySource_Misc("GoblinDagger"), settings.PositionInWorld, settings.MovementVector, GoreID.ShadowMimicCoins, 1);
+			}
+			if (dead)
+			{
+				for (int i = 0; i < 15; i++)
+				{
+					Dust d = Dust.NewDustPerfect(settings.PositionInWorld, DustID.GoldCoin);
+					d.noGravity = true;
+					d.scale = 2;
+					d.fadeIn = Main.rand.NextFloat(1, 1.5f);
+				}
 			}
 		}
-		return true;
 	}
 }
 

@@ -52,25 +52,8 @@ public class SanguineKatana : ModItem
 	}
 	public override bool AltFunctionUse(Player player)
 	{
-		int healthSucked = 80;
-		if (!player.HasBuff(ModContent.BuffType<Buffs.Debuffs.SanguineSacrifice>()))
-		{
-			player.AddBuff(ModContent.BuffType<Buffs.Debuffs.SanguineSacrifice>(), 60 * 8);
-			SoundEngine.PlaySound(SoundID.NPCDeath1, Main.LocalPlayer.position);
-
-			CombatText.NewText(new Rectangle((int)player.position.X, (int)player.position.Y, player.width, player.height), CombatText.DamagedFriendly, healthSucked, dramatic: false, dot: false);
-			player.statLife -= healthSucked;
-			if (player.statLife <= 0)
-			{
-				player.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromKey($"Mods.Avalon.DeathText.{Name}_1", $"{player.name}")), healthSucked, 1, false, true, -1, false);
-			}
-			for (int i = 0; i < 20; i++)
-			{
-				Dust.NewDustPerfect(player.MountedCenter, DustID.Blood, player.velocity * 0.85f + Main.rand.NextVector2Circular(2f, 1f).RotatedBy(i) + Main.rand.NextVector2Square(-3.5f, 3.5f), 100, default, 0.7f + Main.rand.NextFloat() * 0.6f);
-				Dust.NewDustPerfect(player.MountedCenter, DustID.Blood, player.velocity * 0.85f + Main.rand.NextVector2Circular(0.5f, 0.5f).RotatedBy(i) + Main.rand.NextVector2Square(-1.5f, 1.5f), 100, default, 1f + Main.rand.NextFloat() * 0.6f);
-			}
-		}
-		return !player.HasBuff(ModContent.BuffType<Buffs.Debuffs.SanguineSacrifice>());
+		player.BloodSacrifice(3);
+		return false;
 	}
 	public override void MeleeEffects(Player player, Rectangle hitbox)
 	{

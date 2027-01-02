@@ -1,17 +1,19 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Items.Weapons.Melee.Swords;
 using Avalon.Particles;
 using Microsoft.Xna.Framework;
 using System;
 using Terraria;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class ClearCutterSlash : EnergySlashTemplate, ISyncedOnHitEffect
+public class ClearCutterSlash : EnergySlashTemplate
 {
 	public override LocalizedText DisplayName => ModContent.GetInstance<ClearCutter>().DisplayName;
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.TheHorsemansBlade}";
@@ -54,30 +56,33 @@ public class ClearCutterSlash : EnergySlashTemplate, ISyncedOnHitEffect
 			Vector2 pos = Main.MouseWorld + new Vector2(0, Dist).RotatedBy(rand);
 			Projectile P = Projectile.NewProjectileDirect(Projectile.GetSource_FromThis(), pos, new Vector2(0, 30).RotatedBy(rand), ProjectileID.StarCloakStar, (int)(Projectile.damage * 0.4f), Projectile.knockBack, Projectile.owner, 0, target.position.Y);
 		}
+		SyncableParticleSpawner.Spawn<ClearCutterParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox));
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class ClearCutterParticle : SyncableParticleSpawner
 	{
-		Color[] Colors = { Color.LightSkyBlue, Color.Magenta, Color.White, Color.Magenta };
-		var p = VanillaParticles.RequestPrettySparkleParticle();
-		p.ColorTint = ClassExtensions.CycleThroughColors(Colors, 60);
-		p.FadeInEnd = 10;
-		p.FadeOutStart = 15;
-		p.FadeOutEnd = 30;
-		p.Scale = new Vector2(3, 1);
-		p.Rotation = MathHelper.PiOver2 + Main.rand.NextFloat(-0.1f, 0.1f);
-		p.LocalPosition = Main.rand.NextVector2FromRectangle(target.Hitbox);
-		Main.ParticleSystem_World_OverPlayers.Add(p);
-		int[] Dusts = { DustID.IceTorch, DustID.HallowedTorch, DustID.WhiteTorch };
-		for(int i = 0; i < 5; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			Dust d = Dust.NewDustPerfect(p.LocalPosition, Dusts[Main.rand.Next(3)], new Vector2(0, Main.rand.NextFloat(-4, 4)).RotatedBy(p.Rotation + Main.rand.NextFloat(-0.3f,0.3f)));
-			d.scale *= Main.rand.NextFloat(1f, 2f);
-			d.noGravity = true;
-			Dust d2 = Dust.NewDustPerfect(p.LocalPosition, Dusts[Main.rand.Next(3)], new Vector2(Main.rand.NextFloat(-8, 8), 0).RotatedBy(p.Rotation + Main.rand.NextFloat(-0.3f, 0.3f)));
-			d2.scale *= Main.rand.NextFloat(1f, 2f);
-			d2.noGravity = true;
+			Color[] Colors = { Color.LightSkyBlue, Color.Magenta, Color.White, Color.Magenta };
+			var p = VanillaParticles.RequestPrettySparkleParticle();
+			p.ColorTint = ClassExtensions.CycleThroughColors(Colors, 60);
+			p.FadeInEnd = 10;
+			p.FadeOutStart = 15;
+			p.FadeOutEnd = 30;
+			p.Scale = new Vector2(3, 1);
+			p.Rotation = MathHelper.PiOver2 + Main.rand.NextFloat(-0.1f, 0.1f);
+			p.LocalPosition = settings.PositionInWorld;
+			Main.ParticleSystem_World_OverPlayers.Add(p);
+			int[] Dusts = { DustID.IceTorch, DustID.HallowedTorch, DustID.WhiteTorch };
+			for (int i = 0; i < 5; i++)
+			{
+				Dust d = Dust.NewDustPerfect(p.LocalPosition, Dusts[Main.rand.Next(3)], new Vector2(0, Main.rand.NextFloat(-4, 4)).RotatedBy(p.Rotation + Main.rand.NextFloat(-0.3f, 0.3f)));
+				d.scale *= Main.rand.NextFloat(1f, 2f);
+				d.noGravity = true;
+				Dust d2 = Dust.NewDustPerfect(p.LocalPosition, Dusts[Main.rand.Next(3)], new Vector2(Main.rand.NextFloat(-8, 8), 0).RotatedBy(p.Rotation + Main.rand.NextFloat(-0.3f, 0.3f)));
+				d2.scale *= Main.rand.NextFloat(1f, 2f);
+				d2.noGravity = true;
+			}
 		}
-		return true;
 	}
 }
 

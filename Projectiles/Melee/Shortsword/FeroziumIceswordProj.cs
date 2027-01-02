@@ -1,4 +1,5 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Data.Sets;
 using Avalon.Items.Weapons.Melee.Shortswords;
 using Avalon.Particles;
@@ -9,13 +10,15 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using static Terraria.ModLoader.BackupIO;
 
 namespace Avalon.Projectiles.Melee.Shortsword;
 
-public class FeroziumIceswordProj : ModProjectile, ISyncedOnHitEffect
+public class FeroziumIceswordProj : ModProjectile
 {
 	public override string Texture => ModContent.GetInstance<FeroziumIceSword>().Texture;
 	public override LocalizedText DisplayName => ModContent.GetInstance<FeroziumIceSword>().DisplayName;
@@ -91,30 +94,32 @@ public class FeroziumIceswordProj : ModProjectile, ISyncedOnHitEffect
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		Main.player[Projectile.owner].RefreshExtraJumps();
+		SyncableParticleSpawner.Spawn<FeroziumIceswordParticle>(target.Hitbox.ClosestPointInRect(Projectile.Center),Projectile.velocity);
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class FeroziumIceswordParticle : SyncableParticleSpawner
 	{
-		SoundEngine.PlaySound(SoundID.Item28 with { pitch = 0.5f, pitchVariance = 0.5f, volume = 0.5f, MaxInstances = 10 }, Projectile.position);
-		Vector2 closestPoint = target.Hitbox.ClosestPointInRect(attackHitbox.Center());
-		for (int i = 0; i < 3; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			var p = VanillaParticles.RequestPrettySparkleParticle();
-			p.ColorTint = new Color(0.25f,Main.rand.NextFloat(0.25f,1f),1,0);
-			p.LocalPosition = closestPoint;
-			p.Scale = new Vector2(3, Main.rand.NextFloat(1,2)).RotatedByRandom(0.1f) * Main.rand.NextFloat(0.6f, 1.2f);
-			p.DrawHorizontalAxis = false;
-			p.Rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2 + Main.rand.NextFloat(-0.3f,0.3f);
-			p.TimeToLive = Main.rand.Next(10, 15);
-			Main.ParticleSystem_World_OverPlayers.Add(p);
+			SoundEngine.PlaySound(SoundID.Item28 with { pitch = 0.5f, pitchVariance = 0.5f, volume = 0.5f, MaxInstances = 10 }, settings.PositionInWorld);
+			for (int i = 0; i < 3; i++)
+			{
+				var p = VanillaParticles.RequestPrettySparkleParticle();
+				p.ColorTint = new Color(0.25f, Main.rand.NextFloat(0.25f, 1f), 1, 0);
+				p.LocalPosition = settings.PositionInWorld;
+				p.Scale = new Vector2(3, Main.rand.NextFloat(1, 2)).RotatedByRandom(0.1f) * Main.rand.NextFloat(0.6f, 1.2f);
+				p.DrawHorizontalAxis = false;
+				p.Rotation = settings.MovementVector.ToRotation() + MathHelper.PiOver2 + Main.rand.NextFloat(-0.3f, 0.3f);
+				p.TimeToLive = Main.rand.Next(10, 15);
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+			}
+			float iterations = 20;
+			for (int i = 0; i < iterations; i++)
+			{
+				Vector2 vect = Main.rand.NextVector2CircularEdge(1, 1);
+				Dust d = Dust.NewDustPerfect(Main.player[settings.IndexOfPlayerWhoInvokedThis].Center + vect * 46, DustID.Cloud, vect * Main.rand.NextFloat(-5, -2));
+				d.noGravity = true;
+			}
 		}
-		float iterations = 20;
-		for(int i = 0; i < iterations; i++)
-		{
-			Vector2 vect = Main.rand.NextVector2CircularEdge(1, 1);
-			Dust d = Dust.NewDustPerfect(player.Center + vect * 46, DustID.Cloud, vect * Main.rand.NextFloat(-5,-2));
-			d.noGravity = true;
-		}
-		return true;
 	}
 }
 

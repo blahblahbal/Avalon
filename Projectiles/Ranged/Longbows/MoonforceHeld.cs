@@ -1,4 +1,5 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Common.Templates;
 using Avalon.Core;
 using Avalon.Particles;
@@ -9,6 +10,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -126,7 +128,7 @@ public class MoonforceHeld : LongbowTemplate
 		return false;
 	}
 }
-public class MoonlightArrowVisuals : GlobalProjectile, ISyncedOnHitEffect
+public class MoonlightArrowVisuals : GlobalProjectile
 {
 	public override bool InstancePerEntity => true;
 	public bool Moonlight;
@@ -247,24 +249,26 @@ public class MoonlightArrowVisuals : GlobalProjectile, ISyncedOnHitEffect
 		}
 		return base.PreDraw(projectile, ref lightColor);
 	}
-
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 	{
 		if (Moonlight)
+			SyncableParticleSpawner.Spawn<MoonforceParticle>(target.Hitbox.ClosestPointInRect(projectile.Center),uniqueInfoPiece: projectile.width);
+	}
+	public class MoonforceParticle : SyncableParticleSpawner
+	{
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			Vector2 pos = target.Hitbox.ClosestPointInRect(attackHitbox.Center.ToVector2());
 			for (int i = 0; i < 3; i++)
 			{
 				var p = VanillaParticles.RequestPrettySparkleParticle();
 				p.ColorTint = Color.Lerp(Color.Blue, Color.Red, Main.rand.NextFloat());
-				p.Scale = new Vector2(3, 1) * (projectile.width / 64f);
+				p.Scale = new Vector2(3, 1) * (settings.UniqueInfoPiece / 64f);
 				p.Rotation = Main.rand.NextFloatDirection();
 				p.DrawHorizontalAxis = true;
-				p.LocalPosition = pos;
+				p.LocalPosition = settings.PositionInWorld;
 				p.TimeToLive = Main.rand.Next(10, 40);
 				Main.ParticleSystem_World_OverPlayers.Add(p);
 			}
 		}
-		return Moonlight;
 	}
 }

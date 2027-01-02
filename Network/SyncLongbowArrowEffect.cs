@@ -15,7 +15,7 @@ public class SyncLongbowArrowEffect
 		{
 			return; // no sending packets in singleplayer :D
 		}
-		ModPacket packet = MessageHandler.GetPacket(MessageID.SyncLongbowArrowEffect);
+		ModPacket packet = MessageHandler.GetPacket(NetMessageID.SyncLongbowArrowEffect);
 		packet.Write((byte)BowOwner);
 		packet.Write((short)LongbowType);
 		packet.Write((short)ProjectileIdentity);

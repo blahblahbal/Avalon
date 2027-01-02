@@ -1,16 +1,18 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Magic.Guns;
 
-public class EnergyLaser : ModProjectile, ISyncedOnHitEffect
+public class EnergyLaser : ModProjectile
 {
 	public override void SetStaticDefaults()
 	{
@@ -125,11 +127,13 @@ public class EnergyLaser : ModProjectile, ISyncedOnHitEffect
 			Vector2 newPos = Main.rand.NextVector2FromRectangle(target.Hitbox);
 			Projectile.NewProjectile(Projectile.GetSource_FromThis(), newPos, Main.rand.NextVector2CircularEdge(5,5), Type, Projectile.damage / 2, Projectile.knockBack / 2, Projectile.owner, newPos.X, newPos.Y,1);
 		}
+		SyncableParticleSpawner.Spawn<EnergyLaserParticle>(Projectile.Center, Projectile.velocity);
 	}
 	public override void OnHitPlayer(Player target, Player.HurtInfo info)
 	{
 		if (Main.rand.NextBool(6))
 			target.AddBuff(BuffID.OnFire3, 60 * 3);
+		SyncableParticleSpawner.Spawn<EnergyLaserParticle>(Projectile.Center, Projectile.velocity);
 	}
 	public override bool OnTileCollide(Vector2 oldVelocity)
 	{
@@ -144,27 +148,28 @@ public class EnergyLaser : ModProjectile, ISyncedOnHitEffect
 		Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, EndPos - Main.screenPosition, new Rectangle(0, 0, TextureAssets.Projectile[Type].Value.Width, TextureAssets.Projectile[Type].Value.Height), new Color(Projectile.Opacity, Projectile.Opacity * 1.3f, 1f, Projectile.Opacity * 0.75f), EndPos.DirectionTo(StartPos).ToRotation() + MathHelper.PiOver2, new Vector2(TextureAssets.Projectile[Type].Value.Width / 2f, TextureAssets.Projectile[Type].Value.Height), new Vector2(Projectile.Opacity * 1.4f * (1f - Projectile.ai[2] * 0.5f), EndPos.Distance(StartPos)), SpriteEffects.None);
 		return false;
 	}
-
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public class EnergyLaserParticle : SyncableParticleSpawner
 	{
-		Vector2 pos = attackHitbox.Center.ToVector2();
-		var p = VanillaParticles.RequestPrettySparkleParticle();
-		p.ColorTint = new Color(0f,Main.rand.NextFloat(),1,0);
-		p.Scale = new Vector2(6f, 1.2f);
-		p.Rotation = Projectile.velocity.ToRotation() + Main.rand.NextFloat(-0.2f,0.2f);
-		p.DrawVerticalAxis = false;
-		p.LocalPosition = pos;
-		p.TimeToLive = 35;
-		p.FadeInEnd = 2;
-		p.FadeOutStart = 4;
-		Main.ParticleSystem_World_OverPlayers.Add(p);
-
-		for (int i = 0; i < 10; i++)
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Main.rand.NextVector2Circular(3, 3), 24);
-			d.scale *= 2;
-			d.noGravity = true;
+			Vector2 pos = settings.PositionInWorld;
+			var p = VanillaParticles.RequestPrettySparkleParticle();
+			p.ColorTint = new Color(0f, Main.rand.NextFloat(), 1, 0);
+			p.Scale = new Vector2(6f, 1.2f);
+			p.Rotation = settings.MovementVector.ToRotation() + Main.rand.NextFloat(-0.2f, 0.2f);
+			p.DrawVerticalAxis = false;
+			p.LocalPosition = pos;
+			p.TimeToLive = 35;
+			p.FadeInEnd = 2;
+			p.FadeOutStart = 4;
+			Main.ParticleSystem_World_OverPlayers.Add(p);
+
+			for (int i = 0; i < 10; i++)
+			{
+				Dust d = Dust.NewDustPerfect(pos, DustID.Torch, Main.rand.NextVector2Circular(3, 3), 24);
+				d.scale *= 2;
+				d.noGravity = true;
+			}
 		}
-		return true;
 	}
 }

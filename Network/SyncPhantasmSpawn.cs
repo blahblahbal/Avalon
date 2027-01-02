@@ -14,7 +14,7 @@ public class SyncPhantasmSpawn
 		y /= 16;
 		if (Main.netMode == NetmodeID.SinglePlayer)
 			return;
-		ModPacket packet = MessageHandler.GetPacket(MessageID.SyncPhantasmSpawn);
+		ModPacket packet = MessageHandler.GetPacket(NetMessageID.SyncPhantasmSpawn);
 		packet.Write((ushort)x);
 		packet.Write((ushort)y);
 		packet.Write((byte)player);

@@ -746,7 +746,7 @@ public class AvalonStaminaPlayer : ModPlayer
         CombatText.NewText(Player.getRect(), new Color(5, 200, 255, 255), string.Concat(healAmount), false, false);
         if (broadcast && Main.netMode == NetmodeID.MultiplayerClient && Player.whoAmI == Main.myPlayer)
         {
-            ModPacket packet = Network.MessageHandler.GetPacket(Network.MessageID.StaminaHeal);
+            ModPacket packet = Network.MessageHandler.GetPacket(Network.NetMessageID.StaminaHeal);
             packet.Write(Player.whoAmI);
             packet.Write(healAmount);
             packet.Send();

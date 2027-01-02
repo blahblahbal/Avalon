@@ -24,7 +24,7 @@ public class SyncWiring
 	}
 	public static void SendPacket(int playerIndex, int x, int y, int type, int toClient = -1, int ignoreClient = -1)
 	{
-		ModPacket packet = MessageHandler.GetPacket(MessageID.SyncWiring);
+		ModPacket packet = MessageHandler.GetPacket(NetMessageID.SyncWiring);
 		packet.Write((short)playerIndex);
 		packet.Write((short)x);
 		packet.Write((short)y);

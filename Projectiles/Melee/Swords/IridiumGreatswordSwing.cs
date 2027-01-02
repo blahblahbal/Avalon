@@ -1,5 +1,6 @@
 ﻿using Avalon.Common;
 using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Core;
 using Avalon.Data.Sets;
 using Avalon.Dusts;
@@ -12,12 +13,13 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class IridiumGreatswordSwing : ModProjectile, ISyncedOnHitEffect
+public class IridiumGreatswordSwing : ModProjectile
 {
 	public override void SetStaticDefaults()
 	{
@@ -184,7 +186,7 @@ public class IridiumGreatswordSwing : ModProjectile, ISyncedOnHitEffect
 		}
 
 		player.bodyFrame.Y = 56 * (int)MathF.Round(Utils.Remap(MathF.Sin(Projectile.ai[1] * MathHelper.PiOver2), 0, 1, 4, 1));
-		Projectile.Center = ((Vector2)player.HandPosition).Floor();
+		Projectile.Center = player.HandPosition.Value.Floor();
 		Projectile.position -= Projectile.velocity;
 	}
 	public override bool PreDraw(ref Color lightColor)
@@ -253,32 +255,37 @@ public class IridiumGreatswordSwing : ModProjectile, ISyncedOnHitEffect
 		}
 		return false;
 	}
-
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		Vector2 pos = target.Hitbox.ClosestPointInRect(player.Center);
-		int type = ModContent.DustType<SimpleColorableGlowyDust>();
-		for (int i = 0; i < 3; i++)
+		SyncableParticleSpawner.Spawn<IridiumSwordParticle>(target.Hitbox.ClosestPointInRect(Projectile.Owner().Center),Projectile.rotation.ToRotationVector2());
+	}
+	public class IridiumSwordParticle : SyncableParticleSpawner
+	{
+		public override void Spawn(ParticleOrchestraSettings settings)
 		{
-			var p = VanillaParticles.RequestPrettySparkleParticle();
-			p.ColorTint = Color.SandyBrown;
-			p.FadeInEnd = Main.rand.NextFloat(2, 5);
-			p.FadeOutStart = p.FadeInEnd;
-			p.FadeOutEnd = Main.rand.NextFloat(13, 28);
-			p.Scale = new Vector2(4, 2).RotatedByRandom(0.3f);
-			p.Rotation = Projectile.rotation - MathHelper.PiOver4 + Main.rand.NextFloat(-0.2f, 0.2f);
-			p.Velocity = (p.Rotation + MathHelper.PiOver2).ToRotationVector2() * Main.rand.NextFloat(2, 5) * player.direction;
-			p.DrawHorizontalAxis = false;
-			p.LocalPosition = pos + Main.rand.NextVector2Circular(8, 8);
-			Main.ParticleSystem_World_OverPlayers.Add(p);
-			for (int x = 0; x < 5; x++)
+			Player player = Main.player[settings.IndexOfPlayerWhoInvokedThis];
+			int type = ModContent.DustType<SimpleColorableGlowyDust>();
+			float rotation = settings.MovementVector.ToRotation();
+			for (int i = 0; i < 3; i++)
 			{
-				Dust d = Dust.NewDustPerfect(p.LocalPosition, type, p.Velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(2));
-				d.noGravity = true;
-				d.color = p.ColorTint with { A = 0 };
+				var p = VanillaParticles.RequestPrettySparkleParticle();
+				p.ColorTint = Color.SandyBrown;
+				p.FadeInEnd = Main.rand.NextFloat(2, 5);
+				p.FadeOutStart = p.FadeInEnd;
+				p.FadeOutEnd = Main.rand.NextFloat(13, 28);
+				p.Scale = new Vector2(4, 2).RotatedByRandom(0.3f);
+				p.Rotation = rotation - MathHelper.PiOver4 + Main.rand.NextFloat(-0.2f, 0.2f);
+				p.Velocity = (p.Rotation + MathHelper.PiOver2).ToRotationVector2() * Main.rand.NextFloat(2, 5) * player.direction;
+				p.DrawHorizontalAxis = false;
+				p.LocalPosition = settings.PositionInWorld + Main.rand.NextVector2Circular(8, 8);
+				Main.ParticleSystem_World_OverPlayers.Add(p);
+				for (int x = 0; x < 5; x++)
+				{
+					Dust d = Dust.NewDustPerfect(p.LocalPosition, type, p.Velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(2));
+					d.noGravity = true;
+					d.color = p.ColorTint with { A = 0 };
+				}
 			}
 		}
-
-		return true;
 	}
 }

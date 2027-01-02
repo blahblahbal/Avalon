@@ -1,4 +1,5 @@
 ﻿using Avalon.Common.Interfaces;
+using Avalon.Common.ModTypes;
 using Avalon.Common.Players;
 using Avalon.Data.Sets;
 using Avalon.Dusts;
@@ -15,7 +16,7 @@ using Terraria.ModLoader;
 
 namespace Avalon.Projectiles.Melee.Swords;
 
-public class SoulEdgeDash : ModProjectile, ISyncedOnHitEffect
+public class SoulEdgeDash : ModProjectile
 {
 	public override void SetStaticDefaults()
 	{
@@ -114,23 +115,8 @@ public class SoulEdgeDash : ModProjectile, ISyncedOnHitEffect
 		}
 		return false;
 	}
-	public bool SyncedOnHitNPC(Player player, NPC target, Rectangle attackHitbox, int damage, float knockback, bool crit, int hitDirection, Projectile? projectile)
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		Vector2 point = Main.rand.NextVector2FromRectangle(target.Hitbox);
-		for (int i = 0; i < 3; i++)
-		{
-			var p = VanillaParticles.RequestPrettySparkleParticle();
-			p.ColorTint = new Color(1f, 0.2f, 0.2f);
-			p.FadeInEnd = Main.rand.NextFloat(4, 7);
-			p.FadeOutStart = p.FadeInEnd;
-			p.FadeOutEnd = Main.rand.NextFloat(13, 18);
-			p.Scale = new Vector2(7, 4);
-			p.Rotation = (i * MathHelper.TwoPi / 3f) + Main.rand.NextFloat(-0.3f, 0.3f);
-			//p.Velocity = Vector2.UnitY.RotatedBy(p.Rotation) * Main.rand.NextFloat(2,4);
-			p.DrawHorizontalAxis = false;
-			p.LocalPosition = point;
-			Main.ParticleSystem_World_OverPlayers.Add(p);
-		}
-		return true;
+		SyncableParticleSpawner.Spawn<SoulEdgeSlash.SoulEdgeParticle>(Main.rand.NextVector2FromRectangle(target.Hitbox),uniqueInfoPiece: SoulEdgePlayer.maxSoulEdge);
 	}
 }
